@@ -98,10 +98,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 .mission{color:#fff;font-weight:700}
 .how{background:var(--bg);padding-block:clamp(26px,4vw,44px)}
 .how h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .steps svg{flex:none;width:40px;height:40px;padding:8px;border-radius:12px;background:var(--sun);color:#1d1400}
-.steps b{display:block;font:700 16px "Plus Jakarta Sans",sans-serif;margin-bottom:2px}
+.steps b{display:block;font:700 18px "Plus Jakarta Sans",sans-serif;margin-bottom:4px}
 .steps span{font-size:15px;color:var(--soft)}
 @media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
 .houses{background:var(--sand)}
@@ -323,7 +323,7 @@ dialog.dlg::backdrop{background:#05121dcc}
 <header class="hero"><div class="wrap">
   <div>
     <h1>Vakantiehuizen voor vriendengroepen zonder 18-plusser</h1>
-    <p><b class="mission">Vriendenvilla helpt vriendengroepen van 16 en 17 jaar een vakantiehuis te vinden.</b> Wij verzamelen villa's en appartementen in Albufeira, Lloret de Mar en Chersonissos waar groepen van 16 en 17 jaar wél mogen boeken.</p>
+    <p><b class="mission">Vriendenvilla helpt vriendengroepen van 16 en 17 jaar een vakantiehuis te vinden.</b> Wij verzamelen villa's en appartementen in Albufeira, Lloret de Mar en Chersonissos waar jullie wél mogen boeken.</p>
     <div class="quick" aria-label="Bestemmingen"><span>Albufeira</span><span>Lloret de Mar</span><span>Chersonissos</span></div>
   </div>
   <form class="panel" id="search">
@@ -350,9 +350,8 @@ dialog.dlg::backdrop{background:#05121dcc}
 <section class="how" aria-labelledby="howt"><div class="wrap">
   <h2 id="howt">Zo werkt Vriendenvilla</h2>
   <ol class="steps">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Kies bestemming en leeftijd</b><span>Vul in hoe oud de oudste in jullie groep is en met hoeveel jullie gaan.</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><div><b>Bekijk huizen die 16+ toelaten</b><span>Alleen huizen waar jullie zonder 18&#8209;plusser mogen verblijven, met foto's, bedden en loopminuten naar de Strip.</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Een ouder boekt, jullie gaan samen</b><span>Iemand van 18 of ouder boekt via onze link bij de aanbieder. Die hoeft niet mee.</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 6v5.5c0 4.7 3.4 8.8 8 10 4.6-1.2 8-5.3 8-10V6z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#ffc94a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Persoonlijk nagevraagd bij de eigenaar</b><span>Elk huis op Vriendenvilla hebben we zelf uitgezocht. We hebben de eigenaar persoonlijk benaderd en gevraagd of een groep van 16 of 17 jaar er zonder 18&#8209;plusser mag verblijven. Alleen als het antwoord ja is, komt het huis op de site. Zo weet je zeker dat jullie bij aankomst niet worden weggestuurd.</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><div><b>Een ouder boekt, jullie gaan samen</b><span>De boeking moet gedaan worden door iemand van 18 jaar of ouder, meestal een vader of moeder. Die boekt via onze link direct bij de aanbieder, zoals Booking.com, en betaalt dezelfde prijs als wanneer je zelf zoekt. Op vakantie hoeft die ouder niet mee: het huis is van jullie.</span></div></li>
   </ol>
 </div></section>
 <section class="band houses" id="huizen"><div class="wrap">
