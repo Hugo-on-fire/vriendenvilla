@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vriendenvilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE professionele reissite voor jongeren: zomers, warm, veel informatie, betrouwbaar
+   IDEA boekingssite + reisgids in één: zoeken bovenaan, huizen als fotokaarten, daaronder een dikke gids per bestemming
+   PICTURE grote fotovlakken bij elk huis (echte foto's zodra de huizen echt zijn), zoekpaneel op zeeblauw
+   COLOUR zeeblauw #0b6fb8 dominant, zand #f7e7cc als achtergrond van de huizen, koraal #ff5d3a accent, diepzee #073b5c voor de gids
+   TYPE Plus Jakarta Sans 800 + Inter
+   LAYOUT gekleurde banden over de hele breedte: blauw (zoeken) / zand (huizen) / diepzee (gids) / lichtblauw (voorbereiden) / koraal (veilig) */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0b1620);--ink:light-dark(#0f1d2b,#eaf1f8);--soft:light-dark(#566575,#a3b3c4);--card:light-dark(#ffffff,#132434);--line:light-dark(#e6dccb,#22364a);--sea:#0b6fb8;--deep:#073b5c;--sand:light-dark(#f7e7cc,#14212d);--sky:light-dark(#dcefFA,#0f2638);--coral:#ff5d3a;--sun:#ffc94a;--tint:light-dark(#f4f7fa,#1a2d40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;box-shadow:0 1px 0 #ffffff22}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.logo{font:800 21px "Plus Jakarta Sans",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--sun);color:#2a1d00;display:grid;place-items:center;font:800 12px "Plus Jakarta Sans";font-style:normal}
+/* Mobiel eerst: menuknop + uitklapmenu; vanaf 900px de links naast elkaar */
+.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.mbtn svg{width:20px;height:20px}
+.mbtn[aria-expanded=true]{background:#fff;color:var(--sea)}
+.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--sea);border-top:1px solid #ffffff26;padding:8px max(5vw,16px) 18px;box-shadow:0 18px 30px -18px #000a}
+.links.open{display:grid}
+nav a.l{text-decoration:none;font:600 18px Inter,sans-serif;color:#fff;padding:0 4px;min-height:52px;display:flex;align-items:center;border-bottom:1px solid #ffffff1f}
+nav a.l:hover{color:var(--sun)}
+.links .zoek{margin-top:14px;justify-content:center;border:0;border-radius:12px;background:var(--coral);min-height:50px}
+@media(min-width:900px){
+.mbtn{display:none}
+.links{display:flex;position:static;padding:0;border:0;box-shadow:none;background:none;gap:24px;align-items:center}
+nav a.l{font:500 16px Inter,sans-serif;color:#d6e8f6;min-height:44px;border:0;padding:0}
+.links .zoek{margin:0;padding:0 16px;color:#fff;min-height:42px}
+}
+.hero{background:linear-gradient(180deg,var(--sea),#0a5f9e);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110'%3E%3Cpath d='M0 36q40-16 80 0t80 0M0 76q40-16 80 0t80 0' fill='none' stroke='%23fff' stroke-opacity='.12' stroke-width='2'/%3E%3C/svg%3E")}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(36px,6vw,76px)}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero p{font-size:17px;margin:16px 0 22px;max-width:48ch;color:#dcecf8}
+.quick{display:flex;flex-wrap:wrap;gap:10px}
+.quick span{text-decoration:none;background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.panel{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 18px 40px -20px #00223f99}
+.panel h2{font-size:19px;margin-bottom:4px}
+.panel .sub{font-size:14px;color:var(--soft);margin:0 0 14px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f .full{grid-column:1/-1}
+.t{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--soft)}
+select{width:100%;font:16px Inter,sans-serif;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:500;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--sea)}
+.cta{width:100%;margin-top:16px;min-height:52px;border:0;border-radius:12px;background:var(--coral);color:#fff;font:700 17px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;margin-bottom:18px}
+.head h2{font-size:clamp(26px,3.2vw,38px)}
+.lead{font-size:17px;max-width:62ch;margin:10px 0 0;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+.houses{background:var(--sand)}
+.info{border-radius:14px;padding:14px 16px;margin-bottom:18px;font-weight:500;background:var(--card);border-left:5px solid var(--sea)}
+.info.warn{border-color:var(--coral)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab span{color:var(--soft);font-weight:500;margin-left:5px}
+.tab[aria-pressed=true] span{color:inherit;opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px -20px #3a2a0a80;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.photo{aspect-ratio:4/3;position:relative;background:var(--g);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:#ffffffd0;font:700 15px "Plus Jakarta Sans",sans-serif;text-align:center;padding:20px}
+.photo .ph::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,#00000040)}
+.badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:start}
+.age{background:var(--sun);color:#2a1d00;font:800 14px "Plus Jakarta Sans",sans-serif;border-radius:10px;padding:6px 10px;white-space:nowrap;box-shadow:0 4px 12px -4px #0005}
+.via{background:#ffffffee;color:#0f1d2b;font:600 13px Inter,sans-serif;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.near{position:absolute;bottom:12px;left:12px;background:var(--coral);color:#fff;font:700 13px Inter,sans-serif;border-radius:999px;padding:5px 11px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.place{font-size:13px;font-weight:600;color:var(--sea)}
+.card h3{font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.chips b{color:var(--ink);font-weight:600}
+.cond{font-size:14px;color:var(--soft);margin:0}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.price{font:800 22px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.price small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
+.go{background:var(--coral);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-size:15px}
+.go:hover{filter:brightness(1.06)}
+@media(max-width:600px){
+.houses .head .note{display:none}
+.info{font-size:14px;padding:10px 12px;margin-bottom:12px}
+.houses .note{font-size:14px!important}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none}
+.grid.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 12px;scrollbar-width:none}
+.grid.row::-webkit-scrollbar{display:none}
+.grid.row .card{flex:0 0 84%;scroll-snap-align:center}
+.grid.row .card:hover{transform:none}
+}
+.grid.row~#more .allbtn{margin-top:14px}
+.allbtn{display:block;width:100%;max-width:520px;margin:22px auto 0;min-height:54px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 17px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.allbtn:hover{background:var(--ink);color:var(--bg)}
+.empty{grid-column:1/-1;background:var(--card);border-radius:18px;padding:28px;text-align:center}
+.empty button{margin-top:12px;font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--sea);color:#fff;cursor:pointer}
+.guide{background:var(--deep);color:#eaf3fa}
+.guide .lead{color:#b9d3e6}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.gtab{font:700 16px "Plus Jakarta Sans",sans-serif;border:1px solid #ffffff40;background:transparent;color:#fff;border-radius:12px;padding:0 18px;min-height:48px;cursor:pointer}
+.gtab[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.gintro{margin:0 0 18px;color:#fff;font-size:18px;max-width:70ch}
+.quick4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0 0 22px}
+.quick4 div{background:#ffffff14;border-radius:14px;padding:12px 14px}
+.quick4 dt{font-size:13px;color:#b9d3e6}
+.quick4 dd{margin:2px 0 0;font:700 18px "Plus Jakarta Sans",sans-serif;color:#fff}
+.ttabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding-bottom:2px}
+.ttabs::-webkit-scrollbar{display:none}
+.ttab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff40;background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.ttab[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.tcard{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.tcard h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.ktable{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:16px}
+.ktable td{padding:10px 0;border-bottom:1px solid var(--line)}
+.ktable td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+.ktable tr.tot td{border-bottom:0;font:800 18px "Plus Jakarta Sans",sans-serif;padding-top:14px}
+.ktable tr.tot td:last-child{color:var(--coral)}
+.tlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.tlist li{background:var(--tint);border-radius:14px;padding:12px 14px}
+.tlist b{display:block}
+.tlist span{color:var(--soft);font-size:15px}
+.ttips{margin:14px 0 0;padding-left:20px}
+.ttips li{margin:8px 0}
+.tlist+.ttips{margin-top:16px}
+.tnote{margin:14px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:600px){
+.gtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 18px}
+.gtab{padding:0 4px;font-size:14px;min-height:44px}
+.gintro{font-size:16px}
+.quick4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ttabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;overflow:visible}
+.ttabs .ttab{flex:0 0 calc((100% - 18px)/4)}
+.ttab{padding:0 4px;font-size:14px;min-height:42px}
+.quick4 div{padding:10px 12px}
+.quick4 dd{font-size:15px}
+.ktable{font-size:15px}
+.ttips li,.tlist span{font-size:15px}
+}
+.prep{background:var(--sky)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.box{background:var(--card);border-radius:18px;padding:22px}
+.box h3{font-size:19px;margin-bottom:10px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:7px 0}
+.box p{margin:0 0 8px}
+.safe{background:var(--coral);color:#fff}
+.safe .box{background:#ffffff1c;color:#fff}
+.safe .lead{color:#ffe6dd}
+.big{font:800 clamp(40px,6vw,64px)/1 "Plus Jakarta Sans",sans-serif;margin:4px 0 6px}
+.faq details{background:var(--card);border-radius:14px;margin-bottom:10px;padding:0 18px}
+.faq summary{cursor:pointer;font:700 17px "Plus Jakarta Sans",sans-serif;padding:16px 0;min-height:44px}
+.faq details p{margin:0 0 16px;color:var(--soft)}
+.faqband{background:var(--sand)}
+footer{background:#0b1620;color:#a9b8c8;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+footer b{color:#fff;display:block;margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.card{cursor:pointer}
+.more{background:var(--sea);color:#fff;border:0;font:600 15px Inter,sans-serif;border-radius:12px;padding:0 18px;min-height:44px;cursor:pointer;white-space:nowrap}
+.more:hover{filter:brightness(1.08)}
+dialog.dlg{padding:0;border:0;border-radius:22px;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 30px 80px -20px #000a}
+dialog.dlg[open]{display:flex;flex-direction:column}
+dialog.dlg::backdrop{background:#05121dcc}
+.dscroll{overflow-y:auto;flex:1;overscroll-behavior:contain}
+.dpic{position:relative;height:min(46vh,460px);background:#0b1620}
+.gal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;position:relative;background:var(--sg);display:grid;place-items:center;color:#ffffffe0;font:700 clamp(18px,2.4vw,24px) "Plus Jakarta Sans",sans-serif;text-align:center;padding:20px}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide small{display:block;font:500 14px Inter,sans-serif;opacity:.8;margin-top:6px}
+.cap{position:absolute;left:14px;bottom:14px;background:#000000a8;color:#fff;font:600 14px Inter,sans-serif;border-radius:10px;padding:6px 10px;max-width:calc(100% - 110px);text-align:left}
+.count{position:absolute;right:14px;bottom:14px;background:#000000a8;color:#fff;font:600 13px Inter,sans-serif;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fffffff0;color:#0f1d2b;font:700 22px Inter,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px -6px #0008}
+.nav.prev{left:14px}.nav.next{right:14px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px clamp(18px,3vw,32px) 0;scrollbar-width:thin}
+.thumbs button{flex:none;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 12px;min-height:38px;cursor:pointer;white-space:nowrap}
+.thumbs button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.bed{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.bed svg{flex:none;width:40px;height:28px;color:var(--sea)}
+.bed b{display:block;font-size:14px;color:var(--soft);font-weight:500}
+.bed span{font-weight:600}
+.bed.warn{border-color:color-mix(in srgb,var(--coral) 55%,transparent);background:color-mix(in srgb,var(--coral) 9%,var(--card))}
+.bed.warn svg{color:var(--coral)}
+.bednote{font-size:14px;color:var(--soft);margin:8px 0 0}
+.bedtag{font-weight:600}
+.bedtag.ok{color:#1a9e5c}
+.bedtag.warn{color:var(--coral)}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fffffff0;color:#0f1d2b;font:700 22px Inter,sans-serif;cursor:pointer;display:grid;place-items:center;z-index:2}
+.dpic .badges{top:14px;left:14px;right:72px}
+.dbody{padding:clamp(18px,3vw,32px);display:grid;gap:22px}
+.dhead .place{font-size:14px}
+.dhead h2{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.check{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:16px 18px;background:color-mix(in srgb,#1a9e5c 13%,var(--card));border:1px solid color-mix(in srgb,#1a9e5c 40%,transparent)}
+.check.no{background:color-mix(in srgb,var(--coral) 12%,var(--card));border-color:color-mix(in srgb,var(--coral) 40%,transparent)}
+.check svg{flex:none;width:34px;height:34px}
+.check b{display:block;font:700 18px "Plus Jakarta Sans",sans-serif}
+.check span{font-size:14px;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.tile dt{font-size:13px;color:var(--soft)}
+.tile dd{margin:2px 0 0;font:800 24px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.tile dd small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.tile.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+.tile.hot dt,.tile.hot dd small{color:#ffe3da}
+.dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.dcols h3{font-size:19px;margin-bottom:8px}
+.dcols p{margin:0 0 8px}
+.dcols ul{margin:0;padding-left:20px}
+.dcols li{margin:6px 0}
+.dlink{background:none;border:0;padding:0;color:var(--sea);font:600 16px Inter,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline}
+.dbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,32px);background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px #0006}
+.dbar .price{font-size:24px}
+.book{background:var(--coral);color:#fff;text-decoration:none;font:700 17px "Plus Jakarta Sans",sans-serif;border-radius:14px;padding:0 22px;min-height:54px;display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
+.book:hover{filter:brightness(1.06)}
+.dact{display:flex;align-items:center;gap:10px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 18px;border-radius:14px;background:#25D366;color:#063b1d;text-decoration:none;font:700 16px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.wa svg{width:24px;height:24px;flex:none}
+.wa:hover{filter:brightness(1.05)}
+@media(max-width:600px){.wa{width:54px;padding:0}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.dact{gap:8px}.book{padding:0 14px}.book .arr{display:none}}
+@media(max-width:400px){.dbar{gap:8px;padding-inline:12px}.dbar .price{font-size:18px}.dbar .price small:last-child{display:none}.book{font-size:15px;padding:0 12px;min-height:50px}.wa{width:50px;min-height:50px}}
+@media(max-width:340px){.book{font-size:15px;padding:0 12px}.book .bo{display:none}}
+@media(max-width:600px){dialog.dlg{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}.dpic{height:auto;aspect-ratio:4/3}.nav{width:40px;height:40px}.book{padding:0 16px;font-size:16px}.dbar .price{font-size:20px}}
+/* Telefoon: compacte bovenkant zodat het zoekvak snel in beeld is */
+.short{display:none}
+@media(max-width:360px){.quick span{font-size:13px;padding:0 4px}}
+@media(max-width:340px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick span:last-child{grid-column:1/-1}}
+@media(max-width:600px){
+.hero .wrap{padding-block:22px 30px;gap:18px}
+.hero h1{font-size:30px}
+.hero p{font-size:16px;margin:10px 0 14px}
+.long{display:none}.short{display:inline}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick span{justify-content:center;text-align:center;min-height:42px;padding:0 6px;font-size:14px;white-space:nowrap}
+.panel{padding:18px}
+.panel .sub{margin-bottom:10px}
+}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:420px){.f{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:369px){.ttabs .ttab{flex:0 0 calc((100% - 12px)/3)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#alle"><i>16+</i>Vriendenvilla</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Menu</button>
+  <div class="links" id="links">
+    <a class="l" href="#alle-huizen">Alle huizen</a>
+    <a class="l" href="#gids">Tips</a>
+    <a class="l" href="#voorbereiden">Voorbereiden</a>
+    <a class="l" href="#veilig">Veilig uitgaan</a>
+    <a class="l" href="#vragen">Vragen</a>
+    <a class="l zoek" href="#search">Zoek een huis</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Vakantiehuizen voor vriendengroepen zonder 18-plusser</h1>
+    <p>Wij verzamelen villa's en appartementen in Albufeira, Lloret de Mar en Chersonissos waar groepen van 16 en 17 jaar wél mogen boeken.</p>
+    <div class="quick" aria-label="Bestemmingen"><span>Albufeira</span><span>Lloret de Mar</span><span>Chersonissos</span></div>
+  </div>
+  <form class="panel" id="search">
+    <h2>Zoek een huis voor je groep</h2>
+    <p class="sub">Het gaat om de oudste: is er iemand van 18 mee, dan kan er veel meer.</p>
+    <div class="f">
+      <div class="full"><label class="t" for="dsel">Bestemming</label>
+        <select id="dsel"><option value="alle">Alle bestemmingen</option><option value="albufeira">Albufeira, Portugal</option><option value="lloret">Lloret de Mar, Spanje</option><option value="chersonissos">Chersonissos, Kreta</option></select></div>
+      <div class="full"><span class="t" id="agel">Oudste in de groep</span>
+        <div class="seg" role="group" aria-labelledby="agel" id="age"><button type="button" data-v="16">16 jaar</button><button type="button" data-v="17">17 jaar</button><button type="button" data-v="18">18 of ouder</button></div></div>
+      <div><label class="t" for="group">Groepsgrootte</label>
+        <select id="group"><option value="2">2 personen</option><option value="4">4 personen</option><option value="6" selected>6 personen</option><option value="8">8 personen</option><option value="10">10 personen</option><option value="12">12+ personen</option></select></div>
+      <div><label class="t" for="strip">Lopen naar de Strip</label>
+        <select id="strip"><option value="999">Maakt niet uit</option><option value="5">Max. 5 minuten</option><option value="10">Max. 10 minuten</option><option value="20">Max. 20 minuten</option></select></div>
+      <div><label class="t" for="sort">Sorteren</label>
+        <select id="sort"><option value="cheap">Goedkoopste eerst</option><option value="exp">Duurste eerst</option><option value="strip">Dichtst bij de Strip</option><option value="size">Grootste groep</option></select></div>
+      <div style="display:flex;align-items:end"><label class="chk"><input type="checkbox" id="pool"> Met zwembad</label></div>
+      <div class="full"><label class="chk"><input type="checkbox" id="realbeds"> Geen stapelbedden of slaapbank</label></div>
+    </div>
+    <button class="cta" type="submit">Toon huizen</button>
+  </form>
+</div></header>
+
+<section class="band houses" id="huizen"><div class="wrap">
+  <div class="head"><h2 id="count">Huizen</h2><span class="note">Voorbeeldhuizen om de site te testen; echte huizen krijgen hier hun eigen foto's.</span></div>
+  <div id="msg"></div>
+  <p class="note" style="margin:-6px 0 16px;font-size:15px">Klik op <b>Meer info</b> voor foto's en bedden, en boek via onze link direct bij de aanbieder.</p>
+  <div class="tabs" role="group" aria-label="Bestemming" id="tabs"></div>
+  <div class="grid" id="list"></div>
+  <div id="more"></div>
+</div></section>
+
+<section class="band guide" id="gids"><div class="wrap">
+  <h2 style="font-size:clamp(28px,3.6vw,42px)">Tips voor je vakantie</h2>
+  <p class="lead">Waar Nederlanders uitgaan, wat een week kost, waar je het best slaapt en hoe je overal komt.</p>
+  <div class="gtabs" role="group" aria-label="Kies bestemming" id="gtabs"></div>
+  <div id="gbody"></div>
+</div></section>
+
+<section class="band prep" id="voorbereiden"><div class="wrap">
+  <div class="head"><div><h2>Voorbereiden: dit moet je regelen</h2><p class="lead">Zonder 18-plusser in de groep vragen verhuurders en de grens meer papieren. Regel dit ruim op tijd.</p></div></div>
+  <div class="cols">
+    <div class="box"><h3>Papieren</h3><ul>
+      <li>Geldig paspoort of ID-kaart voor iedereen</li>
+      <li>Toestemmingsformulier van je ouders. De Koninklijke Marechaussee heeft een officieel formulier "Toestemming reizen met minderjarige kinderen"</li>
+      <li>Kopie van het paspoort of ID van de ouder die tekent</li>
+      <li>Veel verhuurders willen ook hun eigen formulier en een telefoonnummer van een ouder</li>
+    </ul></div>
+    <div class="box"><h3>Geld en boeking</h3><ul>
+      <li>De boeking moet verplicht gedaan worden door iemand van 18 jaar of ouder, meestal een ouder met een creditcard. Die hoeft niet mee: jullie mogen zonder 18-plusser in het huis verblijven</li>
+      <li>Reken op een borg, bij jongerengroepen vaak hoger dan normaal</li>
+            <li>Spreek vooraf af hoe je de kosten verdeelt, bijvoorbeeld met een Tikkie</li>
+    </ul></div>
+    <div class="box"><h3>Verzekering en zorg</h3><ul>
+      <li>Reisverzekering voor iedereen (check of je al meeverzekerd bent bij je ouders)</li>
+      <li>Je zorgpas heeft op de achterkant de Europese zorgpas (EHIC): handig bij de dokter in de EU</li>
+      <li>Neem medicijnen mee in de originele verpakking</li>
+      <li>Zet de nummers van je ouders en van het huis in je telefoon</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band safe" id="veilig"><div class="wrap">
+  <div class="head"><div><h2>Veilig uitgaan</h2><p class="lead">De meeste mensen hebben de vakantie van hun leven. Deze afspraken zorgen dat dat zo blijft.</p></div></div>
+  <div class="cols">
+    <div class="box"><h3>Noodnummer</h3><div class="big">112</div><p>Werkt in Portugal, Spanje en Griekenland. Gratis, ook zonder beltegoed.</p></div>
+    <div class="box"><h3>Afspraken met je groep</h3><ul>
+      <li>Ga samen weg en kom samen terug; laat niemand alleen achter</li>
+      <li>Deel je live-locatie met elkaar</li>
+      <li>Laat je drankje nooit onbeheerd staan en neem niets aan van onbekenden</li>
+      <li>Neem 's nachts een officiële taxi, geen lift van vreemden</li>
+    </ul></div>
+    <div class="box"><h3>Regels ter plekke</h3><ul>
+      <li>Alcohol kopen of drinken mag pas vanaf 18 in alle drie de landen</li>
+      <li>Albufeira geeft sinds 2025 boetes van € 300 tot € 1.500 voor drinken op straat en in zwemkleding door de stad lopen</li>
+      <li>Clubs hanteren vaak 18+; sommige laten 16+ binnen. Neem altijd je ID mee</li>
+      <li>Zon: smeer je in en drink veel water, zeker na een nacht uit</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band faqband" id="vragen"><div class="wrap faq">
+  <div class="head"><h2>Veelgestelde vragen</h2></div>
+  <details><summary>Waarom mag je op Booking.com of Airbnb vaak niet boeken onder de 18?</summary><p>Om een boeking te maken moet je 18 zijn, en veel verhuurders eisen dat minstens één gast 18 of ouder is. Sommigen zijn bang voor overlast of schade. Daarom staan hier alleen huizen waarvan de huisregels groepen onder de 18 toestaan, vaak met toestemming van je ouders.</p></details>
+  <details><summary>Wie maakt de boeking als niemand 18 is?</summary><p>Meestal een ouder van iemand uit de groep. Die boekt op zijn of haar naam, en in de huisregels of bij de verhuurder staat dat de groep zelf verblijft. Check dat altijd vooraf bij de verhuurder.</p></details>
+  <details><summary>Wat betekent het label 16+ of 17+?</summary><p>Dat is de leeftijd die de oudste in je groep minimaal moet hebben. Bij 16+ mag een groep waarvan de oudste 16 is, mits de voorwaarden (zoals een toestemmingsformulier) geregeld zijn.</p></details>
+  <details><summary>Kost boeken via deze site meer?</summary><p>Nee. Via onze link boek je direct bij Booking.com, Vrbo of Airbnb, tegen dezelfde prijs als wanneer je zelf zoekt.</p></details>
+  <details><summary>Welke bestemming past bij ons?</summary><p>Lloret is het dichtstbij en vaak het goedkoopst om te komen (ook met de bus). Albufeira heeft de grootste Strip en de mooiste kliffen. Chersonissos is meestal goedkoper ter plekke en heeft de Griekse sfeer, maar je vliegt langer.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Vriendenvilla</b>Vakantiehuizen en reisinfo voor vriendengroepen onder de 18.</div>
+  <div><b>Boeken via onze links</b>Met de knop bij elk huis boek je direct bij de aanbieder. Je betaalt dezelfde prijs als wanneer je zelf zoekt.</div>
+  <div><b>Let op</b>Huisregels en lokale regels veranderen. Check altijd de voorwaarden bij de aanbieder voordat je betaalt.<br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span></div>
+</div></footer>
+<dialog class="dlg" id="dlg" aria-labelledby="dtitle"></dialog>
+<script>
+{
+// === Instellingen: vul hier je affiliate-codes in zodra je die hebt ===
+const AFF = {
+  'Booking.com': {param:'aid', id:''},
+  'Vrbo':        {param:'affcid', id:''},
+  'Airbnb':      {param:'', id:''} // Airbnb heeft geen affiliate-programma
+};
+
+const DEST = {
+  albufeira:{name:'Albufeira', land:'Portugal · Algarve', g:'linear-gradient(135deg,#f0a35e,#d9662a)', q:'Albufeira'},
+  lloret:{name:'Lloret de Mar', land:'Spanje · Costa Brava', g:'linear-gradient(135deg,#ff8a6b,#c93f3a)', q:'Lloret de Mar'},
+  chersonissos:{name:'Chersonissos', land:'Griekenland · Kreta', g:'linear-gradient(135deg,#5bb6f0,#1667b8)', q:'Hersonissos'}
+};
+
+// Gidsinformatie per bestemming
+const GUIDE = {
+  albufeira:{
+    intro:'De bekendste feestbestemming van de Algarve: oranje kliffen, lange stranden en in de zomer vol jongeren uit heel Europa.',
+    strip:{title:'De Strip: Avenida Sá Carneiro', text:'Ruim 800 meter bars en clubs in de wijk Montechoro, zo\'n 3 km van de Oude Stad.'},
+    quick:[['Vliegveld','Faro, ± 40 min'],['Week, alles bij elkaar','± € 975 – 1.675'],['Uitgaan','Club Heaven en de Strip'],['Taxi-app','Uber en Bolt']],
+    topics:[
+      {id:'kosten',name:'Kosten',title:'Wat kost een week Albufeira?',
+       rows:[['Vliegen naar Faro (retour)','€ 250 – 450'],['Verblijf, 7 nachten','€ 400 – 650'],['Eten en drinken (€ 25 – 35 per dag)','€ 175 – 245'],['Uitgaan (entree)','€ 100 – 250'],['Taxi\'s en transfer (gedeeld)','€ 50 – 80'],['Totaal per persoon','€ 975 – 1.675']],
+       list:[['Drankje op de Strip','€ 4 – 7; de meeste bars vragen geen entree'],['Entree club','€ 5 – 20 (Kiss rond € 10 – 20)'],['Taxi Strip ↔ Oude Stad','Rond € 4 – 10']],
+       note:'Indicatie per persoon voor een week in het hoogseizoen (juli/augustus), met verblijf en reis samen meestal rond € 700 – 1.100. Vroeg boeken of reizen in juni of september is vaak goedkoper.'},
+      {id:'uitgaan',name:'Uitgaan',title:'Waar gaan Nederlanders uit?',
+       list:[['Club Heaven','Dé club van de Nederlanders, met optredens van Nederlandse artiesten als Jebroer, Boef, Ronnie Flex en Mula B. Gaat pas om 02:00 open. Overdag is er een poolparty in de tuin.'],['Albufissa en Feestcafé Celebration','Feestcafés waar Nederlanders de avond beginnen, voordat ze naar Heaven gaan.'],['Kiss','De grootste club bij de Strip. Met een clubpass van een jongerenreisorganisatie vaak gratis naar binnen tot 02:30.'],['Libertos','Open-air club met terras; hier zijn de cocktailparty en de White Party.'],['Tropicana en Club Vida','Tropicana staat bekend om de Full Moon Party; Vida is vooral in augustus en september populair.'],['Route 66, Renos en La Bamba','Bars op de Strip om de avond te beginnen.']],
+       note:'Veel clubs zijn 18+. Neem altijd je ID mee en check vooraf of je naar binnen mag. Een clubpass van een jongerenreisorganisatie kun je vaak ook los kopen, ook als je niet met hen reist.'},
+
+      {id:'vervoer',name:'Vervoer',title:'Hoe kom je overal?',
+       list:[['Uber en Bolt','Werken allebei. Bolt is vaak iets goedkoper.'],['Taxi','Minimumtarief € 3,25 tot 3 km; van de Strip naar de Oude Stad is het ongeveer € 4 – 10.'],['Lopen','Strip naar Oude Stad: 20 – 30 minuten, de stoepen zijn soms slecht.'],['Vliegveld Faro','Taxi € 40 – 60 per auto (± 40 min); met 4 personen delen scheelt veel.']],
+       tips:['\'s Nachts staan er lange rijen bij de taxi\'s rond de Strip: bestel je rit op tijd.']},
+      {id:'afspreken',name:'Afspreken',title:'Waar spreek je af?',
+       list:[['Het begin van de Strip','Waar iedereen \'s avonds langskomt.'],['Bij Albufissa of Celebration','Hier beginnen veel Nederlanders de avond, voordat ze naar Club Heaven gaan.'],['Praia da Oura','Overdag het strand voor jongeren, onder aan de Strip.']],
+       tips:['Spreek een vaste plek en tijd af voor als iemands telefoon leeg is.']},
+      {id:'slapen',name:'Slapen',title:'Slaap zo dicht mogelijk bij de Strip',
+       list:[['Montechoro','Op of naast de Strip: je loopt elke avond zo naar binnen. De beste keus als je wilt uitgaan.'],['Oura','Onder aan de Strip en vlak bij het strand Praia da Oura: 5 – 10 minuten lopen.'],['Areias de São João','Tussen de Strip en de Oude Stad: 15 – 20 minuten lopen naar de Strip.'],['Oude Stad','Gezellig en dicht bij zee, maar naar de Strip neem je een taxi. Alleen als je ook rust wilt.']],
+       tips:['Hoe dichter bij de Strip, hoe minder je aan taxi\'s kwijt bent, en je hoeft \'s nachts niet in de rij te staan.']},
+      {id:'overdag',name:'Overdag',title:'Stranden en wat je overdag doet',
+       list:[['Praia da Oura','Druk en gezellig strand onder aan de Strip.'],['Praia dos Pescadores','Groot stadsstrand bij de Oude Stad.'],['Praia da Falésia','Kilometers strand onder rode kliffen, even buiten de stad.'],['Boottocht naar Benagil','De bekende grotten in de kliffen; vertrek vanaf de jachthaven.'],['Waterparken en Zoomarine','Meerdere grote parken op korte afstand.'],['Jetski en parasailing','Te huur bij de grote stranden.']]},
+      {id:'tips',name:'Tips',title:'Tips van insiders',
+       tips:['Drinken op straat en in zwemkleding door de stad lopen kost € 300 – 1.500 boete (gemeenteregel sinds 2025).','Doe boodschappen bij een grote supermarkt in plaats van elke dag uit eten: scheelt al snel € 10 per dag.','Neem wat contant geld mee voor taxi\'s en kleine bars.','Neem een powerbank mee: je gebruikt je telefoon de hele dag voor kaarten, foto\'s en taxi\'s.','De zon is in de Algarve sterker dan je denkt: smeer je ook in als het waait.']}
+    ]
+  },
+  lloret:{
+    intro:'Voor Nederlanders de klassieker: makkelijk te bereiken, ook met de bus, met clubs op loopafstand van het strand.',
+    strip:{title:'De Strip: Avinguda Just Marlès Vilarrodona', text:'De uitgaansstraat in het centrum, met de meeste grote bars en discotheken op een rij.'},
+    quick:[['Vliegveld','Girona (± 35 km)'],['Week, alles bij elkaar','± € 755 – 1.440'],['Uitgaan','Moef Gaga en Tropics'],['Taxi-app','Reken op gewone taxi']],
+    topics:[
+      {id:'kosten',name:'Kosten',title:'Wat kost een week Lloret de Mar?',
+       rows:[['Bus of vliegen (retour)','€ 150 – 350'],['Verblijf, 7 nachten','€ 300 – 550'],['Eten en drinken (€ 25 – 33 per dag)','€ 175 – 230'],['Uitgaan (entree)','€ 100 – 250'],['Vervoer ter plekke','€ 30 – 60'],['Totaal per persoon','€ 755 – 1.440']],
+       list:[['Entree club','Vaak € 10 – 25; met flyers of een clubpass goedkoper'],['Busreis vanuit Nederland','Goedkoopste manier, maar reken op een lange nacht in de bus']],
+       note:'Indicatie per persoon voor een week in het hoogseizoen (juli/augustus), met verblijf en reis samen meestal rond € 700 – 1.100. Vroeg boeken of reizen in juni of september is vaak goedkoper.'},
+      {id:'uitgaan',name:'Uitgaan',title:'Waar gaan Nederlanders uit?',
+       list:[['Moef Gaga','Met een Nederlandse naam en vol Nederlanders. Hier zijn ook vaak Open Bar Nights.'],['Tropics','Al meer dan 30 jaar dé bekende club: vier zalen, schuim- en neonfeesten.'],['Bumpers en Cartoon','Populair bij Nederlandse groepen, ook voor Open Bar Nights.'],['St. Trop, Privé, Londoner, WILD en Revolution','De andere clubs waar Nederlandse jongerenreizen elke week langsgaan.'],['Queen Vic, Rockefellers, Texas Club, Seawolf en Moby\'s','Bars om de avond te beginnen.'],['Sanddance','Bekende poolparty overdag, naast White Party en schuimfeesten.']],
+       note:'Veel clubs zijn 18+. Neem altijd je ID mee en check vooraf of je naar binnen mag. Een clubpass van een jongerenreisorganisatie kun je vaak ook los kopen, ook als je niet met hen reist.'},
+
+      {id:'vervoer',name:'Vervoer',title:'Hoe kom je overal?',
+       list:[['Lopen','In het centrum loop je overal heen: strand, clubs en winkels.'],['Taxi','Neem een taxi bij een standplaats. Reken niet op Uber: dat is in Lloret meestal niet beschikbaar.'],['Barcelona','Met de bus ruim een uur, leuk voor een dagje.'],['Vliegveld','Girona ligt het dichtst bij (± 35 km); Barcelona is ± 75 km.']],
+       tips:['Slaap je in een villa in de heuvels? Spreek vooraf af hoe jullie \'s nachts terugkomen.']},
+      {id:'afspreken',name:'Afspreken',title:'Waar spreek je af?',
+       list:[['De boulevard bij het hoofdstrand','Iedereen loopt hier langs, overdag en \'s avonds.'],['Bij de kerk Sant Romà','Opvallende kerk in het centrum, makkelijk te vinden.'],['Bij Moef Gaga','Bekend punt voor Nederlanders in de uitgaansstraat.']],
+       tips:['Spreek een vaste plek en tijd af voor als iemands telefoon leeg is.']},
+      {id:'slapen',name:'Slapen',title:'Slaap zo dicht mogelijk bij de Strip',
+       list:[['Centrum','Midden in het uitgaansgebied: clubs, strand en supermarkt op loopafstand. De beste keus.'],['Fenals','Rustiger strandwijk, 10 – 15 minuten lopen naar de clubs.'],['Heuvels rond de stad','Villa\'s met zwembad, maar naar de Strip neem je elke avond een taxi.']],
+       tips:['Een villa met zwembad is leuk overdag, maar check hoe jullie \'s nachts terugkomen.']},
+      {id:'overdag',name:'Overdag',title:'Stranden en wat je overdag doet',
+       list:[['Platja de Lloret','Het grote stadsstrand vlak bij de Strip.'],['Platja de Fenals','Iets rustiger, met watersport.'],['Santa Cristina','Mooie baai met bos eromheen.'],['Water World','Groot waterpark in Lloret zelf.'],['Tossa de Mar','Oud stadje met kasteelmuur, met de boot of bus.'],['Camí de Ronda','Wandelpad langs baaien en kliffen.']]},
+      {id:'tips',name:'Tips',title:'Tips van insiders',
+       tips:['Let op zakkenrollers op de boulevard en in de drukte bij de clubs.','Promoters op straat geven flyers met korting. Prima, maar betaal nooit vooraf aan iemand op straat.','Drinken op straat kan ook in Spanje een boete opleveren.','Doe boodschappen bij een supermarkt en ontbijt in je appartement: dat scheelt veel geld.','Neem een powerbank mee voor de lange avonden.']}
+    ]
+  },
+  chersonissos:{
+    intro:'Op Kreta: Griekse sfeer, veel zon en vaak lagere prijzen ter plekke. Op kaarten en bij boekingssites heet het vaak Hersonissos.',
+    strip:{title:'De Strip: Bar Street bij de haven', text:'De oude hoofdweg langs de kust, vol bars en clubs. Hier begint bijna elke avond.'},
+    quick:[['Vliegveld','Heraklion, ± 30 min'],['Week, alles bij elkaar','± € 880 – 1.550'],['Uitgaan','\'t Hof van Holland en de Strip'],['Taxi-app','Bolt of FREENOW']],
+    topics:[
+      {id:'kosten',name:'Kosten',title:'Wat kost een week Chersonissos?',
+       rows:[['Vliegen naar Heraklion (retour)','€ 300 – 500'],['Verblijf, 7 nachten','€ 350 – 600'],['Eten en drinken (€ 20 – 30 per dag)','€ 140 – 210'],['Uitgaan (entree)','€ 60 – 180'],['Taxi\'s en transfer (gedeeld)','€ 30 – 60'],['Totaal per persoon','€ 880 – 1.550']],
+       list:[['Entree club','Vaak gratis vóór middernacht, daarna € 5 – 10'],['Drankje op Bar Street','€ 3 – 8, goedkoper tijdens happy hour']],
+       note:'Indicatie per persoon voor een week in het hoogseizoen (juli/augustus), met verblijf en reis samen meestal rond € 700 – 1.100. Vroeg boeken of reizen in juni of september is vaak goedkoper.'},
+      {id:'uitgaan',name:'Uitgaan',title:'Waar gaan Nederlanders uit?',
+       list:[['\'t Hof van Holland','De Hollandse kroeg van Cherso. Op de Dutch Night trek je een oranje outfit aan voor foute hits en meezingers.'],['White Lion','Bar en restaurant aan de Strip, vaste stek van de Nederlandse reisleiders.'],['Bio Bio, Malibu en El Paradiso','Bars en clubs op de Strip, vlak bij zee. Bij Malibu is de Full Moon Party.'],['Kroegentocht','Begint rond 21:30 bij de bars aan het water en gaat langs de leukste danscafés en clubs.'],['Malia by Night','Malia ligt ± 30 minuten verderop. Nederlanders gaan vaak naar Zig Zag; daarnaast zijn er Apollo, Candy en Lux.'],['Star Beach en Palm Beach','Overdag de feeststranden, met muziek en watersport.']],
+       note:'Bij veel clubs is de gewone entree gratis; voor speciale avonden betaal je apart. Veel clubs zijn 18+: neem altijd je ID mee. Soms treden er Nederlandse artiesten op, zoals Lil Kleine.'},
+
+      {id:'vervoer',name:'Vervoer',title:'Hoe kom je overal?',
+       list:[['Geen Uber','Uber werkt niet op Kreta.'],['Bolt en FREENOW','Werken wel: je bestelt een gewone taxi met meter via de app.'],['Vliegveld Heraklion','Taxi € 35 – 45 per auto (± 30 min).'],['Bus','Streekbussen naar Heraklion en Malia: goedkoop voor een dagje weg.']],
+       tips:['In het centrum loop je bijna overal heen; voor de bergdorpjes neem je een taxi.']},
+      {id:'afspreken',name:'Afspreken',title:'Waar spreek je af?',
+       list:[['De haven','Centraal punt, overdag en \'s avonds.'],['Star Beach','Het strand bij de Strip, met watersport.'],['\'t Hof van Holland','De Hollandse kroeg: makkelijk om andere Nederlanders te ontmoeten.']],
+       tips:['Spreek een vaste plek en tijd af voor als iemands telefoon leeg is.']},
+      {id:'slapen',name:'Slapen',title:'Slaap zo dicht mogelijk bij de Strip',
+       list:[['Centrum en haven','Op of vlak bij de Strip en Star Beach. De beste keus als je wilt uitgaan.'],['Anissaras','Rustiger, veel appartementen met zwembad; naar de Strip neem je een taxi.'],['Koutouloufari en Piskopiano','Bergdorpjes boven de stad: mooi uitzicht, maar een flink stuk bergop lopen.']],
+       tips:['Hoe dichter bij de Strip, hoe minder taxi\'s en hoe makkelijker je samen terugloopt.']},
+      {id:'overdag',name:'Overdag',title:'Stranden en wat je overdag doet',
+       list:[['Star Beach','Bij de Strip, met watersport en een klein waterpark.'],['Sarandaris','Kleine baai met helder water.'],['Anissaras','Rustigere stranden ten westen van de stad.'],['Waterparken','Er liggen meerdere waterparken rond Chersonissos.'],['Knossos','Het beroemde paleis van de Minoërs, bij Heraklion.'],['Spinalonga','Boottocht naar een eilandje met een oud fort.']]},
+      {id:'tips',name:'Tips',title:'Tips van insiders',
+       tips:['Ga vóór middernacht een club in: dan is de entree vaak gratis.','Quads en scooters huren: daar heb je een rijbewijs voor nodig, en er gebeuren veel ongelukken. Onder de 18 kan het meestal niet.','Het is op Kreta in de zomer erg heet: drink veel water, zeker na een nacht uit.','Hou je spullen goed bij je in de drukte van Bar Street.','Grieks eten aan een gyros-tentje is lekker en een stuk goedkoper dan een restaurant.']}
+    ]
+  }
+};
+
+// Voorbeelddata. Elk echt huis wordt één regel:
+// bestemming, naam, type, max pers., slaapkamers, prijs p.p./nacht, zwembad, oudste moet min. zijn, toestemming ouders, m tot Strip, m tot strand, platform, link, foto-URL, extra
+const H = [
+  ['albufeira','Villa Areia Branca','Villa',12,5,75,true,16,true,600,1200,'Booking.com','','','Borg € 200 p.p.'],
+  ['albufeira','Casa Sol Nascente','Appartement',8,3,60,true,16,true,250,700,'Booking.com','','','Borg € 150 p.p.'],
+  ['albufeira','Montechoro Pool Apartments','Appartement',6,3,55,true,17,true,150,1500,'Vrbo','','','Max. 6 personen'],
+  ['albufeira','Villa Rocha Baixinha','Villa',10,4,50,true,16,true,2400,900,'Vrbo','','','Stille uren na 23:00'],
+  ['albufeira','Old Town Patio House','Huis',8,4,70,false,18,false,1900,250,'Airbnb','','','Hoofdboeker 18+'],
+  ['albufeira','Oura Beach Villa','Villa',14,6,80,true,16,true,450,500,'Booking.com','','','Borg € 250 p.p.'],
+  ['lloret','Casa Santa Cristina','Villa',10,5,65,true,16,true,1800,1500,'Vrbo','','','Borg € 250 p.p.'],
+  ['lloret','Apartamentos Fenals','Appartement',6,3,55,true,17,true,700,300,'Booking.com','','','Borg € 100 p.p.'],
+  ['lloret','Centre Party Apartments','Appartement',6,2,50,false,16,true,120,400,'Booking.com','','','Kamers per 3'],
+  ['lloret','Villa Mas Romeu','Villa',12,6,70,true,18,false,2600,2100,'Airbnb','','','Hoofdboeker 18+'],
+  ['chersonissos','Villa Kokkini','Villa',10,5,60,true,16,true,800,600,'Vrbo','','','Borg € 150 p.p.'],
+  ['chersonissos','Star Beach Apartments','Appartement',6,3,50,true,16,true,200,150,'Booking.com','','','Vlak bij de haven'],
+  ['chersonissos','Anissaras Pool Villa','Villa',8,4,55,true,16,true,1600,700,'Booking.com','','','Gedeeld zwembad'],
+  ['chersonissos','Koutouloufari Village House','Huis',8,4,45,false,17,false,1300,1800,'Airbnb','','','Rustig dorp boven de stad'],
+].map(([d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra])=>({d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra}));
+// Optioneel per huis: checked = datum waarop de leeftijdsregel is gecheckt, desc = eigen beschrijving
+// Slaapindeling per huis (voorbeelddata). Codes: t = tweepersoonsbed, e2/e3 = 2 of 3 eenpersoonsbedden,
+// s = stapelbed, b = slaapbank in de woonkamer. Bij echte huizen kun je ook gewone tekst gebruiken.
+const BEDS = {
+  'villa-areia-branca':'t,e2,e2,e2,t,b','casa-sol-nascente':'t,e2,s,b','montechoro-pool-apartments':'t,e2,e2',
+  'villa-rocha-baixinha':'t,e2,e2,e2,b','old-town-patio-house':'t,e2,e2,e2','oura-beach-villa':'t,e2,e2,e2,e2,t,b',
+  'casa-santa-cristina':'t,e2,e2,e2,t','apartamentos-fenals':'t,e2,s','centre-party-apartments':'e3,e3',
+  'villa-mas-romeu':'t,e2,e2,e2,e2,t','villa-kokkini':'t,e2,e2,e2,e2','star-beach-apartments':'t,e2,e2',
+  'anissaras-pool-villa':'t,e2,e2,e2','koutouloufari-village-house':'t,e2,e2,s'
+};
+const BEDTXT = {t:'1 tweepersoonsbed',e2:'2 eenpersoonsbedden',e3:'3 eenpersoonsbedden',s:'1 stapelbed (2 pers.)',b:'Slaapbank (2 pers.)'};
+H.forEach(h=>{h.id=h.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');h.checked=h.checked||'';h.desc=h.desc||'';
+  // Slaapindeling: [ruimte, bedden, waarschuwing?]
+  let n=0; h.beds=(h.beds||BEDS[h.id]||'').split(',').filter(Boolean).map(c=>{c=c.trim();const txt=BEDTXT[c]||c;const room=c==='b'||/slaapbank/i.test(txt)&&!BEDTXT[c]?'Woonkamer':'Slaapkamer '+(++n);return [room,txt,/stapel|slaapbank/i.test(txt)]});
+  h.bedWarn=h.beds.some(b=>b[2]);
+  // Foto's: [url, bijschrift]. Zonder echte foto's maken we voorbeeldvlakken met dezelfde bijschriften.
+  if(!h.photos){h.photos=[['', 'Buitenkant'],['', h.pool?'Zwembad':'Terras'],['', 'Woonkamer'],...h.beds.filter(b=>b[0]!=='Woonkamer').map(b=>['', b[0]+': '+b[1]]),['', 'Keuken'],['', 'Badkamer']];if(h.img)h.photos[0][0]=h.img}
+});
+const bedSum = h => h.bedWarn ? `<span class="bedtag warn">Let op: ${[...new Set(h.beds.filter(b=>b[2]).map(b=>/stapel/i.test(b[1])?'stapelbed':'slaapbank'))].join(' en ')}</span>` : '<span class="bedtag ok">Alleen echte bedden</span>';
+const bedIcon = warn => warn
+  ? '<svg viewBox="0 0 40 28" aria-hidden="true"><rect x="4" y="3" width="32" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="16" width="32" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 2v25M36 2v25" stroke="currentColor" stroke-width="2.4"/></svg>'
+  : '<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24V6M37 24V15M3 15h34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="6" y="9" width="9" height="6" rx="2" fill="currentColor"/></svg>';
+
+const $ = id => document.getElementById(id);
+const st = {dest:'alle', age:16, g:'albufeira', all:false, t:'kosten'};
+// Topkeuzes voor de voorpagina (max. 7). Zet hier de id's van je beste huizen, of geef een huis top:true.
+const TOP = new Set(['villa-areia-branca','casa-sol-nascente','oura-beach-villa','centre-party-apartments','star-beach-apartments','villa-kokkini','casa-santa-cristina']);
+const TOPN = 7;
+const ids = ['group','strip','sort','pool','realbeds'];
+try{const s=JSON.parse(localStorage.getItem('z16d')||'{}');if(s.age)st.age=+s.age;ids.forEach(k=>{if(s[k]!=null){const e=$(k);e.type==='checkbox'?e.checked=s[k]:e.value=s[k]}})}catch(e){}
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Loopminuten: ongeveer 80 meter per minuut (rustig wandeltempo)
+const walk = v => Math.max(1,Math.round(v/80));
+const m = v => walk(v)+' min'+(walk(v)>30?' (taxi)':'');
+function link(h){
+  const base = h.url || 'https://www.booking.com/searchresults.html?ss='+encodeURIComponent(DEST[h.d].q);
+  const a = AFF[h.via]; if(!a||!a.id||!a.param) return base;
+  return base+(base.includes('?')?'&':'?')+a.param+'='+encodeURIComponent(a.id);
+}
+
+function card(h){
+  const f0=h.photos.find(p=>p[0]); const pic = f0 ? `<img src="${esc(f0[0])}" alt="${esc(h.name)}" loading="lazy">` : `<div class="ph">${h.photos.length} foto's van ${esc(h.name)}</div>`;
+  return `<article class="card" data-id="${h.id}">
+    <div class="photo" style="--g:${DEST[h.d].g}">${pic}
+      <div class="badges"><span class="age" title="Minimale leeftijd van de oudste">${h.minAge}+</span><span class="via">${esc(h.via)}</span></div>
+      ${walk(h.strip)<=7?`<span class="near">${walk(h.strip)} min lopen naar de Strip</span>`:''}</div>
+    <div class="body">
+      <div class="place">${DEST[h.d].name} · ${esc(h.type)}</div>
+      <h3>${esc(h.name)}</h3>
+      <div class="chips"><span><b>${h.sleeps}</b> personen</span><span><b>${h.rooms}</b> slaapkamers</span>${h.pool?'<span><b>Zwembad</b></span>':''}<span>Strip <b>${m(h.strip)}</b> lopen</span><span>Strand <b>${m(h.beach)}</b> lopen</span>${bedSum(h)}</div>
+      <p class="cond">${h.parents?'Toestemmingsformulier ouders nodig. ':''}${esc(h.extra.replace(/\.$/,''))}.</p>
+      <div class="foot"><div class="price"><small>vanaf</small>€ ${h.price}<small>p.p. per nacht</small></div>
+      <button type="button" class="more" data-id="${h.id}">Meer info</button></div>
+    </div></article>`;
+}
+
+function render(){
+  const g=+$('group').value, max=+$('strip').value, pool=$('pool').checked, sort=$('sort').value;
+  try{localStorage.setItem('z16d',JSON.stringify({age:st.age,...Object.fromEntries(ids.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]))}))}catch(e){}
+  [...$('age').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.age));
+  $('dsel').value=st.dest;
+  $('msg').innerHTML = st.age>=18
+    ? '<div class="info">Met een 18-plusser in de groep kun je bijna overal boeken. Hieronder zie je alle huizen, ook die alleen voor groepen met een 18-plusser zijn.</div>'
+    : `<div class="info warn">De oudste is ${st.age}: je ziet alleen huizen die groepen zonder 18-plusser toelaten. Meestal heb je een toestemmingsformulier van je ouders nodig.</div>`;
+  const base=H.filter(h=>h.minAge<=st.age && h.sleeps>=g && walk(h.strip)<=max && (!pool||h.pool) && (!$('realbeds').checked||!h.bedWarn));
+  const counts={alle:base.length}; base.forEach(h=>counts[h.d]=(counts[h.d]||0)+1);
+  $('tabs').innerHTML=[['alle','Alle'],...Object.entries(DEST).map(([k,v])=>[k,v.name])]
+    .map(([k,n])=>`<button class="tab" data-d="${k}" aria-pressed="${st.dest===k}">${n}<span>${counts[k]||0}</span></button>`).join('');
+  const list=base.filter(h=>st.dest==='alle'||h.d===st.dest)
+    .sort((a,b)=>sort==='exp'?b.price-a.price:sort==='strip'?a.strip-b.strip:sort==='size'?b.sleeps-a.sleeps:a.price-b.price);
+  const where=st.dest==='alle'?'':' in '+DEST[st.dest].name;
+  const limited=!st.all && list.length>TOPN;
+  const shown=limited?[...list.filter(h=>TOP.has(h.id)||h.top),...list.filter(h=>!(TOP.has(h.id)||h.top))].slice(0,TOPN):list;
+  $('count').textContent=limited?'Onze topkeuzes'+where:list.length+(list.length===1?' huis':' huizen')+where;
+  $('more').innerHTML=limited?`<button type="button" class="allbtn" id="showall">Bekijk alle ${list.length} huizen${where}</button>`:'';
+  $('list').classList.toggle('row',limited);
+  $('list').innerHTML=list.length?shown.map(card).join(''):
+    `<div class="empty"><b>Geen huizen met deze filters.</b><br>Probeer een kleinere groep of meer loopminuten naar de Strip.<br><button type="button" id="reset">Filters wissen</button></div>`;
+}
+
+function renderGuide(){
+  const d=DEST[st.g], G=GUIDE[st.g];
+  const topics=G.topics;
+  const T=topics.find(t=>t.id===st.t)||topics[0];
+  $('gtabs').innerHTML=Object.entries(DEST).map(([k,v])=>`<button class="gtab" data-g="${k}" aria-pressed="${st.g===k}">${v.name}</button>`).join('');
+  $('gbody').innerHTML=`<p class="gintro">${d.land}. ${G.intro}</p>
+    <dl class="quick4">${G.quick.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+    <div class="ttabs" role="group" aria-label="Onderwerp">${topics.map(t=>`<button type="button" class="ttab" data-t="${t.id}" aria-pressed="${t.id===st.t}">${t.name}</button>`).join('')}</div>
+    <article class="tcard"><h3>${T.title}</h3>
+      ${T.rows?`<table class="ktable"><tbody>${T.rows.map((r,i)=>`<tr class="${i===T.rows.length-1?'tot':''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`:''}
+      ${T.list?`<ul class="tlist">${T.list.map(([b,x])=>`<li><b>${b}</b><span>${x}</span></li>`).join('')}</ul>`:''}
+      ${T.tips?`<ul class="ttips">${T.tips.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+      ${T.note?`<p class="tnote">${T.note}</p>`:''}
+    </article>`;
+}
+
+function setDest(d,scroll){st.dest=DEST[d]?d:'alle';if(DEST[d]){st.g=d;renderGuide()}history.replaceState(null,'','#'+st.dest);render();if(scroll)$('huizen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setDest(b.dataset.d)});
+$('gtabs').addEventListener('click',e=>{const b=e.target.closest('.gtab');if(b){st.g=b.dataset.g;renderGuide()}});
+$('gbody').addEventListener('click',e=>{const b=e.target.closest('.ttab');if(b){st.t=b.dataset.t;renderGuide()}});
+$('age').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.age=+b.dataset.v;render()}});
+$('dsel').addEventListener('change',e=>setDest(e.target.value));
+$('search').addEventListener('submit',e=>{e.preventDefault();st.all=true;setDest($('dsel').value,true)});
+function showAll(){st.all=true;render();history.replaceState(null,'','#alle-huizen');$('huizen').scrollIntoView()}
+$('more').addEventListener('click',e=>{if(e.target.closest('#showall'))showAll()});
+$('list').addEventListener('click',e=>{if(e.target.id==='reset'){$('group').value='2';$('strip').value='999';$('pool').checked=false;$('realbeds').checked=false;render()}});
+ids.forEach(k=>$(k).addEventListener('change',render));
+const tick='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1a9e5c"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const cross='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ff5d3a"/><path d="M12 12l10 10M22 12l-10 10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>';
+// Delen via WhatsApp. Zet SITE_URL op je echte adres (bijv. 'https://vriendenvilla.nl/') zodra je dat hebt.
+const SITE_URL = 'https://vriendenvilla.nl/';
+const pageUrl = () => SITE_URL || (location.origin + location.pathname);
+function waLink(h){
+  const D=DEST[h.d], w=walk(h.strip);
+  const lid={Villa:'deze villa',Appartement:'dit appartement',Huis:'dit huis',Hotel:'dit hotel',Studio:'deze studio',Hostel:'dit hostel'}[h.type]||'dit huis';
+  const txt=`Kijk ${lid} in ${D.name}! 🏖️\n${h.name}: ${h.minAge}+ toegestaan, ${w} min lopen naar de Strip, tot ${h.sleeps} personen, vanaf € ${h.price} p.p. per nacht.\n👉 ${pageUrl()}#huis-${h.id}`;
+  return 'https://wa.me/?text='+encodeURIComponent(txt);
+}
+const waIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3Z"/></svg>';
+function detail(h){
+  const D=DEST[h.d], ok=h.minAge<=st.age, w=walk(h.strip), wb=walk(h.beach);
+  const hues=[0,24,-18,40,-30,12,-8,30,-24];
+  const slides=h.photos.map((p,i)=>`<div class="slide" style="--sg:${D.g}${p[0]?'':`;filter:hue-rotate(${hues[i%hues.length]}deg)`}">${p[0]?`<img src="${esc(p[0])}" alt="${esc(p[1])}" loading="lazy">`:`<div>${esc(p[1])}<small>Voorbeeldfoto</small></div>`}</div>`).join('');
+  const thumbs=h.photos.map((p,i)=>`<button type="button" data-go="${i}" aria-current="${i===0}">${esc(p[1].split(':')[0])}</button>`).join('');
+  const beds=h.beds.length?`<div><h3>Slaapindeling</h3><div class="beds">${h.beds.map(b=>`<div class="bed ${b[2]?'warn':''}">${bedIcon(b[2])}<div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div></div>`).join('')}</div>
+    <p class="bednote">${h.bedWarn?'Let op: niet iedereen slaapt in een gewoon bed. Spreek vooraf af wie waar slaapt.':'Iedereen slaapt in een gewoon bed: geen stapelbedden of slaapbank.'}</p></div>`:'';
+  const desc=h.desc?esc(h.desc):`${esc(h.type)} in ${D.name} voor maximaal ${h.sleeps} personen, met ${h.rooms} slaapkamers${h.pool?' en een zwembad':''}. Je loopt in ongeveer ${w} minuten naar de Strip en in ${wb} minuten naar het strand${w>30?'; naar de Strip neem je meestal een taxi':''}.`;
+  const who=st.age>=18?'een groep met een 18-plusser':`een groep waarvan de oudste ${st.age} is`;
+  const chk=ok
+    ? `<div class="check">${tick}<div><b>${h.minAge<18?h.minAge+'+ toegestaan: hier mag je boeken zonder 18-plusser':'Alleen met een 18-plusser in de groep'}</b><span>${h.checked?'Leeftijdsregel gecheckt op '+esc(h.checked)+'.':'Nog niet gecheckt: dit is een voorbeeldhuis.'} Past bij ${who}.</span></div></div>`
+    : `<div class="check no">${cross}<div><b>Niet voor jullie groep: de oudste moet minimaal ${h.minAge} zijn</b><span>Dit huis past niet bij ${who}.</span></div></div>`;
+  return `<div class="dscroll">
+    <div class="dpic"><div class="gal" id="gal" tabindex="0" aria-label="Foto's">${slides}</div>
+      <button class="nav prev" type="button" data-step="-1" aria-label="Vorige foto">&lsaquo;</button><button class="nav next" type="button" data-step="1" aria-label="Volgende foto">&rsaquo;</button>
+      <span class="cap" id="cap">${esc(h.photos[0][1])}</span><span class="count" id="cnt">1 / ${h.photos.length}</span>
+      <button class="x" type="button" data-close aria-label="Sluiten">&times;</button>
+      <div class="badges"><span class="age">${h.minAge}+</span><span class="via">${esc(h.via)}</span></div></div>
+    <div class="thumbs" role="group" aria-label="Kies foto">${thumbs}</div>
+    <div class="dbody">
+      <div class="dhead"><div class="place">${D.name}, ${D.land.split(' · ')[0]} · ${esc(h.type)}</div><h2 id="dtitle">${esc(h.name)}</h2></div>
+      ${chk}
+      <dl class="tiles">
+        <div class="tile ${w<=7?'hot':''}"><dt>Lopen naar de Strip</dt><dd>${w} <small>min</small></dd></div>
+        <div class="tile"><dt>Lopen naar het strand</dt><dd>${wb} <small>min</small></dd></div>
+        <div class="tile"><dt>Personen</dt><dd>${h.sleeps} <small>max.</small></dd></div>
+        <div class="tile"><dt>Slaapkamers</dt><dd>${h.rooms}</dd></div>
+        <div class="tile"><dt>Zwembad</dt><dd>${h.pool?'Ja':'Nee'}</dd></div>
+      </dl>
+      ${beds}
+      <div class="dcols">
+        <div><h3>Over dit huis</h3><p>${desc}</p></div>
+        <div><h3>Wat moet je regelen?</h3><ul>
+          ${h.parents?'<li>Toestemmingsformulier van je ouders, met een kopie van hun ID</li>':''}
+          <li>${esc(h.extra)}</li>
+          <li>Geldig paspoort of ID-kaart voor iedereen</li>
+          <li>Lees de huisregels bij ${esc(h.via)} nog even na voordat je betaalt</li></ul></div>
+        <div><h3>Ligging in ${D.name}</h3><p>${GUIDE[h.d].strip.title}. ${GUIDE[h.d].strip.text}</p>
+          <button type="button" class="dlink" data-guide="${h.d}">Tips voor ${D.name}</button></div>
+      </div>
+    </div></div>
+    <div class="dbar"><div class="price"><small>vanaf</small>€ ${h.price}<small>p.p. per nacht</small></div>
+      <div class="dact"><a class="wa" href="${esc(waLink(h))}" target="_blank" rel="noopener" aria-label="Deel via WhatsApp">${waIcon}<span>Deel via WhatsApp</span></a>
+      <a class="book" href="${esc(link(h))}" target="_blank" rel="noopener sponsored"><span class="bo">Bekijk op</span>${esc(h.via)} <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>`;
+}
+const dlg=$('dlg');
+function openHouse(id,push){
+  const h=H.find(x=>x.id===id); if(!h) return;
+  dlg.innerHTML=detail(h);
+  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+  dlg.querySelector('.dscroll').scrollTop=0; gi=0;
+  $('gal').addEventListener('scroll',()=>{clearTimeout(window._gt);window._gt=setTimeout(syncSlide,60)});
+  dlg._caps=h.photos.map(p=>p[1]);
+  if(push) history.replaceState(null,'','#huis-'+id);
+}
+let gi=0;
+function goSlide(i){const g=$('gal');if(!g)return;const n=g.children.length;i=Math.max(0,Math.min(n-1,i));g.scrollTo({left:i*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function syncSlide(){const g=$('gal');if(!g)return;const i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));if(i===gi)return;gi=i;
+  const caps=[...dlg.querySelectorAll('.thumbs button')];caps.forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  $('cnt').textContent=(i+1)+' / '+g.children.length;$('cap').textContent=(dlg._caps||[])[i]||'';}
+function closeHouse(){ if(dlg.open) dlg.close(); }
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goSlide(gi+1)}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(gi-1)}});
+dlg.addEventListener('close',()=>{ if(location.hash.startsWith('#huis-')) history.replaceState(null,'','#'+st.dest); });
+dlg.addEventListener('click',e=>{
+  if(e.target===dlg||e.target.closest('[data-close]')) return closeHouse();
+  const st_=e.target.closest('[data-step]'); if(st_) return goSlide(gi+ +st_.dataset.step);
+  const gb=e.target.closest('[data-go]'); if(gb) return goSlide(+gb.dataset.go);
+  const g=e.target.closest('[data-guide]');
+  if(g){closeHouse();st.g=g.dataset.guide;renderGuide();$('gids').scrollIntoView();}
+});
+$('list').addEventListener('click',e=>{
+  if(e.target.closest('#reset')) return;
+  const c=e.target.closest('[data-id]'); if(c) openHouse(c.dataset.id,true);
+});
+{const b=$('mbtn'),L=$('links');
+ const set=o=>{L.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.lastChild.textContent=o?'Sluiten':'Menu'};
+ b.addEventListener('click',()=>set(!L.classList.contains('open')));
+ L.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+ document.addEventListener('click',e=>{if(!e.target.closest('nav'))set(false)});}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('huis-'))return openHouse(h.slice(5));closeHouse();if(h==='alle-huizen')return showAll();if(DEST[h]||h==='alle')setDest(h,true)});
+{const h=location.hash.slice(1);st.dest=DEST[h]?h:'alle';if(DEST[h])st.g=h;if(h==='alle-huizen')st.all=true;renderGuide();render();if(h.startsWith('huis-'))openHouse(h.slice(5))}
+}
+</script>
+</body>
+</html>
