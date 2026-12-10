@@ -29,10 +29,10 @@ nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
 .logo{display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none;background:var(--sun);color:#1d1400;border-radius:12px;padding:8px 12px;line-height:1}
 .logo svg{width:22px;height:22px;flex:none}
 .logo span{font:800 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
-.logo i{font:800 13px "Plus Jakarta Sans",sans-serif;font-style:normal;border-left:2px solid #1d140040;padding-left:8px;margin-left:2px}
+.logo i{font:800 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;font-style:normal;border-right:2px solid #1d140040;padding-right:9px;margin-right:1px}
 .logo:hover{filter:brightness(1.04)}
 .logo span,.logo i{flex:none;white-space:nowrap}
-@media(max-width:360px){.logo{gap:6px;padding:8px 10px}.logo span{font-size:18px}.logo svg{display:none}}
+@media(max-width:360px){.logo{gap:6px;padding:8px 10px}.logo span,.logo i{font-size:18px}.logo svg{display:none}}
 /* Mobiel eerst: menuknop + uitklapmenu; vanaf 900px de links naast elkaar */
 .mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 .mbtn svg{width:20px;height:20px}
@@ -268,7 +268,7 @@ dialog.dlg::backdrop{background:#05121dcc}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#alle" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Vriendenvilla</span><i>16+</i></a>
+  <a class="logo" href="#alle" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><i>16+</i><span>Vriendenvilla</span></a>
   <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Menu</button>
   <div class="links" id="links">
     <a class="l" href="#alle-huizen">Alle huizen</a>
