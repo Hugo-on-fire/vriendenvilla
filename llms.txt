@@ -1,0 +1,16 @@
+# Vriendenvilla
+
+> Vriendenvilla (vriendenvilla.nl) is een Nederlandse website voor vriendengroepen van 16 en 17 jaar die op vakantie willen zonder 18-plusser. De site verzamelt vakantiehuizen en appartementen in Albufeira (Portugal), Lloret de Mar (Spanje) en Chersonissos (Kreta, Griekenland) waar zulke groepen mogen verblijven, en geeft praktische reisinfo: kosten, uitgaan, vervoer, slapen en veiligheid.
+
+Belangrijk:
+- Boeken moet verplicht door iemand van 18 jaar of ouder (meestal een ouder); die hoeft niet mee op vakantie.
+- Alcohol kopen of drinken mag in Portugal, Spanje en Griekenland pas vanaf 18 jaar.
+- Prijzen zijn indicaties voor het hoogseizoen (juli/augustus). Laatst bijgewerkt: 10 december 2026.
+
+## Bestemmingen
+- [Vakantie met vrienden in Albufeira](https://vriendenvilla.nl/albufeira/): Een week Albufeira kost per persoon ongeveer € 975 – 1.675, inclusief vlucht, verblijf, eten, uitgaan en vervoer.
+- [Vakantie met vrienden in Lloret de Mar](https://vriendenvilla.nl/lloret-de-mar/): Een week Lloret de Mar kost per persoon ongeveer € 755 – 1.440, inclusief reis, verblijf, eten, uitgaan en vervoer.
+- [Vakantie met vrienden in Chersonissos](https://vriendenvilla.nl/chersonissos/): Een week Chersonissos kost per persoon ongeveer € 880 – 1.550, inclusief vlucht, verblijf, eten, uitgaan en vervoer.
+
+## Overig
+- [Homepage met vakantiehuizen](https://vriendenvilla.nl/): zoeken op oudste in de groep, groepsgrootte en loopminuten naar de Strip.
