@@ -18,7 +18,7 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
   - stuur Hugo eerst een concept.
 - [ ] **noindex van de homepage halen** zodra er echte huizen op staan (nu staan er voorbeeldhuizen). Daarna de homepage in `sitemap.xml` laten komen (gebeurt vanzelf via `tools/build.js`).
 - [ ] **Pagina per huis** maken (met VacationRental-schema) zodra de echte huizen er zijn.
-- [ ] **Contactadres** `info@vriendenvilla.nl` in de privacypagina: controleren dat dit adres echt bestaat (Hostinger e-mail). Staat in `CONTACT` in `tools/build.js`.
+- [ ] **E-mailadres toevoegen (later, als Hugo het aanmaakt).** Er is nog geen e-mailadres, dus de privacypagina noemt nu geen contactadres. Zodra Hugo een adres heeft (bijv. info@vriendenvilla.nl via Hostinger E-mails): vul `CONTACT` in `tools/build.js` in, draai `node tools/build.js` en stuur eerst een concept. Belangrijk: volgens de AVG hoort een privacyverklaring een contactmogelijkheid te hebben, dus dit niet te lang laten liggen.
 
 ## Belangrijk om te weten
 

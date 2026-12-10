@@ -3,7 +3,8 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://vriendenvilla.nl/';
-const CONTACT = 'info@vriendenvilla.nl';
+// Contactadres voor de privacypagina. Leeg = nog geen e-mailadres (zie CLAUDE.md, taak 'Contactadres').
+const CONTACT = '';
 const UPDATED = '10 december 2026', UPDATED_ISO = '2026-12-10';
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const grab = name => { const i = src.indexOf(`const ${name} = {`); const j = src.indexOf('\n};', i); return src.slice(i, j + 3); };
@@ -171,13 +172,13 @@ ${COOKIE_CSS}</style>
 <p class="lead">Kort gezegd: Vriendenvilla plaatst geen cookies, volgt je niet en verzamelt geen gegevens over jou.</p>
 </div></header>
 <main class="wrap">
-${P('Wie zijn wij?', `<p>Vriendenvilla (vriendenvilla.nl) helpt vriendengroepen van 16 en 17 jaar een vakantiehuis te vinden. Vragen over privacy? Mail naar <b>${CONTACT}</b>.</p>`)}
+${P('Wie zijn wij?', `<p>Vriendenvilla (vriendenvilla.nl) helpt vriendengroepen van 16 en 17 jaar een vakantiehuis te vinden. ${CONTACT ? `Vragen over privacy? Mail naar <b>${CONTACT}</b>.` : ''}</p>`)}
 ${P('Welke gegevens verzamelen wij?', `<p>Geen. Je hoeft geen account te maken, er zijn geen formulieren en we gebruiken geen bezoekersstatistieken.</p>`)}
 ${P('Cookies en opslag op je apparaat', `<ul><li><b>Geen cookies:</b> deze website plaatst geen cookies, ook geen tracking- of advertentiecookies.</li><li><b>Zoekfilters:</b> je keuzes in het zoekvak (zoals de oudste in de groep en de groepsgrootte) bewaart je browser in zijn eigen opslag, zodat je ze bij een volgend bezoek niet opnieuw hoeft in te vullen. Die gegevens blijven op je apparaat; wij krijgen ze niet.</li><li><b>Cookiemelding:</b> als je op "Oké" klikt, onthoudt je browser dat, zodat de melding niet steeds terugkomt.</li></ul><p>Je kunt deze opslag altijd wissen via de instellingen van je browser.</p>`)}
 ${P('Links naar aanbieders', `<p>Klik je op een knop als "Bekijk op Booking.com", dan ga je naar de website van die aanbieder. Daar gelden hun eigen privacy- en cookiebeleid. Die websites kunnen een cookie plaatsen waarmee ze zien dat je via Vriendenvilla kwam (een partnerlink).</p>`)}
 ${P('Delen via WhatsApp', `<p>De deelknop opent WhatsApp op je eigen telefoon of computer met een bericht dat je zelf verstuurt. Wij zien niet wat je deelt of met wie.</p>`)}
 ${P('Hosting en lettertypen', `<ul><li><b>Hosting:</b> de website staat bij Hostinger. Zoals bij elke website houdt de server korte logboeken bij (zoals je IP-adres en welke pagina is opgevraagd) voor beveiliging en het oplossen van storingen.</li><li><b>Lettertypen:</b> de lettertypen worden geladen via Google Fonts. Je browser maakt daarvoor verbinding met Google, waarbij je IP-adres naar Google gaat.</li></ul>`)}
-${P('Jouw rechten', `<p>Je hebt het recht om te vragen welke gegevens we van je hebben, en om die te laten aanpassen of verwijderen. Mail daarvoor naar ${CONTACT}. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>`)}
+${P('Jouw rechten', `<p>Je hebt het recht om te vragen welke gegevens we van je hebben, en om die te laten aanpassen of verwijderen${CONTACT ? `. Mail daarvoor naar ${CONTACT}` : ''}. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>`)}
 <p class="meta">Laatst bijgewerkt: ${UPDATED}.</p>
 </main>
 <footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a></div></footer>
