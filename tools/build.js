@@ -3,6 +3,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://vriendenvilla.nl/';
+const CONTACT = 'info@vriendenvilla.nl';
 const UPDATED = '10 december 2026', UPDATED_ISO = '2026-12-10';
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const grab = name => { const i = src.indexOf(`const ${name} = {`); const j = src.indexOf('\n};', i); return src.slice(i, j + 3); };
@@ -57,6 +58,13 @@ ul.tips li{margin:6px 0}
 footer{background:#0b1620;color:#a9b8c8;font-size:14px;padding:28px 0}
 footer a{color:#fff}
 @media(max-width:400px){.logo svg{display:none}.logo span,.logo i{font-size:18px}.cta{padding:0 12px;font-size:14px}}`;
+const COOKIE_CSS = `.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;background:#0b1620;color:#eaf1f8;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px -16px #000a;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font:14px/1.5 Inter,system-ui,sans-serif}
+.ckb[hidden]{display:none}
+.ckb p{margin:0;flex:1 1 260px}
+.ckb a{color:#ffc94a}
+.ckb button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#ffc94a;color:#1d1400;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}`;
+const COOKIE_HTML = P => `<div class="ckb" id="ckb" hidden role="region" aria-label="Cookiemelding"><p>Vriendenvilla plaatst <b>geen cookies</b> en volgt je niet. Je zoekfilters bewaren we alleen op je eigen apparaat. Klik je op een link naar een aanbieder, dan kan die website wel cookies plaatsen. <a href="${P}privacy/">Lees meer</a></p><button type="button" id="ckok">Oké</button></div>
+<script>{const b=document.getElementById('ckb');try{if(!localStorage.getItem('vv-ck'))b.hidden=false}catch(e){b.hidden=false}document.getElementById('ckok').onclick=()=>{try{localStorage.setItem('vv-ck','1')}catch(e){}b.hidden=true}}</script>`;
 const house = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>';
 const QUESTION = { kosten:'Wat kost een week {d}?', uitgaan:'Waar gaan Nederlanders uit in {d}?', vervoer:'Hoe kom je overal in {d}?', afspreken:'Waar spreek je af in {d}?', slapen:'Waar slaap je het best in {d}?', overdag:'Wat kun je overdag doen in {d}?', tips:'Tips van insiders voor {d}' };
 
@@ -105,7 +113,8 @@ ${t.note ? `<p class="note">${t.note}</p>` : ''}</section>`;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${CSS}</style>
+<style>${CSS}
+${COOKIE_CSS}</style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="../" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="../#${k}">Bekijk huizen</a></div></nav>
@@ -122,13 +131,62 @@ ${G.topics.map(section).join('\n')}
 <p class="meta">Laatst bijgewerkt: ${UPDATED}. Prijzen en clubnamen zijn een indicatie op basis van reisgidsen en jongerenreisorganisaties; check ze altijd vóór je vertrek.</p>
 <p><b>Andere bestemmingen</b></p><div class="others">${others}</div>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · Vakantiehuizen en reisinfo voor vriendengroepen onder de 18 · <a href="../">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span></div></footer>
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · Vakantiehuizen en reisinfo voor vriendengroepen onder de 18 · <a href="../">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
+${COOKIE_HTML('../')}
 </body>
 </html>
 `;
   fs.mkdirSync(path.join(ROOT, slug), { recursive: true });
   fs.writeFileSync(path.join(ROOT, slug, 'index.html'), html);
   pages.push({ url, D, G, T });
+}
+
+// ---------- privacy- en cookiepagina. LET OP: aanpassen zodra de site zelf cookies plaatst (zie CLAUDE.md)
+{
+  const url = SITE + 'privacy/';
+  const P = (h, b) => `<section><h2>${h}</h2>${b}</section>`;
+  const html = `<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy en cookies | Vriendenvilla</title>
+<meta name="description" content="Hoe Vriendenvilla omgaat met je gegevens: geen cookies, geen tracking, zoekfilters alleen op je eigen apparaat.">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>${CSS}
+main section p,main section li{max-width:68ch}
+main section ul{padding-left:20px}
+${COOKIE_CSS}</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="../" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="../#alle-huizen">Bekijk huizen</a></div></nav>
+<header class="hero"><div class="wrap">
+<p class="crumbs"><a href="../">Vriendenvilla</a> › Privacy en cookies</p>
+<h1>Privacy en cookies</h1>
+<p class="lead">Kort gezegd: Vriendenvilla plaatst geen cookies, volgt je niet en verzamelt geen gegevens over jou.</p>
+</div></header>
+<main class="wrap">
+${P('Wie zijn wij?', `<p>Vriendenvilla (vriendenvilla.nl) helpt vriendengroepen van 16 en 17 jaar een vakantiehuis te vinden. Vragen over privacy? Mail naar <b>${CONTACT}</b>.</p>`)}
+${P('Welke gegevens verzamelen wij?', `<p>Geen. Je hoeft geen account te maken, er zijn geen formulieren en we gebruiken geen bezoekersstatistieken.</p>`)}
+${P('Cookies en opslag op je apparaat', `<ul><li><b>Geen cookies:</b> deze website plaatst geen cookies, ook geen tracking- of advertentiecookies.</li><li><b>Zoekfilters:</b> je keuzes in het zoekvak (zoals de oudste in de groep en de groepsgrootte) bewaart je browser in zijn eigen opslag, zodat je ze bij een volgend bezoek niet opnieuw hoeft in te vullen. Die gegevens blijven op je apparaat; wij krijgen ze niet.</li><li><b>Cookiemelding:</b> als je op "Oké" klikt, onthoudt je browser dat, zodat de melding niet steeds terugkomt.</li></ul><p>Je kunt deze opslag altijd wissen via de instellingen van je browser.</p>`)}
+${P('Links naar aanbieders', `<p>Klik je op een knop als "Bekijk op Booking.com", dan ga je naar de website van die aanbieder. Daar gelden hun eigen privacy- en cookiebeleid. Die websites kunnen een cookie plaatsen waarmee ze zien dat je via Vriendenvilla kwam (een partnerlink).</p>`)}
+${P('Delen via WhatsApp', `<p>De deelknop opent WhatsApp op je eigen telefoon of computer met een bericht dat je zelf verstuurt. Wij zien niet wat je deelt of met wie.</p>`)}
+${P('Hosting en lettertypen', `<ul><li><b>Hosting:</b> de website staat bij Hostinger. Zoals bij elke website houdt de server korte logboeken bij (zoals je IP-adres en welke pagina is opgevraagd) voor beveiliging en het oplossen van storingen.</li><li><b>Lettertypen:</b> de lettertypen worden geladen via Google Fonts. Je browser maakt daarvoor verbinding met Google, waarbij je IP-adres naar Google gaat.</li></ul>`)}
+${P('Jouw rechten', `<p>Je hebt het recht om te vragen welke gegevens we van je hebben, en om die te laten aanpassen of verwijderen. Mail daarvoor naar ${CONTACT}. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>`)}
+<p class="meta">Laatst bijgewerkt: ${UPDATED}.</p>
+</main>
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a></div></footer>
+${COOKIE_HTML('../')}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, 'privacy'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'privacy', 'index.html'), html);
 }
 // sitemap: alleen pagina's die Google mag opnemen (de homepage staat nog op noindex zolang er voorbeeldhuizen op staan)
 const homeIndexable = !/name="robots" content="noindex/.test(src);

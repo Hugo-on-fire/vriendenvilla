@@ -1,0 +1,41 @@
+<!-- Toestemmingsmelding voor later: gebruik deze zodra de site zelf cookies gaat plaatsen
+     (bijv. Google Analytics). Vervang dan de huidige informatieve melding .ckb in index.html
+     en COOKIE_HTML/COOKIE_CSS in tools/build.js, vul GA_ID in en werk de privacypagina bij. -->
+<style>
+.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:620px;margin:0 auto;background:#0b1620;color:#eaf1f8;border-radius:16px;padding:16px;box-shadow:0 18px 40px -16px #000a;font:14px/1.5 Inter,system-ui,sans-serif}
+.ckb p{margin:0 0 12px}
+.ckb a{color:#ffc94a}
+.ckopts{display:grid;gap:8px;margin:0 0 12px}
+.ckopts label{display:flex;align-items:center;gap:10px;min-height:36px}
+.ckopts input{width:20px;height:20px;accent-color:#ffc94a}
+.ckbtns{display:flex;flex-wrap:wrap;gap:8px}
+.ckbtns button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:12px;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.ck1{border:0;background:#ffc94a;color:#1d1400}
+.ck2{border:1px solid #ffffff55;background:transparent;color:#fff}
+</style>
+<div class="ckb" id="ckb" hidden role="dialog" aria-label="Cookies" aria-describedby="cktxt">
+<p id="cktxt"><b>Cookies op Vriendenvilla</b><br>We gebruiken noodzakelijke opslag om de site te laten werken. Met jouw toestemming gebruiken we ook <b>statistiekcookies</b> (Google Analytics), zodat we zien welke pagina's populair zijn. <a href="privacy/">Meer info</a></p>
+<div class="ckopts" id="ckopts" hidden><label><input type="checkbox" checked disabled> Noodzakelijk (altijd aan)</label><label><input type="checkbox" id="ckstat"> Statistieken (Google Analytics)</label></div>
+<div class="ckbtns"><button type="button" class="ck2" id="ckset">Instellingen</button><button type="button" class="ck2" id="ckno">Alleen noodzakelijk</button><button type="button" class="ck1" id="ckyes">Accepteren</button></div>
+</div>
+<script>
+{
+// Toestemming voor cookies. Vul GA_ID in (bijv. 'G-XXXXXXX') zodra je Google Analytics hebt.
+const GA_ID = '';
+const KEY = 'vv-consent', box = document.getElementById('ckb');
+const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+const loadGA = () => {
+  if (!GA_ID || window.__ga) return; window.__ga = 1;
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA_ID, { anonymize_ip: true });
+};
+const save = stat => { try { localStorage.setItem(KEY, JSON.stringify({ stat, t: Date.now() })); } catch (e) {} box.hidden = true; if (stat) loadGA(); };
+const c = get();
+if (c) { if (c.stat) loadGA(); } else box.hidden = false;
+document.getElementById('ckyes').onclick = () => save(document.getElementById('ckopts').hidden ? true : document.getElementById('ckstat').checked || !document.getElementById('ckopts').hidden && document.getElementById('ckstat').checked);
+document.getElementById('ckno').onclick = () => save(false);
+document.getElementById('ckset').onclick = () => { const o = document.getElementById('ckopts'); o.hidden = !o.hidden; const y = document.getElementById('ckyes'); y.textContent = o.hidden ? 'Accepteren' : 'Keuze opslaan'; };
+window.vvCookies = () => { document.getElementById('ckstat').checked = !!(get() || {}).stat; box.hidden = false; };
+}
+</script>
