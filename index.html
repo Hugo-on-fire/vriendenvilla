@@ -131,6 +131,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 .cond{font-size:14px;color:var(--soft);margin:0}
 .foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
 .price{font:800 22px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.price.pna{font-size:17px}
 .price small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
 .go{background:var(--coral);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-size:15px}
 .go:hover{filter:brightness(1.06)}
@@ -358,9 +359,9 @@ dialog.dlg::backdrop{background:#05121dcc}
   </ol>
 </div></section>
 <section class="band houses" id="huizen"><div class="wrap">
-  <div class="head"><h2 id="count">Huizen</h2><span class="note">Voorbeeldhuizen om de site te testen; echte huizen krijgen hier hun eigen foto's.</span></div>
+  <div class="head"><h2 id="count">Huizen</h2><span class="note">Bij elk huis heeft de verhuurder zelf bevestigd dat groepen van 16+ welkom zijn.</span></div>
   <div id="msg"></div>
-  <p class="note" style="margin:-6px 0 16px;font-size:15px">Klik op <b>Meer info</b> voor foto's en bedden, en boek via onze link direct bij de aanbieder.</p>
+  <p class="note" style="margin:-6px 0 16px;font-size:15px">Klik op <b>Meer info</b> voor alle details, en boek via onze link direct bij de aanbieder.</p>
   <div class="tabs" role="group" aria-label="Bestemming" id="tabs"></div>
   <div class="grid" id="list"></div>
   <div id="more"></div>
@@ -561,43 +562,37 @@ const GUIDE = {
   }
 };
 
-// Voorbeelddata. Elk echt huis wordt één regel:
-// bestemming, naam, type, max pers., slaapkamers, prijs p.p./nacht, zwembad, oudste moet min. zijn, toestemming ouders, m tot Strip, m tot strand, platform, link, foto-URL, extra
+// Echte huizen: bij elk huis heeft de verhuurder (via Booking.com, 10 december 2026) bevestigd dat groepen van 16+ zonder 18-plusser mogen verblijven.
+// Elk huis is één regel: bestemming, naam, type, max pers., slaapkamers, prijs p.p./nacht, zwembad, oudste moet min. zijn, toestemming ouders, m tot Strip, m tot strand, platform, link (Stay22), foto-URL, extra
+// null = nog onbekend: dan laat de site dat gegeven weg (niets verzinnen).
 const H = [
-  ['albufeira','Villa Areia Branca','Villa',12,5,75,true,16,true,600,1200,'Booking.com','','','Borg € 200 p.p.'],
-  ['albufeira','Casa Sol Nascente','Appartement',8,3,60,true,16,true,250,700,'Booking.com','','','Borg € 150 p.p.'],
-  ['albufeira','Montechoro Pool Apartments','Appartement',6,3,55,true,17,true,150,1500,'Vrbo','','','Max. 6 personen'],
-  ['albufeira','Villa Rocha Baixinha','Villa',10,4,50,true,16,true,2400,900,'Vrbo','','','Stille uren na 23:00'],
-  ['albufeira','Old Town Patio House','Huis',8,4,70,false,18,false,1900,250,'Airbnb','','','Hoofdboeker 18+'],
-  ['albufeira','Oura Beach Villa','Villa',14,6,80,true,16,true,450,500,'Booking.com','','','Borg € 250 p.p.'],
-  ['lloret','Casa Santa Cristina','Villa',10,5,65,true,16,true,1800,1500,'Vrbo','','','Borg € 250 p.p.'],
-  ['lloret','Apartamentos Fenals','Appartement',6,3,55,true,17,true,700,300,'Booking.com','','','Borg € 100 p.p.'],
-  ['lloret','Centre Party Apartments','Appartement',6,2,50,false,16,true,120,400,'Booking.com','','','Kamers per 3'],
-  ['lloret','Villa Mas Romeu','Villa',12,6,70,true,18,false,2600,2100,'Airbnb','','','Hoofdboeker 18+'],
-  ['chersonissos','Villa Kokkini','Villa',10,5,60,true,16,true,800,600,'Vrbo','','','Borg € 150 p.p.'],
-  ['chersonissos','Star Beach Apartments','Appartement',6,3,50,true,16,true,200,150,'Booking.com','','','Vlak bij de haven'],
-  ['chersonissos','Anissaras Pool Villa','Villa',8,4,55,true,16,true,1600,700,'Booking.com','','','Gedeeld zwembad'],
-  ['chersonissos','Koutouloufari Village House','Huis',8,4,45,false,17,false,1300,1800,'Airbnb','','','Rustig dorp boven de stad'],
-].map(([d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra])=>({d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra}));
+  ['chersonissos','Villa Aliki Piskopiano','Villa',8,3,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fvilla-aliki-piskopiano-hersonissos.html','','Geef het noodnummer van een ouder op'],
+  ['chersonissos','Erofili Apartments','Appartement',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Ferofili-apartments.html','','Verhuurder akkoord met een groep van 6 onder de 18'],
+  ['chersonissos','Dream Villa Stalis','Villa',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fdream-villa-stalis.html','','Welkom zolang jullie je netjes gedragen'],
+  ['chersonissos','Villa Chrisa Seaview','Villa',null,null,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fvilla-chrisa-seaview-in-piskopiano-private-pool.html','','Een 18-plusser is verantwoordelijk voor de boeking; borg vooraf'],
+  ['chersonissos','Maison De Mare','Huis',10,4,null,false,16,false,null,240,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fmaison-de-mare-4br-central-luxury-beach-residence.html','','In het centrum, vlak bij het strand'],
+  ['chersonissos','4BR Newly Renovated Retreat','Huis',null,4,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2F4br-newly-renovated-retreat-tranquil-coastal-haven.html','','Borg contant per persoon bij aankomst'],
+  ['chersonissos','Aris Studios','Studio',null,null,null,null,16,true,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Faris-studios-hersonissos.html','','Geef vooraf door met hoeveel jullie zijn'],
+  ['lloret','Villa con Infinity pool','Villa',12,4,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fes%2Fvilla-con-infinity-pool.html','','Verhuurder werkt vaker met jongerengroepen van 16+'],
+  ['lloret','Villa Mimosa','Villa',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fes%2Fcosta-brava-holidays-villa-mimosa-sea-view-and-luxe.html','','Villa met zeezicht aan de Costa Brava'],
+  ['albufeira','Villa Redonda','Villa',null,5,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fpt%2Fvilla-redonda.html','','Brief van een volwassene nodig en een hogere borg'],
+  ['albufeira','Villa Crisandra','Villa',15,4,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fpt%2Fvilla-crisandra.html','','Een deel slaapt in stapelbedden; verwarming van het zwembad kost extra'],
+  ['albufeira','#418 Cozy & Bright Apartment','Appartement',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fpt%2F418-cozy-bright-apartment-spacious-retreat.html','','Geen feesten: de huisregels zijn verplicht'],
+].map(([d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra])=>({d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra,checked:'10 december 2026',bunk:/stapelbed/i.test(extra)}));
 // Optioneel per huis: checked = datum waarop de leeftijdsregel is gecheckt, desc = eigen beschrijving
-// Slaapindeling per huis (voorbeelddata). Codes: t = tweepersoonsbed, e2/e3 = 2 of 3 eenpersoonsbedden,
+// Slaapindeling per huis (vul in zodra bekend, bijv. 'villa-aliki-piskopiano':'t,e2,e2'). Codes: t = tweepersoonsbed, e2/e3 = 2 of 3 eenpersoonsbedden,
 // s = stapelbed, b = slaapbank in de woonkamer. Bij echte huizen kun je ook gewone tekst gebruiken.
-const BEDS = {
-  'villa-areia-branca':'t,e2,e2,e2,t,b','casa-sol-nascente':'t,e2,s,b','montechoro-pool-apartments':'t,e2,e2',
-  'villa-rocha-baixinha':'t,e2,e2,e2,b','old-town-patio-house':'t,e2,e2,e2','oura-beach-villa':'t,e2,e2,e2,e2,t,b',
-  'casa-santa-cristina':'t,e2,e2,e2,t','apartamentos-fenals':'t,e2,s','centre-party-apartments':'e3,e3',
-  'villa-mas-romeu':'t,e2,e2,e2,e2,t','villa-kokkini':'t,e2,e2,e2,e2','star-beach-apartments':'t,e2,e2',
-  'anissaras-pool-villa':'t,e2,e2,e2','koutouloufari-village-house':'t,e2,e2,s'
-};
+const BEDS = {};
 const BEDTXT = {t:'1 tweepersoonsbed',e2:'2 eenpersoonsbedden',e3:'3 eenpersoonsbedden',s:'1 stapelbed (2 pers.)',b:'Slaapbank (2 pers.)'};
 H.forEach(h=>{h.id=h.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');h.checked=h.checked||'';h.desc=h.desc||'';
   // Slaapindeling: [ruimte, bedden, waarschuwing?]
   let n=0; h.beds=(h.beds||BEDS[h.id]||'').split(',').filter(Boolean).map(c=>{c=c.trim();const txt=BEDTXT[c]||c;const room=c==='b'||/slaapbank/i.test(txt)&&!BEDTXT[c]?'Woonkamer':'Slaapkamer '+(++n);return [room,txt,/stapel|slaapbank/i.test(txt)]});
-  h.bedWarn=h.beds.some(b=>b[2]);
+  h.bedWarn=h.bunk||h.beds.some(b=>b[2]);
   // Foto's: [url, bijschrift]. Zonder echte foto's maken we voorbeeldvlakken met dezelfde bijschriften.
+  if(!h.photos&&!h.img){h.photos=[['',"Foto's bekijk je op "+h.via]]}
   if(!h.photos){h.photos=[['', 'Buitenkant'],['', h.pool?'Zwembad':'Terras'],['', 'Woonkamer'],...h.beds.filter(b=>b[0]!=='Woonkamer').map(b=>['', b[0]+': '+b[1]]),['', 'Keuken'],['', 'Badkamer']];if(h.img)h.photos[0][0]=h.img}
 });
-const bedSum = h => h.bedWarn ? `<span class="bedtag warn">Let op: ${[...new Set(h.beds.filter(b=>b[2]).map(b=>/stapel/i.test(b[1])?'stapelbed':'slaapbank'))].join(' en ')}</span>` : '<span class="bedtag ok">Alleen echte bedden</span>';
+const bedSum = h => h.bedWarn ? `<span class="bedtag warn">Let op: ${h.beds.some(b=>b[2])?[...new Set(h.beds.filter(b=>b[2]).map(b=>/stapel/i.test(b[1])?'stapelbed':'slaapbank'))].join(' en '):'stapelbedden'}</span>` : h.beds.length ? '<span class="bedtag ok">Alleen echte bedden</span>' : '';
 const bedIcon = warn => warn
   ? '<svg viewBox="0 0 40 28" aria-hidden="true"><rect x="4" y="3" width="32" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="16" width="32" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 2v25M36 2v25" stroke="currentColor" stroke-width="2.4"/></svg>'
   : '<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24V6M37 24V15M3 15h34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="6" y="9" width="9" height="6" rx="2" fill="currentColor"/></svg>';
@@ -605,7 +600,7 @@ const bedIcon = warn => warn
 const $ = id => document.getElementById(id);
 const st = {dest:'alle', age:16, g:'albufeira', all:false, t:'kosten'};
 // Topkeuzes voor de voorpagina (max. 7). Zet hier de id's van je beste huizen, of geef een huis top:true.
-const TOP = new Set(['villa-areia-branca','casa-sol-nascente','oura-beach-villa','centre-party-apartments','star-beach-apartments','villa-kokkini','casa-santa-cristina']);
+const TOP = new Set(['villa-aliki-piskopiano','maison-de-mare','villa-con-infinity-pool','villa-crisandra','villa-chrisa-seaview','villa-redonda','dream-villa-stalis']);
 const TOPN = 7;
 const ids = ['group','strip','sort','pool','realbeds'];
 try{const s=JSON.parse(localStorage.getItem('z16d')||'{}');if(s.age)st.age=+s.age;ids.forEach(k=>{if(s[k]!=null){const e=$(k);e.type==='checkbox'?e.checked=s[k]:e.value=s[k]}})}catch(e){}
@@ -614,6 +609,8 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // Loopminuten: ongeveer 80 meter per minuut (rustig wandeltempo)
 const walk = v => Math.max(1,Math.round(v/80));
 const m = v => walk(v)+' min'+(walk(v)>30?' (taxi)':'');
+const has = v => v!=null;
+const priceBox = h => has(h.price) ? `<div class="price"><small>vanaf</small>€ ${h.price}<small>p.p. per nacht</small></div>` : `<div class="price pna"><small>Prijs per datum</small>op ${esc(h.via)}</div>`;
 function link(h){
   const base = h.url || 'https://www.booking.com/searchresults.html?ss='+encodeURIComponent(DEST[h.d].q);
   const a = AFF[h.via]; if(!a||!a.id||!a.param) return base;
@@ -621,17 +618,17 @@ function link(h){
 }
 
 function card(h){
-  const f0=h.photos.find(p=>p[0]); const pic = f0 ? `<img src="${esc(f0[0])}" alt="${esc(h.name)}" loading="lazy">` : `<div class="ph">${h.photos.length} foto's van ${esc(h.name)}</div>`;
+  const f0=h.photos.find(p=>p[0]); const pic = f0 ? `<img src="${esc(f0[0])}" alt="${esc(h.name)}" loading="lazy">` : `<div class="ph">${h.photos.length>1?h.photos.length+" foto's van "+esc(h.name):esc(h.photos[0][1])}</div>`;
   return `<article class="card" data-id="${h.id}">
     <div class="photo" style="--g:${DEST[h.d].g}">${pic}
       <div class="badges"><span class="age" title="Minimale leeftijd van de oudste">${h.minAge}+</span><span class="via">${esc(h.via)}</span></div>
-      ${walk(h.strip)<=7?`<span class="near">${walk(h.strip)} min lopen naar de Strip</span>`:''}</div>
+      ${has(h.strip)&&walk(h.strip)<=7?`<span class="near">${walk(h.strip)} min lopen naar de Strip</span>`:''}</div>
     <div class="body">
       <div class="place">${DEST[h.d].name} · ${esc(h.type)}</div>
       <h3>${esc(h.name)}</h3>
-      <div class="chips"><span><b>${h.sleeps}</b> personen</span><span><b>${h.rooms}</b> slaapkamers</span>${h.pool?'<span><b>Zwembad</b></span>':''}<span>Strip <b>${m(h.strip)}</b> lopen</span><span>Strand <b>${m(h.beach)}</b> lopen</span>${bedSum(h)}</div>
+      <div class="chips">${has(h.sleeps)?`<span><b>${h.sleeps}</b> personen</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${bedSum(h)}</div>
       <p class="cond">${h.parents?'Toestemmingsformulier ouders nodig. ':''}${esc(h.extra.replace(/\.$/,''))}.</p>
-      <div class="foot"><div class="price"><small>vanaf</small>€ ${h.price}<small>p.p. per nacht</small></div>
+      <div class="foot">${priceBox(h)}
       <button type="button" class="more" data-id="${h.id}">Meer info</button></div>
     </div></article>`;
 }
@@ -644,12 +641,12 @@ function render(){
   $('msg').innerHTML = st.age>=18
     ? '<div class="info">Met een 18-plusser in de groep kun je bijna overal boeken. Hieronder zie je alle huizen, ook die alleen voor groepen met een 18-plusser zijn.</div>'
     : `<div class="info warn">De oudste is ${st.age}: je ziet alleen huizen die groepen zonder 18-plusser toelaten. Meestal heb je een toestemmingsformulier van je ouders nodig.</div>`;
-  const base=H.filter(h=>h.minAge<=st.age && h.sleeps>=g && walk(h.strip)<=max && (!pool||h.pool) && (!$('realbeds').checked||!h.bedWarn));
+  const base=H.filter(h=>h.minAge<=st.age && (!has(h.sleeps)||h.sleeps>=g) && (!has(h.strip)||walk(h.strip)<=max) && (!pool||h.pool) && (!$('realbeds').checked||!h.bedWarn));
   const counts={alle:base.length}; base.forEach(h=>counts[h.d]=(counts[h.d]||0)+1);
   $('tabs').innerHTML=[['alle','Alle'],...Object.entries(DEST).map(([k,v])=>[k,v.name])]
     .map(([k,n])=>`<button class="tab" data-d="${k}" aria-pressed="${st.dest===k}">${n}<span>${counts[k]||0}</span></button>`).join('');
   const list=base.filter(h=>st.dest==='alle'||h.d===st.dest)
-    .sort((a,b)=>sort==='exp'?b.price-a.price:sort==='strip'?a.strip-b.strip:sort==='size'?b.sleeps-a.sleeps:a.price-b.price);
+    .sort((a,b)=>{const n=(v,d)=>has(v)?v:d;return sort==='exp'?n(b.price,-1)-n(a.price,-1):sort==='strip'?n(a.strip,1e9)-n(b.strip,1e9):sort==='size'?n(b.sleeps,0)-n(a.sleeps,0):n(a.price,1e9)-n(b.price,1e9)});
   const where=st.dest==='alle'?'':' in '+DEST[st.dest].name;
   const limited=!st.all && list.length>TOPN;
   const shown=limited?[...list.filter(h=>TOP.has(h.id)||h.top),...list.filter(h=>!(TOP.has(h.id)||h.top))].slice(0,TOPN):list;
@@ -697,38 +694,39 @@ const pageUrl = () => SITE_URL || (location.origin + location.pathname);
 function waLink(h){
   const D=DEST[h.d], w=walk(h.strip);
   const lid={Villa:'deze villa',Appartement:'dit appartement',Huis:'dit huis',Hotel:'dit hotel',Studio:'deze studio',Hostel:'dit hostel'}[h.type]||'dit huis';
-  const txt=`Kijk ${lid} in ${D.name}! 🏖️\n${h.name}: ${h.minAge}+ toegestaan, ${w} min lopen naar de Strip, tot ${h.sleeps} personen, vanaf € ${h.price} p.p. per nacht.\n👉 ${pageUrl()}#huis-${h.id}`;
+  const bits=[h.minAge+'+ toegestaan',has(h.strip)?w+' min lopen naar de Strip':'',has(h.sleeps)?'tot '+h.sleeps+' personen':'',has(h.price)?'vanaf € '+h.price+' p.p. per nacht':''].filter(Boolean).join(', ');
+  const txt=`Kijk ${lid} in ${D.name}! 🏖️\n${h.name}: ${bits}.\n👉 ${pageUrl()}#huis-${h.id}`;
   return 'https://wa.me/?text='+encodeURIComponent(txt);
 }
 const waIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3Z"/></svg>';
 function detail(h){
   const D=DEST[h.d], ok=h.minAge<=st.age, w=walk(h.strip), wb=walk(h.beach);
   const hues=[0,24,-18,40,-30,12,-8,30,-24];
-  const slides=h.photos.map((p,i)=>`<div class="slide" style="--sg:${D.g}${p[0]?'':`;filter:hue-rotate(${hues[i%hues.length]}deg)`}">${p[0]?`<img src="${esc(p[0])}" alt="${esc(p[1])}" loading="lazy">`:`<div>${esc(p[1])}<small>Voorbeeldfoto</small></div>`}</div>`).join('');
+  const slides=h.photos.map((p,i)=>`<div class="slide" style="--sg:${D.g}${p[0]?'':`;filter:hue-rotate(${hues[i%hues.length]}deg)`}">${p[0]?`<img src="${esc(p[0])}" alt="${esc(p[1])}" loading="lazy">`:`<div>${esc(p[1])}<small>Tik op "Bekijk op ${esc(h.via)}"</small></div>`}</div>`).join('');
   const thumbs=h.photos.map((p,i)=>`<button type="button" data-go="${i}" aria-current="${i===0}">${esc(p[1].split(':')[0])}</button>`).join('');
   const beds=h.beds.length?`<div><h3>Slaapindeling</h3><div class="beds">${h.beds.map(b=>`<div class="bed ${b[2]?'warn':''}">${bedIcon(b[2])}<div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div></div>`).join('')}</div>
     <p class="bednote">${h.bedWarn?'Let op: niet iedereen slaapt in een gewoon bed. Spreek vooraf af wie waar slaapt.':'Iedereen slaapt in een gewoon bed: geen stapelbedden of slaapbank.'}</p></div>`:'';
-  const desc=h.desc?esc(h.desc):`${esc(h.type)} in ${D.name} voor maximaal ${h.sleeps} personen, met ${h.rooms} slaapkamers${h.pool?' en een zwembad':''}. Je loopt in ongeveer ${w} minuten naar de Strip en in ${wb} minuten naar het strand${w>30?'; naar de Strip neem je meestal een taxi':''}.`;
+  const desc=h.desc?esc(h.desc):`${esc(h.type)} in ${D.name}${has(h.sleeps)?' voor maximaal '+h.sleeps+' personen':''}${has(h.rooms)?', met '+h.rooms+' slaapkamers':''}${h.pool?(has(h.rooms)?' en':',')+' een zwembad':''}.${has(h.strip)?` Je loopt in ongeveer ${w} minuten naar de Strip${w>30?'; meestal neem je een taxi':''}.`:''}${has(h.beach)?` Naar het strand loop je ongeveer ${wb} minuten.`:''} Foto's, slaapindeling en prijzen per datum bekijk je op ${esc(h.via)}.`;
   const who=st.age>=18?'een groep met een 18-plusser':`een groep waarvan de oudste ${st.age} is`;
   const chk=ok
-    ? `<div class="check">${tick}<div><b>${h.minAge<18?h.minAge+'+ toegestaan: hier mag je boeken zonder 18-plusser':'Alleen met een 18-plusser in de groep'}</b><span>${h.checked?'Leeftijdsregel gecheckt op '+esc(h.checked)+'.':'Nog niet gecheckt: dit is een voorbeeldhuis.'} Past bij ${who}.</span></div></div>`
+    ? `<div class="check">${tick}<div><b>${h.minAge<18?h.minAge+'+ toegestaan: hier mag je boeken zonder 18-plusser':'Alleen met een 18-plusser in de groep'}</b><span>${h.checked?'De verhuurder bevestigde dit op '+esc(h.checked)+'.':'Nog niet gecheckt.'} Past bij ${who}.</span></div></div>`
     : `<div class="check no">${cross}<div><b>Niet voor jullie groep: de oudste moet minimaal ${h.minAge} zijn</b><span>Dit huis past niet bij ${who}.</span></div></div>`;
   return `<div class="dscroll">
     <div class="dpic"><div class="gal" id="gal" tabindex="0" aria-label="Foto's">${slides}</div>
-      <button class="nav prev" type="button" data-step="-1" aria-label="Vorige foto">&lsaquo;</button><button class="nav next" type="button" data-step="1" aria-label="Volgende foto">&rsaquo;</button>
-      <span class="cap" id="cap">${esc(h.photos[0][1])}</span><span class="count" id="cnt">1 / ${h.photos.length}</span>
+      ${h.photos.length>1?`<button class="nav prev" type="button" data-step="-1" aria-label="Vorige foto">&lsaquo;</button><button class="nav next" type="button" data-step="1" aria-label="Volgende foto">&rsaquo;</button>
+      <span class="cap" id="cap">${esc(h.photos[0][1])}</span><span class="count" id="cnt">1 / ${h.photos.length}</span>`:''}
       <button class="x" type="button" data-close aria-label="Sluiten">&times;</button>
       <div class="badges"><span class="age">${h.minAge}+</span><span class="via">${esc(h.via)}</span></div></div>
-    <div class="thumbs" role="group" aria-label="Kies foto">${thumbs}</div>
+    ${h.photos.length>1?`<div class="thumbs" role="group" aria-label="Kies foto">${thumbs}</div>`:''}
     <div class="dbody">
       <div class="dhead"><div class="place">${D.name}, ${D.land.split(' · ')[0]} · ${esc(h.type)}</div><h2 id="dtitle">${esc(h.name)}</h2></div>
       ${chk}
       <dl class="tiles">
-        <div class="tile ${w<=7?'hot':''}"><dt>Lopen naar de Strip</dt><dd>${w} <small>min</small></dd></div>
-        <div class="tile"><dt>Lopen naar het strand</dt><dd>${wb} <small>min</small></dd></div>
-        <div class="tile"><dt>Personen</dt><dd>${h.sleeps} <small>max.</small></dd></div>
-        <div class="tile"><dt>Slaapkamers</dt><dd>${h.rooms}</dd></div>
-        <div class="tile"><dt>Zwembad</dt><dd>${h.pool?'Ja':'Nee'}</dd></div>
+        ${has(h.strip)?`<div class="tile ${w<=7?'hot':''}"><dt>Lopen naar de Strip</dt><dd>${w} <small>min</small></dd></div>`:''}
+        ${has(h.beach)?`<div class="tile"><dt>Lopen naar het strand</dt><dd>${wb} <small>min</small></dd></div>`:''}
+        ${has(h.sleeps)?`<div class="tile"><dt>Personen</dt><dd>${h.sleeps} <small>max.</small></dd></div>`:''}
+        ${has(h.rooms)?`<div class="tile"><dt>Slaapkamers</dt><dd>${h.rooms}</dd></div>`:''}
+        ${has(h.pool)?`<div class="tile"><dt>Zwembad</dt><dd>${h.pool?'Ja':'Nee'}</dd></div>`:''}
       </dl>
       ${beds}
       <div class="dcols">
@@ -742,7 +740,7 @@ function detail(h){
           <button type="button" class="dlink" data-guide="${h.d}">Tips voor ${D.name}</button></div>
       </div>
     </div></div>
-    <div class="dbar"><div class="price"><small>vanaf</small>€ ${h.price}<small>p.p. per nacht</small></div>
+    <div class="dbar">${has(h.price)?priceBox(h):''}
       <div class="dact"><a class="wa" href="${esc(waLink(h))}" target="_blank" rel="noopener" aria-label="Deel via WhatsApp">${waIcon}<span>Deel via WhatsApp</span></a>
       <a class="book" href="${esc(link(h))}" target="_blank" rel="noopener sponsored"><span class="bo">Bekijk op</span>${esc(h.via)} <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>`;
 }
