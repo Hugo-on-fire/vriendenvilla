@@ -21,6 +21,8 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 - [ ] **Hugo vult zelf aan in de spreadsheet:** aantal personen per huis (Booking blokkeert automatisch uitlezen) en plaatsen met "(controleren)".
 - [x] **Aris Studios en Villa Mimosa** zijn door Hugo zelf nagevraagd: die mogen ook op de site (alle 12 huizen kloppen).
 - [x] **Echte huizen live gezet** (15 december 2026): 12 huizen met Stay22-links, voorbeeldhuizen eruit. Onbekende gegevens (prijs, loopafstand, foto's) laat de site weg (`null` in de lijst `H`).
+- [x] **Korte info en kenmerken per huis** live (15 december 2026): object `INFO` in `index.html`, in eigen woorden samengevat uit openbare advertenties (Booking blokkeert automatisch uitlezen). Hugo kan tekst of screenshots van Booking sturen om aan te vullen.
+- [ ] **Villa Mimosa:** op Airbnb staat dat de familie geen jongerengroepen accepteert. Hugo zegt het te hebben nagevraagd; laat hem checken dat het antwoord via Booking zwart op wit staat.
 - [x] **Homepage vindbaar in Google** (15 december 2026): noindex eraf, homepage staat in `sitemap.xml`.
 - [x] **Google Search Console** is door Hugo ingesteld (domein geverifieerd, sitemap ingediend).
 - [ ] **Aantal personen gevonden** (via openbare zoekresultaten) voor Villa Aliki (8), Maison De Mare (10), Villa con Infinity pool (12) en Villa Crisandra (15). Voor de andere 8 huizen nog onbekend: Hugo vult in.
