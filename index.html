@@ -597,14 +597,14 @@ const INFO = {
   ]
   },
   "erofili-apartments": {
+  "sleeps": 6, "sleepsTxt": "2–6", "sleepsNote": "per appartement",
   "beach": 160,
   "desc": "Appartementencomplex met 26 appartementen midden in Chersonissos, vlak bij de haven. Het zandstrand ligt op een paar minuten lopen. Er zijn studio's voor 3 personen en appartementen met 1 of 2 slaapkamers voor 4 tot 6 personen: met een grotere groep verdelen jullie je over een paar appartementen. Gerund door een familie.",
   "f": [
   "Airco",
   "Keukentje",
   "Gratis parkeren",
-  "Terras en tuin met bbq",
-  "Studio of appartement tot 6 pers."
+  "Terras en tuin met bbq"
   ]
   },
   "villa-on-the-mountain-by-the-sea": {
@@ -618,6 +618,7 @@ const INFO = {
   ]
   },
   "villa-chrisa-seaview": {
+  "sleeps": 8,
   "rooms": 3,
   "desc": "Villa van ongeveer 180 m² in Piskopiano, op de heuvel boven Chersonissos, met een eigen zwembad met uitzicht op zee en een volledig ingerichte keuken. 3 slaapkamers.",
   "f": [
@@ -653,6 +654,7 @@ const INFO = {
   ]
   },
   "aris-studios": {
+  "sleeps": 7, "sleepsTxt": "2–7", "sleepsNote": "per studio of appartement",
   "pool": false,
   "beach": 80,
   "desc": "Studio's midden in Chersonissos, direct aan het zandstrand en 2 minuten lopen van de haven. Het complex heeft 13 studio's, elk met een balkon. Er is geen eigen zwembad, maar je mag het zwembad van een partnerhotel gebruiken.",
@@ -709,6 +711,7 @@ const INFO = {
   ]
   },
   "418-cozy-bright-apartment": {
+  "sleeps": 6,
   "pool": true,
   "desc": "Appartement in Oura, de wijk naast de Strip van Albufeira, op ongeveer 2,6 km van het oude centrum. Met zwembad, tuin, airco en gratis parkeren.",
   "f": [
@@ -763,7 +766,7 @@ function card(h){
     <div class="body">
       <div class="place">${DEST[h.d].name} · ${esc(h.type)}</div>
       <h3>${esc(h.name)}</h3>
-      <div class="chips">${has(h.sleeps)?`<span><b>${h.sleeps}</b> personen</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool&&!(h.f||[]).some(x=>/zwembad/i.test(x))?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${(h.f||[]).filter(x=>!(h.bedWarn&&/stapel/i.test(x))).map(x=>`<span>${esc(x)}</span>`).join('')}${bedSum(h)}</div>
+      <div class="chips">${has(h.sleeps)?`<span><b>${h.sleepsTxt||h.sleeps}</b> personen${h.sleepsNote?' '+esc(h.sleepsNote):''}</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool&&!(h.f||[]).some(x=>/zwembad/i.test(x))?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${(h.f||[]).filter(x=>!(h.bedWarn&&/stapel/i.test(x))).map(x=>`<span>${esc(x)}</span>`).join('')}${bedSum(h)}</div>
       <div class="foot">${priceBox(h)}
       <button type="button" class="more" data-id="${h.id}">Meer info</button></div>
     </div></article>`;
@@ -860,7 +863,7 @@ function detail(h){
       <dl class="tiles">
         ${has(h.strip)?`<div class="tile ${w<=7?'hot':''}"><dt>Lopen naar de Strip</dt><dd>${w} <small>min</small></dd></div>`:''}
         ${has(h.beach)?`<div class="tile"><dt>Lopen naar het strand</dt><dd>${wb} <small>min</small></dd></div>`:''}
-        ${has(h.sleeps)?`<div class="tile"><dt>Personen</dt><dd>${h.sleeps} <small>max.</small></dd></div>`:''}
+        ${has(h.sleeps)?`<div class="tile"><dt>Personen</dt><dd>${h.sleepsTxt||h.sleeps} <small>${h.sleepsNote?esc(h.sleepsNote):'max.'}</small></dd></div>`:''}
         ${has(h.rooms)?`<div class="tile"><dt>Slaapkamers</dt><dd>${h.rooms}</dd></div>`:''}
         ${has(h.pool)?`<div class="tile"><dt>Zwembad</dt><dd>${h.pool?'Ja':'Nee'}</dd></div>`:''}
       </dl>
