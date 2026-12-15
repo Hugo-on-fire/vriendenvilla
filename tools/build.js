@@ -218,7 +218,7 @@ ${COOKIE_HTML('../')}
   fs.mkdirSync(path.join(ROOT, 'privacy'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'privacy', 'index.html'), html);
 }
-// sitemap: alleen pagina's die Google mag opnemen (de homepage staat nog op noindex zolang er voorbeeldhuizen op staan)
+// sitemap: alleen pagina's die Google mag opnemen (homepage alleen als die niet op noindex staat)
 const homeIndexable = !/name="robots" content="noindex/.test(src);
 const urls = [...(homeIndexable ? [SITE] : []), ...pages.map(p => p.url)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
