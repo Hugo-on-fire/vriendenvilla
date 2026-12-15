@@ -9,10 +9,18 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 3. **Na elke wijziging in `index.html`:** `node tools/build.js` draaien, zodat de bestemmingspagina's, privacypagina, sitemap, robots.txt en llms.txt bijgewerkt zijn.
 4. **Mobile first.** Altijd testen op 320, 360 en 390 px breed én op laptop. Niets mag buiten beeld vallen.
 5. **Geen persoonlijke gegevens** van Hugo op de site of in de repo (geen telefoonnummer, geen privé-e-mail). Commits met het noreply-adres van GitHub.
+6. **Taken zelf bijhouden.** Hugo wil dat Claude alle taken zelf opslaat en onthoudt. Elke nieuwe taak, afspraak of afgeronde stap meteen in dit handboek zetten (en committen), zodat een volgende sessie weet wat er speelt.
 
 ## Taken voor later (niet vergeten)
 
 - [x] **Cookiemelding en privacypagina aangepast voor statistiekcookies** (december 2026). De site gebruikt nu Google Tag Manager `GTM-NT72BGT5`, dat **alleen na toestemming** laadt (code in `.ckb`-script in `index.html` en `COOKIE_HTML` in `tools/build.js`). Klikken worden naar `dataLayer` gestuurd met `vvTrack()`: `meer_info`, `bekijk_aanbieder`, `deel_whatsapp`. Komt er ooit een nieuw soort cookie of script bij (bijv. advertenties), dan opnieuw de cookiemelding en de privacypagina aanpassen en eerst een concept sturen.
+- [x] **Booking-huizen met ster uit Gmail in een overzicht gezet** (december 2026). Google Spreadsheet "booking-huizen-16plus" in Hugo's Google Drive (tabblad "Booking 16+"), 12 huizen. Kolommen: naam, plaats, land, aantal personen, Booking-link, wat de verhuurder zei, Stay22-link. Claude kan erin schrijven via de Google Sheets-koppeling.
+- [x] **Stay22-affiliate links** voor alle 12 huizen. Hugo's Stay22-code (aid) is `villaswithpadel`. Formaat (door Hugo gekozen: "link A", komt direct op de villapagina): `https://www.stay22.com/allez/booking?aid=villaswithpadel&link=<Booking-link, URL-encoded>`. Geen datum of groep meegeven: dan stuurt Stay22 naar een zoekpagina in plaats van de villa.
+- [ ] **Wekelijkse taak** "Wekelijks: Booking-huizen met ster naar spreadsheet" (elke zondag 19:47, Amsterdam) zet nieuwe huizen met ster uit Gmail in de spreadsheet, inclusief Stay22-link. Alleen lezen in Gmail. **Hugo moet zelf** bij de taak op claude.ai/code/routines de koppelingen Gmail en Google Sheets toevoegen; Claude kan dat niet (niet beschikbaar voor deze organisatie). Zonder die koppelingen doet de taak niets.
+- [ ] **Hugo vult zelf aan in de spreadsheet:** aantal personen per huis (Booking blokkeert automatisch uitlezen) en plaatsen met "(controleren)".
+- [ ] **Aris Studios en Villa Mimosa** gaven nog geen duidelijk ja: niet op de site zetten tot dat wel zo is.
+- [ ] **Echte huizen op de site zetten** met hun Stay22-links (eerst concept naar Hugo). Daarna noindex van de homepage halen.
+- [ ] **Hugo:** oude `concept/*`-branches op GitHub verwijderen en Search Console instellen (TXT-record + sitemap).
 - [ ] **In Google Tag Manager een Google Analytics-tag instellen** (doet Hugo zelf in tagmanager.google.com): tag "Google-tag" met zijn Metings-ID (G-…), trigger "Initialization – All Pages", en daarna **Verzenden/Publiceren**. Zonder deze stap meet GTM nog niets.
 - [ ] **noindex van de homepage halen** zodra er echte huizen op staan (nu staan er voorbeeldhuizen). Daarna de homepage in `sitemap.xml` laten komen (gebeurt vanzelf via `tools/build.js`).
 - [ ] **Pagina per huis** maken (met VacationRental-schema) zodra de echte huizen er zijn.
