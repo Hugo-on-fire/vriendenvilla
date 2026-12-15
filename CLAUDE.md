@@ -19,7 +19,8 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 - [x] **Wekelijkse taak** "Wekelijks: Booking-huizen met ster naar spreadsheet" (elke zondag 19:47, Amsterdam) zet nieuwe huizen met ster uit Gmail in de spreadsheet, inclusief Stay22-link, en werkt dit handboek bij. Alleen lezen in Gmail. De taak draait in de Claude-sessie waarin Gmail en Google Sheets al gekoppeld zijn (losse koppelingen aan een taak toevoegen kan niet in deze organisatie). Hugo hoeft niets te doen.
 - [ ] **Hugo vult zelf aan in de spreadsheet:** aantal personen per huis (Booking blokkeert automatisch uitlezen) en plaatsen met "(controleren)".
 - [x] **Aris Studios en Villa Mimosa** zijn door Hugo zelf nagevraagd: die mogen ook op de site (alle 12 huizen kloppen).
-- [ ] **Echte huizen op de site zetten**: concept klaar op branch `concept/echte-huizen` (12 huizen met Stay22-links, voorbeeldhuizen eruit; onbekende gegevens zoals prijs en loopafstand worden weggelaten). Wacht op Hugo's "ja", dan mergen naar `main`. Daarna noindex van de homepage halen.
+- [x] **Echte huizen live gezet** (15 december 2026): 12 huizen met Stay22-links, voorbeeldhuizen eruit. Onbekende gegevens (prijs, loopafstand, foto's) laat de site weg (`null` in de lijst `H`).
+- [ ] **noindex van de homepage halen** nu er echte huizen op staan (eerst concept naar Hugo).
 - [ ] **Aantal personen gevonden** (via openbare zoekresultaten) voor Villa Aliki (8), Maison De Mare (10), Villa con Infinity pool (12) en Villa Crisandra (15). Voor de andere 8 huizen nog onbekend: Hugo vult in.
 - [ ] **Hugo:** oude `concept/*`-branches op GitHub verwijderen en Search Console instellen (TXT-record + sitemap).
 - [ ] **In Google Tag Manager een Google Analytics-tag instellen** (doet Hugo zelf in tagmanager.google.com): tag "Google-tag" met zijn Metings-ID (G-…), trigger "Initialization – All Pages", en daarna **Verzenden/Publiceren**. Zonder deze stap meet GTM nog niets.
