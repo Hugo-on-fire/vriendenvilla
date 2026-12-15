@@ -10,6 +10,7 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 4. **Mobile first.** Altijd testen op 320, 360 en 390 px breed én op laptop. Niets mag buiten beeld vallen.
 5. **Geen persoonlijke gegevens** van Hugo op de site of in de repo (geen telefoonnummer, geen privé-e-mail). Commits met het noreply-adres van GitHub.
 6. **Taken zelf bijhouden.** Hugo wil dat Claude alle taken zelf opslaat en onthoudt. Elke nieuwe taak, afspraak of afgeronde stap meteen in dit handboek zetten (en committen), zodat een volgende sessie weet wat er speelt.
+7. **Preview in de Claude-app bijwerken.** Na elke livegang ook het Claude-artifact "Vriendenvilla" (claude.ai/artifact/Ne1JKAuHE2xYb4bEdzq4Pu) opnieuw publiceren, anders ziet Hugo daar een oude versie.
 
 ## Taken voor later (niet vergeten)
 
