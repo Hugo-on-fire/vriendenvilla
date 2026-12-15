@@ -21,9 +21,9 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 - [x] **Aris Studios en Villa Mimosa** zijn door Hugo zelf nagevraagd: die mogen ook op de site (alle 12 huizen kloppen).
 - [x] **Echte huizen live gezet** (15 december 2026): 12 huizen met Stay22-links, voorbeeldhuizen eruit. Onbekende gegevens (prijs, loopafstand, foto's) laat de site weg (`null` in de lijst `H`).
 - [x] **Homepage vindbaar in Google** (15 december 2026): noindex eraf, homepage staat in `sitemap.xml`.
-- [ ] **Hugo: sitemap indienen in Google Search Console** (`https://vriendenvilla.nl/sitemap.xml`), na het verifiëren van het domein.
+- [x] **Google Search Console** is door Hugo ingesteld (domein geverifieerd, sitemap ingediend).
 - [ ] **Aantal personen gevonden** (via openbare zoekresultaten) voor Villa Aliki (8), Maison De Mare (10), Villa con Infinity pool (12) en Villa Crisandra (15). Voor de andere 8 huizen nog onbekend: Hugo vult in.
-- [ ] **Hugo:** oude `concept/*`-branches op GitHub verwijderen en Search Console instellen (TXT-record + sitemap).
+- [ ] **Hugo:** oude `concept/*`-branches op GitHub verwijderen.
 - [ ] **In Google Tag Manager een Google Analytics-tag instellen** (doet Hugo zelf in tagmanager.google.com): tag "Google-tag" met zijn Metings-ID (G-…), trigger "Initialization – All Pages", en daarna **Verzenden/Publiceren**. Zonder deze stap meet GTM nog niets.
 - [ ] **Pagina per huis** maken (met VacationRental-schema) zodra de echte huizen er zijn.
 - [ ] **E-mailadres toevoegen (later, als Hugo het aanmaakt).** Er is nog geen e-mailadres, dus de privacypagina noemt nu geen contactadres. Zodra Hugo een adres heeft (bijv. info@vriendenvilla.nl via Hostinger E-mails): vul `CONTACT` in `tools/build.js` in, draai `node tools/build.js` en stuur eerst een concept. Belangrijk: volgens de AVG hoort een privacyverklaring een contactmogelijkheid te hebben, dus dit niet te lang laten liggen.
