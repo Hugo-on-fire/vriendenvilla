@@ -567,7 +567,7 @@ const GUIDE = {
 // Elk huis is één regel: bestemming, naam, type, max pers., slaapkamers, prijs p.p./nacht, zwembad, oudste moet min. zijn, toestemming ouders, m tot Strip, m tot strand, platform, link (Stay22), foto-URL, extra
 // null = nog onbekend: dan laat de site dat gegeven weg (niets verzinnen).
 const H = [
-  ['chersonissos','Villa Aliki Piskopiano','Villa',8,3,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fvilla-aliki-piskopiano-hersonissos.html','','Geef het noodnummer van een ouder op'],
+  ['chersonissos','Villa Aliki Piskopiano','Villa',8,3,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fvilla-aliki-piskopiano-hersonissos.html','img/villa-aliki-piskopiano.webp','Geef het noodnummer van een ouder op'],
   ['chersonissos','Erofili Apartments','Appartement',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Ferofili-apartments.html','','Verhuurder akkoord met een groep van 6 onder de 18'],
   ['chersonissos','Dream Villa Stalis','Villa',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fdream-villa-stalis.html','','Welkom zolang jullie je netjes gedragen'],
   ['chersonissos','Villa Chrisa Seaview','Villa',null,null,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fvilla-chrisa-seaview-in-piskopiano-private-pool.html','','Een 18-plusser is verantwoordelijk voor de boeking; borg vooraf'],
@@ -726,6 +726,7 @@ H.forEach(h=>{h.id=h.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'
   h.bedWarn=h.bunk||h.beds.some(b=>b[2]);
   // Foto's: [url, bijschrift]. Zonder echte foto's maken we voorbeeldvlakken met dezelfde bijschriften.
   if(!h.photos&&!h.img){h.photos=[['',"Foto's bekijk je op "+h.via]]}
+  if(!h.photos&&h.img){h.photos=[[h.img,h.name]]}
   if(!h.photos){h.photos=[['', 'Buitenkant'],['', h.pool?'Zwembad':'Terras'],['', 'Woonkamer'],...h.beds.filter(b=>b[0]!=='Woonkamer').map(b=>['', b[0]+': '+b[1]]),['', 'Keuken'],['', 'Badkamer']];if(h.img)h.photos[0][0]=h.img}
 });
 const bedSum = h => h.bedWarn ? `<span class="bedtag warn">Let op: ${h.beds.some(b=>b[2])?[...new Set(h.beds.filter(b=>b[2]).map(b=>/stapel/i.test(b[1])?'stapelbed':'slaapbank'))].join(' en '):'stapelbedden'}</span>` : h.beds.length ? '<span class="bedtag ok">Alleen echte bedden</span>' : '';
