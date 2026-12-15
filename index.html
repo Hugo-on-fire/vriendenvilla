@@ -614,7 +614,7 @@ const INFO = {
   "f": [
   "2 badkamers",
   "Op een heuvel bij zee",
-  "Andere badplaats dan Chersonissos: taxi naar de Strip"
+  "Taxi naar de Strip"
   ]
   },
   "villa-chrisa-seaview": {
@@ -762,8 +762,7 @@ function card(h){
     <div class="body">
       <div class="place">${DEST[h.d].name} · ${esc(h.type)}</div>
       <h3>${esc(h.name)}</h3>
-      <div class="chips">${has(h.sleeps)?`<span><b>${h.sleeps}</b> personen</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${bedSum(h)}</div>
-      <p class="cond">${h.parents?'Toestemmingsformulier ouders nodig. ':''}${esc(h.extra.replace(/\.$/,''))}.</p>
+      <div class="chips">${has(h.sleeps)?`<span><b>${h.sleeps}</b> personen</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool&&!(h.f||[]).some(x=>/zwembad/i.test(x))?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${(h.f||[]).filter(x=>!(h.bedWarn&&/stapel/i.test(x))).map(x=>`<span>${esc(x)}</span>`).join('')}${bedSum(h)}</div>
       <div class="foot">${priceBox(h)}
       <button type="button" class="more" data-id="${h.id}">Meer info</button></div>
     </div></article>`;
