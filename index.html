@@ -576,7 +576,7 @@ const H = [
   ['chersonissos','Aris Studios','Studio',null,null,null,null,16,true,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Faris-studios-hersonissos.html','','Geef vooraf door met hoeveel jullie zijn'],
   ['lloret','Villa con Infinity pool','Villa',12,4,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fes%2Fvilla-con-infinity-pool.html','','Verhuurder werkt vaker met jongerengroepen van 16+'],
   ['lloret','Villa Mimosa','Villa',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fes%2Fcosta-brava-holidays-villa-mimosa-sea-view-and-luxe.html','','Villa met zeezicht aan de Costa Brava'],
-  ['albufeira','Villa Redonda','Villa',null,5,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fpt%2Fvilla-redonda.html','','Brief van een volwassene nodig en een hogere borg'],
+  ['albufeira','Full private villa - 300sqm Hammam Jacuzzi Heated Pool Billiard BBQ - Ideal & quiet location','Villa',null,5,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fpt%2Fvilla-redonda.html','img/villa-redonda.webp','Brief van een volwassene nodig en een hogere borg'],
   ['albufeira','Villa Crisandra','Villa',15,4,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fpt%2Fvilla-crisandra.html','','Een deel slaapt in stapelbedden; verwarming van het zwembad kost extra'],
   ['albufeira','#418 Cozy & Bright Apartment','Appartement',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fpt%2F418-cozy-bright-apartment-spacious-retreat.html','','Geen feesten: de huisregels zijn verplicht'],
 ].map(([d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra])=>({d,name,type,sleeps,rooms,price,pool,minAge,parents,strip,beach,via,url,img,extra,checked:'10 december 2026',bunk:/stapelbed/i.test(extra)}));
@@ -687,7 +687,7 @@ const INFO = {
   "Rustige wijk op de heuvel"
   ]
   },
-  "villa-redonda": {
+  "full-private-villa-300sqm-hammam-jacuzzi-heated-pool-billiard-bbq-ideal-quiet-location": {
   "desc": "Vrijstaande villa van 300 m² in een rustige wijk van Albufeira, met een verwarmd zwembad, jacuzzi, hammam, biljarttafel en bbq. 5 slaapkamers en 6 badkamers.",
   "f": [
   "300 m²",
@@ -737,7 +737,7 @@ const bedIcon = warn => warn
 const $ = id => document.getElementById(id);
 const st = {dest:'alle', age:16, g:'albufeira', all:false, t:'kosten'};
 // Topkeuzes voor de voorpagina (max. 7). Zet hier de id's van je beste huizen, of geef een huis top:true.
-const TOP = new Set(['villa-aliki-piskopiano','maison-de-mare','villa-con-infinity-pool','villa-crisandra','villa-chrisa-seaview','villa-redonda','villa-on-the-mountain-by-the-sea']);
+const TOP = new Set(['villa-aliki-piskopiano','maison-de-mare','villa-con-infinity-pool','villa-crisandra','villa-chrisa-seaview','full-private-villa-300sqm-hammam-jacuzzi-heated-pool-billiard-bbq-ideal-quiet-location','villa-on-the-mountain-by-the-sea']);
 const TOPN = 7;
 const ids = ['group','strip','sort','pool','realbeds'];
 try{const s=JSON.parse(localStorage.getItem('z16d')||'{}');if(s.age)st.age=+s.age;ids.forEach(k=>{if(s[k]!=null){const e=$(k);e.type==='checkbox'?e.checked=s[k]:e.value=s[k]}})}catch(e){}
