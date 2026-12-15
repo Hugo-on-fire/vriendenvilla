@@ -5,7 +5,7 @@ const ROOT = path.join(__dirname, '..');
 const SITE = 'https://vriendenvilla.nl/';
 // Contactadres voor de privacypagina. Leeg = nog geen e-mailadres (zie CLAUDE.md, taak 'Contactadres').
 const CONTACT = '';
-const UPDATED = '10 december 2026', UPDATED_ISO = '2026-12-10';
+const UPDATED = '15 december 2026', UPDATED_ISO = '2026-12-15';
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const grab = name => { const i = src.indexOf(`const ${name} = {`); const j = src.indexOf('\n};', i); return src.slice(i, j + 3); };
 const { DEST, GUIDE } = new Function(grab('DEST') + grab('GUIDE') + 'return {DEST,GUIDE};')();
@@ -59,13 +59,47 @@ ul.tips li{margin:6px 0}
 footer{background:#0b1620;color:#a9b8c8;font-size:14px;padding:28px 0}
 footer a{color:#fff}
 @media(max-width:400px){.logo svg{display:none}.logo span,.logo i{font-size:18px}.cta{padding:0 12px;font-size:14px}}`;
-const COOKIE_CSS = `.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;background:#0b1620;color:#eaf1f8;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px -16px #000a;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font:14px/1.5 Inter,system-ui,sans-serif}
+const COOKIE_CSS = `.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:620px;margin:0 auto;background:#0b1620;color:#eaf1f8;border-radius:16px;padding:16px;box-shadow:0 18px 40px -16px #000a;font:14px/1.5 Inter,system-ui,sans-serif}
 .ckb[hidden]{display:none}
-.ckb p{margin:0;flex:1 1 260px}
+.ckb p{margin:0 0 12px}
 .ckb a{color:#ffc94a}
-.ckb button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#ffc94a;color:#1d1400;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}`;
-const COOKIE_HTML = P => `<div class="ckb" id="ckb" hidden role="region" aria-label="Cookiemelding"><p>Vriendenvilla plaatst <b>geen cookies</b> en volgt je niet. Je zoekfilters bewaren we alleen op je eigen apparaat. Klik je op een link naar een aanbieder, dan kan die website wel cookies plaatsen. <a href="${P}privacy/">Lees meer</a></p><button type="button" id="ckok">Oké</button></div>
-<script>{const b=document.getElementById('ckb');try{if(!localStorage.getItem('vv-ck'))b.hidden=false}catch(e){b.hidden=false}document.getElementById('ckok').onclick=()=>{try{localStorage.setItem('vv-ck','1')}catch(e){}b.hidden=true}}</script>`;
+.ckopts{display:grid;gap:6px;margin:0 0 12px}
+.ckopts[hidden]{display:none}
+.ckopts label{display:flex;align-items:center;gap:10px;min-height:40px}
+.ckopts input{width:20px;height:20px;accent-color:#ffc94a;flex:none}
+.ckbtns{display:flex;flex-wrap:wrap;gap:8px}
+.ckbtns button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:12px;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.ck1{border:0;background:#ffc94a;color:#1d1400}
+.ck2{border:1px solid #ffffff55;background:transparent;color:#fff}
+@media(max-width:600px){.ckb{bottom:8px;left:8px;right:8px}}`;
+const COOKIE_HTML = P => `<div class="ckb" id="ckb" hidden role="dialog" aria-label="Cookies" aria-describedby="cktxt">
+<p id="cktxt"><b>Cookies op Vriendenvilla</b><br>We gebruiken noodzakelijke opslag om de site te laten werken. Met jouw toestemming gebruiken we ook <b>statistiekcookies</b> (Google Analytics), zodat we zien welke pagina's en huizen populair zijn. <a href="${P}privacy/">Meer info</a></p>
+<div class="ckopts" id="ckopts" hidden><label><input type="checkbox" checked disabled> Noodzakelijk (altijd aan)</label><label><input type="checkbox" id="ckstat"> Statistieken (Google Analytics)</label></div>
+<div class="ckbtns"><button type="button" class="ck2" id="ckset">Instellingen</button><button type="button" class="ck2" id="ckno">Alleen noodzakelijk</button><button type="button" class="ck1" id="ckyes">Accepteren</button></div>
+</div>
+<script>
+{
+// Statistieken via Google Tag Manager. Laadt ALLEEN na toestemming.
+const GTM_ID = 'GTM-NT72BGT5';
+const KEY = 'vv-consent', box = document.getElementById('ckb'), opts = document.getElementById('ckopts'), stat = document.getElementById('ckstat'), yes = document.getElementById('ckyes');
+window.dataLayer = window.dataLayer || [];
+const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+const loadGTM = () => {
+  if (!GTM_ID || window.__vvgtm) return; window.__vvgtm = 1;
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID; document.head.appendChild(s);
+};
+const save = ok => { try { localStorage.setItem(KEY, JSON.stringify({ stat: ok, t: Date.now() })); } catch (e) {} box.hidden = true; if (ok) loadGTM(); else if (window.__vvgtm) location.reload(); };
+const c = get();
+if (c) { if (c.stat) loadGTM(); } else box.hidden = false;
+yes.onclick = () => save(opts.hidden ? true : stat.checked);
+document.getElementById('ckno').onclick = () => save(false);
+document.getElementById('ckset').onclick = () => { opts.hidden = !opts.hidden; yes.textContent = opts.hidden ? 'Accepteren' : 'Keuze opslaan'; };
+window.vvCookies = () => { stat.checked = !!(get() || {}).stat; opts.hidden = false; yes.textContent = 'Keuze opslaan'; box.hidden = false; };
+// Klikken meten (wordt alleen naar Google gestuurd als Tag Manager geladen is)
+window.vvTrack = (event, data) => { dataLayer.push(Object.assign({ event }, data || {})); };
+}
+</script>`;
 const house = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>';
 const QUESTION = { kosten:'Wat kost een week {d}?', uitgaan:'Waar gaan Nederlanders uit in {d}?', vervoer:'Hoe kom je overal in {d}?', afspreken:'Waar spreek je af in {d}?', slapen:'Waar slaap je het best in {d}?', overdag:'Wat kun je overdag doen in {d}?', tips:'Tips van insiders voor {d}' };
 
@@ -132,7 +166,7 @@ ${G.topics.map(section).join('\n')}
 <p class="meta">Laatst bijgewerkt: ${UPDATED}. Prijzen en clubnamen zijn een indicatie op basis van reisgidsen en jongerenreisorganisaties; check ze altijd vóór je vertrek.</p>
 <p><b>Andere bestemmingen</b></p><div class="others">${others}</div>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · Vakantiehuizen en reisinfo voor vriendengroepen onder de 18 · <a href="../">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · Vakantiehuizen en reisinfo voor vriendengroepen onder de 18 · <a href="../">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a> · <a href="#" onclick="vvCookies();return false">Cookie-instellingen</a></div></footer>
 ${COOKIE_HTML('../')}
 </body>
 </html>
@@ -142,7 +176,7 @@ ${COOKIE_HTML('../')}
   pages.push({ url, D, G, T });
 }
 
-// ---------- privacy- en cookiepagina. LET OP: aanpassen zodra de site zelf cookies plaatst (zie CLAUDE.md)
+// ---------- privacy- en cookiepagina. Statistiekcookies via Google Tag Manager (alleen na toestemming).
 {
   const url = SITE + 'privacy/';
   const P = (h, b) => `<section><h2>${h}</h2>${b}</section>`;
@@ -152,7 +186,7 @@ ${COOKIE_HTML('../')}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy en cookies | Vriendenvilla</title>
-<meta name="description" content="Hoe Vriendenvilla omgaat met je gegevens: geen cookies, geen tracking, zoekfilters alleen op je eigen apparaat.">
+<meta name="description" content="Hoe Vriendenvilla omgaat met je gegevens en cookies: statistiekcookies alleen met jouw toestemming, geen advertentiecookies.">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -169,15 +203,16 @@ ${COOKIE_CSS}</style>
 <header class="hero"><div class="wrap">
 <p class="crumbs"><a href="../">Vriendenvilla</a> › Privacy en cookies</p>
 <h1>Privacy en cookies</h1>
-<p class="lead">Kort gezegd: Vriendenvilla plaatst geen cookies, volgt je niet en verzamelt geen gegevens over jou.</p>
+<p class="lead">Kort gezegd: we gebruiken alleen statistiekcookies als jij daar toestemming voor geeft, en we plaatsen geen advertentiecookies.</p>
 </div></header>
 <main class="wrap">
 ${P('Wie zijn wij?', `<p>Vriendenvilla (vriendenvilla.nl) helpt vriendengroepen van 16 en 17 jaar een vakantiehuis te vinden. ${CONTACT ? `Vragen over privacy? Mail naar <b>${CONTACT}</b>.` : ''}</p>`)}
-${P('Welke gegevens verzamelen wij?', `<p>Geen. Je hoeft geen account te maken, er zijn geen formulieren en we gebruiken geen bezoekersstatistieken.</p>`)}
-${P('Cookies en opslag op je apparaat', `<ul><li><b>Geen cookies:</b> deze website plaatst geen cookies, ook geen tracking- of advertentiecookies.</li><li><b>Zoekfilters:</b> je keuzes in het zoekvak (zoals de oudste in de groep en de groepsgrootte) bewaart je browser in zijn eigen opslag, zodat je ze bij een volgend bezoek niet opnieuw hoeft in te vullen. Die gegevens blijven op je apparaat; wij krijgen ze niet.</li><li><b>Cookiemelding:</b> als je op "Oké" klikt, onthoudt je browser dat, zodat de melding niet steeds terugkomt.</li></ul><p>Je kunt deze opslag altijd wissen via de instellingen van je browser.</p>`)}
+${P('Welke gegevens verzamelen wij?', `<p>Je hoeft geen account te maken en er zijn geen formulieren. Alleen als je daar toestemming voor geeft, meten we met Google Analytics hoe de site wordt gebruikt: welke pagina's en huizen worden bekeken en op welke knoppen wordt geklikt. Dat zijn gegevens over gebruik, niet over wie je bent.</p>`)}
+${P('Cookies en opslag op je apparaat', `<ul><li><b>Statistiekcookies (alleen met toestemming):</b> via Google Tag Manager laden we Google Analytics. Dat plaatst cookies om te meten hoeveel bezoekers we hebben en wat ze op de site doen. Zonder jouw toestemming wordt dit niet geladen. Google verwerkt deze gegevens voor ons; dat kan ook buiten de EU gebeuren, onder het EU-VS-gegevensprivacykader.</li><li><b>Geen advertentiecookies:</b> we plaatsen geen cookies om je te volgen voor advertenties.</li><li><b>Zoekfilters:</b> je keuzes in het zoekvak (zoals de oudste in de groep en de groepsgrootte) bewaart je browser in zijn eigen opslag, zodat je ze bij een volgend bezoek niet opnieuw hoeft in te vullen. Die gegevens blijven op je apparaat; wij krijgen ze niet.</li><li><b>Je cookiekeuze:</b> je browser onthoudt of je statistiekcookies hebt geaccepteerd of geweigerd, zodat de melding niet steeds terugkomt.</li></ul><p>Je kunt je keuze altijd wijzigen via <a href="#" onclick="vvCookies();return false">Cookie-instellingen</a>, en alles wissen via de instellingen van je browser.</p>`)}
 ${P('Links naar aanbieders', `<p>Klik je op een knop als "Bekijk op Booking.com", dan ga je naar de website van die aanbieder. Daar gelden hun eigen privacy- en cookiebeleid. Die websites kunnen een cookie plaatsen waarmee ze zien dat je via Vriendenvilla kwam (een partnerlink).</p>`)}
 ${P('Delen via WhatsApp', `<p>De deelknop opent WhatsApp op je eigen telefoon of computer met een bericht dat je zelf verstuurt. Wij zien niet wat je deelt of met wie.</p>`)}
 ${P('Hosting en lettertypen', `<ul><li><b>Hosting:</b> de website staat bij Hostinger. Zoals bij elke website houdt de server korte logboeken bij (zoals je IP-adres en welke pagina is opgevraagd) voor beveiliging en het oplossen van storingen.</li><li><b>Lettertypen:</b> de lettertypen worden geladen via Google Fonts. Je browser maakt daarvoor verbinding met Google, waarbij je IP-adres naar Google gaat.</li></ul>`)}
+${P('Google Search Console', `<p>We gebruiken Google Search Console om te zien hoe de site in Google wordt gevonden. Dit plaatst geen cookies bij jou.</p>`)}
 ${P('Jouw rechten', `<p>Je hebt het recht om te vragen welke gegevens we van je hebben, en om die te laten aanpassen of verwijderen${CONTACT ? `. Mail daarvoor naar ${CONTACT}` : ''}. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>`)}
 <p class="meta">Laatst bijgewerkt: ${UPDATED}.</p>
 </main>

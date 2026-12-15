@@ -12,10 +12,8 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 
 ## Taken voor later (niet vergeten)
 
-- [ ] **Cookiemelding en privacypagina aanpassen zodra de site cookies gaat plaatsen.** Nu plaatst de site géén cookies (alleen localStorage voor zoekfilters en de cookiemelding) en de teksten zeggen dat ook. Zodra er Google Analytics, een advertentie- of trackingscript, of een ander cookie bij komt:
-  - vervang de informatieve melding `.ckb` door de echte toestemmingsmelding uit `tools/cookie-toestemming-later.html` (in `index.html` én `COOKIE_HTML`/`COOKIE_CSS` in `tools/build.js`), en laad het script pas ná toestemming;
-  - werk de privacypagina bij (sectie "Cookies en opslag", "Welke gegevens verzamelen wij?", de intro en de omschrijving) en de datum "Laatst bijgewerkt";
-  - stuur Hugo eerst een concept.
+- [x] **Cookiemelding en privacypagina aangepast voor statistiekcookies** (december 2026). De site gebruikt nu Google Tag Manager `GTM-NT72BGT5`, dat **alleen na toestemming** laadt (code in `.ckb`-script in `index.html` en `COOKIE_HTML` in `tools/build.js`). Klikken worden naar `dataLayer` gestuurd met `vvTrack()`: `meer_info`, `bekijk_aanbieder`, `deel_whatsapp`. Komt er ooit een nieuw soort cookie of script bij (bijv. advertenties), dan opnieuw de cookiemelding en de privacypagina aanpassen en eerst een concept sturen.
+- [ ] **In Google Tag Manager een Google Analytics-tag instellen** (doet Hugo zelf in tagmanager.google.com): tag "Google-tag" met zijn Metings-ID (G-…), trigger "Initialization – All Pages", en daarna **Verzenden/Publiceren**. Zonder deze stap meet GTM nog niets.
 - [ ] **noindex van de homepage halen** zodra er echte huizen op staan (nu staan er voorbeeldhuizen). Daarna de homepage in `sitemap.xml` laten komen (gebeurt vanzelf via `tools/build.js`).
 - [ ] **Pagina per huis** maken (met VacationRental-schema) zodra de echte huizen er zijn.
 - [ ] **E-mailadres toevoegen (later, als Hugo het aanmaakt).** Er is nog geen e-mailadres, dus de privacypagina noemt nu geen contactadres. Zodra Hugo een adres heeft (bijv. info@vriendenvilla.nl via Hostinger E-mails): vul `CONTACT` in `tools/build.js` in, draai `node tools/build.js` en stuur eerst een concept. Belangrijk: volgens de AVG hoort een privacyverklaring een contactmogelijkheid te hebben, dus dit niet te lang laten liggen.
