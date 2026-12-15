@@ -131,6 +131,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 .cond{font-size:14px;color:var(--soft);margin:0}
 .foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
 .price{font:800 22px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.dcols ul.feats,.feats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}.dcols ul.feats li,.feats li{margin:0;background:#eef5fb;color:#0f1d2b;border-radius:999px;padding:6px 12px;font:600 14px Inter,sans-serif}.src{font-size:13px;color:var(--soft);margin-top:12px}
 .price.pna{font-size:17px}
 .price small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
 .go{background:var(--coral);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-size:15px}
@@ -583,8 +584,143 @@ const H = [
 // Slaapindeling per huis (vul in zodra bekend, bijv. 'villa-aliki-piskopiano':'t,e2,e2'). Codes: t = tweepersoonsbed, e2/e3 = 2 of 3 eenpersoonsbedden,
 // s = stapelbed, b = slaapbank in de woonkamer. Bij echte huizen kun je ook gewone tekst gebruiken.
 const BEDS = {};
+// Info per huis, in eigen woorden samengevat uit openbare advertenties (december 2026). Controleer details op Booking.
+const INFO = {
+  "villa-aliki-piskopiano": {
+  "sleeps": 8,
+  "rooms": 3,
+  "desc": "Gerenoveerde, traditionele wit-blauwe villa in het rustige dorpje Piskopiano, op de heuvel boven Chersonissos. Ongeveer 150 m² met 3 slaapkamers en 2 badkamers.",
+  "f": [
+  "150 m²",
+  "2 badkamers",
+  "Rustig dorp boven de stad"
+  ]
+  },
+  "erofili-apartments": {
+  "beach": 160,
+  "desc": "Appartementencomplex met 26 appartementen midden in Chersonissos, vlak bij de haven. Het zandstrand ligt op een paar minuten lopen. Er zijn studio's voor 3 personen en appartementen met 1 of 2 slaapkamers voor 4 tot 6 personen: met een grotere groep verdelen jullie je over een paar appartementen. Gerund door een familie.",
+  "f": [
+  "Airco",
+  "Keukentje",
+  "Gratis parkeren",
+  "Terras en tuin met bbq",
+  "Studio of appartement tot 6 pers."
+  ]
+  },
+  "dream-villa-stalis": {
+  "sleeps": 13,
+  "rooms": 6,
+  "desc": "Grote villa op een heuvel bij zee in Stalis (Stalida), een badplaats een paar kilometer ten oosten van Chersonissos. 6 slaapkamers voor maximaal 13 personen, met 2 badkamers.",
+  "f": [
+  "2 badkamers",
+  "Op een heuvel bij zee",
+  "Andere badplaats dan Chersonissos: taxi naar de Strip"
+  ]
+  },
+  "villa-chrisa-seaview": {
+  "rooms": 3,
+  "desc": "Villa van ongeveer 180 m² in Piskopiano, op de heuvel boven Chersonissos, met een eigen zwembad met uitzicht op zee en een volledig ingerichte keuken. 3 slaapkamers.",
+  "f": [
+  "180 m²",
+  "Eigen zwembad",
+  "Zeezicht",
+  "Volledige keuken"
+  ]
+  },
+  "maison-de-mare": {
+  "desc": "Ruim huis midden in Chersonissos, op ongeveer 3 minuten lopen van het strand. 4 slaapkamers met samen 9 bedden en 2 badkamers, voor maximaal 10 personen.",
+  "f": [
+  "9 bedden",
+  "2 badkamers",
+  "Airco",
+  "Wifi en smart-tv",
+  "Wasmachine",
+  "Geen zwembad",
+  "Geen gratis parkeren"
+  ]
+  },
+  "4br-newly-renovated-retreat": {
+  "rooms": null,
+  "sleeps": 10,
+  "pool": true,
+  "beach": 240,
+  "desc": "Pas gerenoveerd appartement midden in Chersonissos, op ongeveer 3 minuten lopen van het strand. Ongeveer 110 m², met een woonkamer en een buitenzwembad. Volgens advertenties plek voor ongeveer 10 personen.",
+  "f": [
+  "110 m²",
+  "Buitenzwembad",
+  "Inchecken 14:00–22:00",
+  "Uitchecken 12:00"
+  ]
+  },
+  "aris-studios": {
+  "pool": false,
+  "beach": 80,
+  "desc": "Studio's midden in Chersonissos, direct aan het zandstrand en 2 minuten lopen van de haven. Het complex heeft 13 studio's, elk met een balkon. Er is geen eigen zwembad, maar je mag het zwembad van een partnerhotel gebruiken.",
+  "f": [
+  "Aan het strand",
+  "Balkon",
+  "Zwembad bij partnerhotel",
+  "13 studio’s"
+  ]
+  },
+  "villa-con-infinity-pool": {
+  "desc": "Villa van 190 m² in Canyelles, een rustige baai naast Lloret de Mar, met een infinity-zwembad en uitzicht op zee. 4 slaapkamers en 5 badkamers voor maximaal 12 personen. Het strand van Canyelles ligt op korte loopafstand.",
+  "f": [
+  "190 m²",
+  "5 badkamers",
+  "Infinity-zwembad",
+  "Zeezicht",
+  "Airco",
+  "Wifi"
+  ]
+  },
+  "villa-mimosa": {
+  "sleeps": 16,
+  "pool": true,
+  "desc": "Grote, luxe villa in Serra Brava, een rustige wijk op de heuvel boven Lloret de Mar, met uitzicht op zee en op Lloret. Groot zwembad met buitenkeuken, airco, verwarming en snelle wifi. Plek voor 16 tot 18 personen.",
+  "f": [
+  "Groot zwembad",
+  "Buitenkeuken en bbq",
+  "Zeezicht",
+  "Airco",
+  "Wifi",
+  "Rustige wijk op de heuvel"
+  ]
+  },
+  "villa-redonda": {
+  "desc": "Vrijstaande villa van 300 m² in een rustige wijk van Albufeira, met een verwarmd zwembad, jacuzzi, hammam, biljarttafel en bbq. 5 slaapkamers en 6 badkamers.",
+  "f": [
+  "300 m²",
+  "6 badkamers",
+  "Verwarmd zwembad",
+  "Jacuzzi en hammam",
+  "Biljart",
+  "Bbq"
+  ]
+  },
+  "villa-crisandra": {
+  "desc": "Villa op loopafstand van het centrum en de stranden van Albufeira, met een groot verwarmd zwembad (verwarmen kost extra). 4 slaapkamers voor 10 personen, plus 5 extra slaapplekken; een deel slaapt in stapelbedden.",
+  "f": [
+  "Verwarmd zwembad",
+  "Lopen naar centrum en strand",
+  "Stapelbedden",
+  "Inchecken 16:00",
+  "Uitchecken 10:00"
+  ]
+  },
+  "418-cozy-bright-apartment": {
+  "pool": true,
+  "desc": "Appartement in Oura, de wijk naast de Strip van Albufeira, op ongeveer 2,6 km van het oude centrum. Met zwembad, tuin, airco en gratis parkeren.",
+  "f": [
+  "Zwembad",
+  "Tuin",
+  "Airco",
+  "Gratis parkeren"
+  ]
+  }
+  };
 const BEDTXT = {t:'1 tweepersoonsbed',e2:'2 eenpersoonsbedden',e3:'3 eenpersoonsbedden',s:'1 stapelbed (2 pers.)',b:'Slaapbank (2 pers.)'};
-H.forEach(h=>{h.id=h.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');h.checked=h.checked||'';h.desc=h.desc||'';
+H.forEach(h=>{h.id=h.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(INFO[h.id])Object.assign(h,INFO[h.id]);h.checked=h.checked||'';h.desc=h.desc||'';
   // Slaapindeling: [ruimte, bedden, waarschuwing?]
   let n=0; h.beds=(h.beds||BEDS[h.id]||'').split(',').filter(Boolean).map(c=>{c=c.trim();const txt=BEDTXT[c]||c;const room=c==='b'||/slaapbank/i.test(txt)&&!BEDTXT[c]?'Woonkamer':'Slaapkamer '+(++n);return [room,txt,/stapel|slaapbank/i.test(txt)]});
   h.bedWarn=h.bunk||h.beds.some(b=>b[2]);
@@ -706,7 +842,7 @@ function detail(h){
   const thumbs=h.photos.map((p,i)=>`<button type="button" data-go="${i}" aria-current="${i===0}">${esc(p[1].split(':')[0])}</button>`).join('');
   const beds=h.beds.length?`<div><h3>Slaapindeling</h3><div class="beds">${h.beds.map(b=>`<div class="bed ${b[2]?'warn':''}">${bedIcon(b[2])}<div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div></div>`).join('')}</div>
     <p class="bednote">${h.bedWarn?'Let op: niet iedereen slaapt in een gewoon bed. Spreek vooraf af wie waar slaapt.':'Iedereen slaapt in een gewoon bed: geen stapelbedden of slaapbank.'}</p></div>`:'';
-  const desc=h.desc?esc(h.desc):`${esc(h.type)} in ${D.name}${has(h.sleeps)?' voor maximaal '+h.sleeps+' personen':''}${has(h.rooms)?', met '+h.rooms+' slaapkamers':''}${h.pool?(has(h.rooms)?' en':',')+' een zwembad':''}.${has(h.strip)?` Je loopt in ongeveer ${w} minuten naar de Strip${w>30?'; meestal neem je een taxi':''}.`:''}${has(h.beach)?` Naar het strand loop je ongeveer ${wb} minuten.`:''} Foto's, slaapindeling en prijzen per datum bekijk je op ${esc(h.via)}.`;
+  const desc=h.desc?esc(h.desc)+(h.desc.includes('Booking')?'':' Foto\'s en prijzen per datum bekijk je op '+esc(h.via)+'.'):`${esc(h.type)} in ${D.name}${has(h.sleeps)?' voor maximaal '+h.sleeps+' personen':''}${has(h.rooms)?', met '+h.rooms+' slaapkamers':''}${h.pool?(has(h.rooms)?' en':',')+' een zwembad':''}.${has(h.strip)?` Je loopt in ongeveer ${w} minuten naar de Strip${w>30?'; meestal neem je een taxi':''}.`:''}${has(h.beach)?` Naar het strand loop je ongeveer ${wb} minuten.`:''} Foto's, slaapindeling en prijzen per datum bekijk je op ${esc(h.via)}.`;
   const who=st.age>=18?'een groep met een 18-plusser':`een groep waarvan de oudste ${st.age} is`;
   const chk=ok
     ? `<div class="check">${tick}<div><b>${h.minAge<18?h.minAge+'+ toegestaan: hier mag je boeken zonder 18-plusser':'Alleen met een 18-plusser in de groep'}</b><span>${h.checked?'De verhuurder bevestigde dit op '+esc(h.checked)+'.':'Nog niet gecheckt.'} Past bij ${who}.</span></div></div>`
@@ -730,7 +866,7 @@ function detail(h){
       </dl>
       ${beds}
       <div class="dcols">
-        <div><h3>Over dit huis</h3><p>${desc}</p></div>
+        <div><h3>Over dit huis</h3><p>${desc}</p>${h.f&&h.f.length?`<ul class="feats">${h.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="src">Samengevat uit openbare advertenties. Check de details en de huisregels op ${esc(h.via)}.</p></div>
         <div><h3>Wat moet je regelen?</h3><ul>
           ${h.parents?'<li>Toestemmingsformulier van je ouders, met een kopie van hun ID</li>':''}
           <li>${esc(h.extra)}</li>
