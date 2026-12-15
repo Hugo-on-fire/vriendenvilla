@@ -569,7 +569,7 @@ const GUIDE = {
 const H = [
   ['chersonissos','Villa Aliki Piskopiano','Villa',8,3,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fvilla-aliki-piskopiano-hersonissos.html','img/villa-aliki-piskopiano.webp','Geef het noodnummer van een ouder op'],
   ['chersonissos','Erofili Apartments','Appartement',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Ferofili-apartments.html','','Verhuurder akkoord met een groep van 6 onder de 18'],
-  ['chersonissos','Dream Villa Stalis','Villa',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fdream-villa-stalis.html','','Welkom zolang jullie je netjes gedragen'],
+  ['chersonissos','Villa On The Mountain By The Sea','Villa',null,null,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fdream-villa-stalis.html','img/villa-on-the-mountain-by-the-sea.webp','Welkom zolang jullie je netjes gedragen'],
   ['chersonissos','Villa Chrisa Seaview','Villa',null,null,null,true,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fvilla-chrisa-seaview-in-piskopiano-private-pool.html','','Een 18-plusser is verantwoordelijk voor de boeking; borg vooraf'],
   ['chersonissos','Maison De Mare','Huis',10,4,null,false,16,false,null,240,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2Fmaison-de-mare-4br-central-luxury-beach-residence.html','','In het centrum, vlak bij het strand'],
   ['chersonissos','4BR Newly Renovated Retreat','Huis',null,4,null,null,16,false,null,null,'Booking.com','https://www.stay22.com/allez/booking?aid=villaswithpadel&link=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fgr%2F4br-newly-renovated-retreat-tranquil-coastal-haven.html','','Borg contant per persoon bij aankomst'],
@@ -607,7 +607,7 @@ const INFO = {
   "Studio of appartement tot 6 pers."
   ]
   },
-  "dream-villa-stalis": {
+  "villa-on-the-mountain-by-the-sea": {
   "sleeps": 13,
   "rooms": 6,
   "desc": "Grote villa op een heuvel bij zee in Stalis (Stalida), een badplaats een paar kilometer ten oosten van Chersonissos. 6 slaapkamers voor maximaal 13 personen, met 2 badkamers.",
@@ -737,7 +737,7 @@ const bedIcon = warn => warn
 const $ = id => document.getElementById(id);
 const st = {dest:'alle', age:16, g:'albufeira', all:false, t:'kosten'};
 // Topkeuzes voor de voorpagina (max. 7). Zet hier de id's van je beste huizen, of geef een huis top:true.
-const TOP = new Set(['villa-aliki-piskopiano','maison-de-mare','villa-con-infinity-pool','villa-crisandra','villa-chrisa-seaview','villa-redonda','dream-villa-stalis']);
+const TOP = new Set(['villa-aliki-piskopiano','maison-de-mare','villa-con-infinity-pool','villa-crisandra','villa-chrisa-seaview','villa-redonda','villa-on-the-mountain-by-the-sea']);
 const TOPN = 7;
 const ids = ['group','strip','sort','pool','realbeds'];
 try{const s=JSON.parse(localStorage.getItem('z16d')||'{}');if(s.age)st.age=+s.age;ids.forEach(k=>{if(s[k]!=null){const e=$(k);e.type==='checkbox'?e.checked=s[k]:e.value=s[k]}})}catch(e){}
