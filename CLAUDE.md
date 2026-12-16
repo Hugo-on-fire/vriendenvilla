@@ -80,6 +80,7 @@ Nog open (kansen): ItemList-schema homepage, width/height op kaartfoto's.
 
 ## Belangrijk om te weten
 
+- Na de verhuizing liep de upload vast op "550 /albufeira: No such file or directory" (de uploadtool wilde een map verwijderen die al weg was). Opgelost met een nieuwe statusfile (`state-name: .ftp-deploy-sync-state-v2.json` in deploy.yml). Gebeurt het weer: `state-name` ophogen (v3).
 - De FTP-upload naar Hostinger mislukt soms met "Timeout (control socket)" (2 keer op 15/16 december). Dan de run opnieuw starten (`gh run rerun <id>`); dat werkte steeds. Altijd na een push controleren of de run gelukt is.
 
 - Huizen staan in de lijst `H` in `index.html`; topkeuzes in `TOP`; reisinfo per bestemming in `GUIDE`.

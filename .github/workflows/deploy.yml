@@ -31,6 +31,8 @@ jobs:
           protocol: ftps
           # Het FTP-account van Hostinger begint meestal al in public_html.
           server-dir: ./
+          # Nieuwe statusfile na de verhuizing van 16 december 2026 (de oude raakte uit de pas met de server).
+          state-name: .ftp-deploy-sync-state-v2.json
           exclude: |
             **/.git*
             **/.git*/**
