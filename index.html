@@ -781,7 +781,7 @@ function render(){
   $('msg').innerHTML = st.age>=18
     ? '<div class="info">Met een 18-plusser in de groep kun je bijna overal boeken. Hieronder zie je alle huizen, ook die alleen voor groepen met een 18-plusser zijn.</div>'
     : `<div class="info warn">De oudste is ${st.age}: je ziet alleen huizen die groepen zonder 18-plusser toelaten. Meestal heb je een toestemmingsformulier van je ouders nodig.</div>`;
-  const base=H.filter(h=>h.minAge<=st.age && (!cap(h)||cap(h)>=g) && (!has(h.strip)||walk(h.strip)<=max) && (!pool||h.pool) && (!$('realbeds').checked||!h.bedWarn));
+  const base=H.filter(h=>h.minAge<=st.age && (!cap(h)||($('realbeds').checked?(h.sleeps||cap(h)):cap(h))>=g) && (!has(h.strip)||walk(h.strip)<=max) && (!pool||h.pool) && (!$('realbeds').checked||!h.bedWarn));
   const counts={alle:base.length}; base.forEach(h=>counts[h.d]=(counts[h.d]||0)+1);
   $('tabs').innerHTML=[['alle','Alle'],...Object.entries(DEST).map(([k,v])=>[k,v.name])]
     .map(([k,n])=>`<button class="tab" data-d="${k}" aria-pressed="${st.dest===k}">${n}<span>${counts[k]||0}</span></button>`).join('');
