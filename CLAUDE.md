@@ -38,6 +38,8 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 
 ## Belangrijk om te weten
 
+- De FTP-upload naar Hostinger mislukt soms met "Timeout (control socket)" (2 keer op 15/16 december). Dan de run opnieuw starten (`gh run rerun <id>`); dat werkte steeds. Altijd na een push controleren of de run gelukt is.
+
 - Huizen staan in de lijst `H` in `index.html`; topkeuzes in `TOP`; reisinfo per bestemming in `GUIDE`.
 - De afstand tot de Strip wordt omgerekend naar loopminuten (80 meter per minuut).
 - Uitgaansinfo gaat over plekken waar **Nederlanders** uitgaan (bron: Summerbash), niet over Britse bronnen.
