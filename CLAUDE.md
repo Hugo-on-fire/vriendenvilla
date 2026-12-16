@@ -37,7 +37,7 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 - [ ] **E-mailadres toevoegen (later, als Hugo het aanmaakt).** Er is nog geen e-mailadres, dus de privacypagina noemt nu geen contactadres. Zodra Hugo een adres heeft (bijv. info@vriendenvilla.nl via Hostinger E-mails): vul `CONTACT` in `tools/build.js` in, draai `node tools/build.js` en stuur eerst een concept. Belangrijk: volgens de AVG hoort een privacyverklaring een contactmogelijkheid te hebben, dus dit niet te lang laten liggen.
 
 ## SEO-audit (16 december 2026), score 74/100
-Concept op branch `concept/seo-audit` (wacht op Hugo):
+Live sinds 16 december 2026 (getest: http→https, www→zonder www, 404, huispagina's, geen Google Fonts):
 - `.htaccess`: https afdwingen + www → vriendenvilla.nl (301) + eigen `404.html`. **Na livegang direct testen** (http, www, gewone pagina's, 404); bij problemen `.htaccess` terugdraaien.
 - Lettertypen staan zelf op de site (`fonts/`, OFL-licentie), geen Google Fonts meer; privacytekst aangepast.
 - Huizen als gewone tekst in `index.html` (tussen `<!--HUIZEN-->` en `<!--/HUIZEN-->`, gemaakt door `tools/build.js`), op de bestemmingspagina's en in `llms.txt`.
