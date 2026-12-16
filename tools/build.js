@@ -480,11 +480,11 @@ const checkUrl = simplePage({
   const r = [];
   for (const k of Object.keys(DEST)) r.push(`RewriteRule ^${SLUG[k]}/?$ /${CITY(k)} [R=301,L]`);
   for (const h of HOUSES) r.push(`RewriteRule ^huis/${h.id}/?$ /${HPATH(h)} [R=301,L]`);
-  r.push('RewriteRule ^huis/?$ /#alle-huizen [R=301,L,NE]');
+  r.push('RewriteRule ^huis/?$ /#alle-huizen [R=301,L,NE,QSD]');
   r.push('RewriteRule ^vakantiehuis-huren-16-jaar/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=301,L]');
   r.push('RewriteRule ^zo-checken-wij/?$ /over/zo-checken-wij/ [R=301,L]');
   r.push('# tijdelijk (302) tot deze pagina\'s bestaan');
-  for (const k of Object.keys(DEST)) { r.push(`RewriteRule ^${LAND[k]}/?$ /${CITY(k)} [R=302,L]`); r.push(`RewriteRule ^${CITY(k)}huizen/?$ /#${k} [R=302,L,NE]`); }
+  for (const k of Object.keys(DEST)) { r.push(`RewriteRule ^${LAND[k]}/?$ /${CITY(k)} [R=302,L]`); r.push(`RewriteRule ^${CITY(k)}huizen/?$ /#${k} [R=302,L,NE,QSD]`); }
   r.push('RewriteRule ^gidsen/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=302,L]');
   r.push('RewriteRule ^over/?$ /over/zo-checken-wij/ [R=302,L]');
   const f = path.join(ROOT, '.htaccess');
