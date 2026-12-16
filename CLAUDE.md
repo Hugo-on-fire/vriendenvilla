@@ -36,6 +36,14 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 - [ ] **Pagina per huis** maken (met VacationRental-schema) zodra de echte huizen er zijn.
 - [ ] **E-mailadres toevoegen (later, als Hugo het aanmaakt).** Er is nog geen e-mailadres, dus de privacypagina noemt nu geen contactadres. Zodra Hugo een adres heeft (bijv. info@vriendenvilla.nl via Hostinger E-mails): vul `CONTACT` in `tools/build.js` in, draai `node tools/build.js` en stuur eerst een concept. Belangrijk: volgens de AVG hoort een privacyverklaring een contactmogelijkheid te hebben, dus dit niet te lang laten liggen.
 
+## SEO-audit (16 december 2026), score 74/100. Nog te doen (eerst concept naar Hugo):
+- [ ] www.vriendenvilla.nl doorsturen (301) naar vriendenvilla.nl via `.htaccess` (nu 2 versies van de site).
+- [ ] De 12 huizen ook als gewone tekst in de HTML zetten (nu alleen via JavaScript), en in `llms.txt` en op de bestemmingspagina's. Belangrijk voor AI-zoekmachines (GEO).
+- [ ] Pagina per huis met VacationRental-schema; ItemList-schema op de homepage.
+- [ ] Meta-description homepage: "Met prijzen" klopt niet meer (er staan geen prijzen).
+- [ ] Google Fonts zelf hosten (sneller, en geen IP-adres naar Google zonder toestemming, AVG).
+- [ ] Eigen 404-pagina; width/height op afbeeldingen; Twitter-titel/beschrijving op bestemmingspagina's; OG-tags op privacypagina.
+
 ## Belangrijk om te weten
 
 - De FTP-upload naar Hostinger mislukt soms met "Timeout (control socket)" (2 keer op 15/16 december). Dan de run opnieuw starten (`gh run rerun <id>`); dat werkte steeds. Altijd na een push controleren of de run gelukt is.
