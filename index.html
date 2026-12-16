@@ -133,6 +133,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 .price{font:800 22px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
 .dcols ul.feats,.feats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}.dcols ul.feats li,.feats li{margin:0;background:#eef5fb;color:#0f1d2b;border-radius:999px;padding:6px 12px;font:600 14px Inter,sans-serif}.src{font-size:13px;color:var(--soft);margin-top:12px}
 .chips .sofa{background:#fff4d6;color:#5a4300;border-radius:999px;padding:2px 10px}
+.wacard{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:#25D366;color:#063b1d;text-decoration:none;font:700 15px Inter,sans-serif;white-space:nowrap}.wacard svg{width:22px;height:22px;flex:none}.wacard .s{display:none}.foot .wacard,.foot .wacard~.more{flex:1 1 0;justify-content:center;text-align:center}@media(max-width:420px){.wacard .l{display:none}.wacard .s{display:inline}.foot{flex-wrap:nowrap}}
 .price.pna{font-size:17px}
 .price small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
 .go{background:var(--coral);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-size:15px}
@@ -771,7 +772,7 @@ function card(h){
       <div class="place">${DEST[h.d].name} · ${esc(h.type)}</div>
       <h3>${esc(h.name)}</h3>
       <div class="chips">${has(h.sleeps)?`<span><b>${h.sleepsTxt||h.sleeps}</b> personen${h.sleepsNote?' '+esc(h.sleepsNote):''}</span>`:''}${h.sofa?`<span class="sofa"><b>${h.sofa}</b> met slaapbank</span>`:''}${h.multi?`<span class="sofa"><b>${bedCap(h)}</b> met ${h.multi} appartementen</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool&&!(h.f||[]).some(x=>/zwembad/i.test(x))?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${(h.f||[]).filter(x=>!(h.bedWarn&&/stapel/i.test(x))).map(x=>`<span>${esc(x)}</span>`).join('')}${bedSum(h)}</div>
-      <div class="foot">${priceBox(h)}
+      <div class="foot">${has(h.price)?priceBox(h):`<a class="wacard" href="${esc(waLink(h))}" target="_blank" rel="noopener" data-name="${esc(h.name)}">${waIcon}<span class="l">Deel met vrienden</span><span class="s">Delen</span></a>`}
       <button type="button" class="more" data-id="${h.id}">Meer info</button></div>
     </div></article>`;
 }
@@ -827,6 +828,7 @@ $('dsel').addEventListener('change',e=>setDest(e.target.value));
 $('search').addEventListener('submit',e=>{e.preventDefault();st.all=true;setDest($('dsel').value,true)});
 function showAll(){st.all=true;render();history.replaceState(null,'','#alle-huizen');$('huizen').scrollIntoView()}
 $('more').addEventListener('click',e=>{if(e.target.closest('#showall'))showAll()});
+$('list').addEventListener('click',e=>{const w=e.target.closest('.wacard');if(w&&window.vvTrack)vvTrack('deel_whatsapp',{huis:w.dataset.name,plek:'kaart'});});
 $('list').addEventListener('click',e=>{if(e.target.id==='reset'){$('group').value='4';$('strip').value='999';$('pool').checked=false;$('realbeds').checked=false;render()}});
 ids.forEach(k=>$(k).addEventListener('change',render));
 const tick='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1a9e5c"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
