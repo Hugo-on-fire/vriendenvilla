@@ -110,6 +110,7 @@ window.vvTrack = (event, data) => { dataLayer.push(Object.assign({ event }, data
 const house = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>';
 const QUESTION = { kosten:'Wat kost een week {d}?', uitgaan:'Waar gaan Nederlanders uit in {d}?', vervoer:'Hoe kom je overal in {d}?', afspreken:'Waar spreek je af in {d}?', slapen:'Waar slaap je het best in {d}?', overdag:'Wat kun je overdag doen in {d}?', tips:'Tips van insiders voor {d}' };
 
+const PUB_DEST = '2026-12-10';
 const pages = [];
 for (const [k, D] of Object.entries(DEST)) {
   const G = GUIDE[k], slug = SLUG[k], url = SITE + slug + '/';
@@ -119,7 +120,7 @@ for (const [k, D] of Object.entries(DEST)) {
   const q = id => QUESTION[id].replace('{d}', D.name);
   const faq = G.topics.filter(t => t.answer).map(t => ({ '@type':'Question', name:q(t.id), acceptedAnswer:{ '@type':'Answer', text:t.answer } }));
   const ld = { '@context':'https://schema.org', '@graph':[
-    { '@type':'WebPage', '@id':url, url, name:title, description:desc, inLanguage:'nl-NL', dateModified:UPDATED_ISO, isPartOf:{ '@id':SITE+'#website' }, about:{ '@type':'TouristDestination', name:D.name, containedInPlace:{ '@type':'Country', name:D.land.split(' · ')[0] } } },
+    { '@type':'WebPage', '@id':url, url, name:title, description:desc, inLanguage:'nl-NL', datePublished:PUB_DEST, dateModified:UPDATED_ISO, isPartOf:{ '@id':SITE+'#website' }, about:{ '@type':'TouristDestination', name:D.name, containedInPlace:{ '@type':'Country', name:D.land.split(' · ')[0] } } },
     { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, { '@type':'ListItem', position:2, name:D.name, item:url } ] },
     { '@type':'FAQPage', mainEntity:faq } ] };
   const section = t => `<section id="${t.id}"><h2>${esc(q(t.id))}</h2>
@@ -342,15 +343,137 @@ for (const d of fs.readdirSync(path.join(ROOT, 'huis'))) if (!HOUSES.some(h => h
   else idx = idx.replace('<div class="grid" id="list"></div>', `<div class="grid" id="list">${list}</div>`);
   fs.writeFileSync(path.join(ROOT, 'index.html'), idx);
 }
+
+// GEO-pagina's: gids + methode (eigen cijfers uit Gmail, geteld op 16 december 2026)
+const STATS = { gevraagd: 79, antwoorden: 33, ja: 13, tot: '16 december 2026' };
+const PUBLISHED = '2026-12-10';
+const simplePage = ({ slug, title, desc, h1, lead, body, ld, pub }) => {
+  const url = SITE + slug + '/';
+  const graph = [{ '@type':'WebPage', '@id':url, url, name:title, description:desc, inLanguage:'nl-NL', datePublished:pub, dateModified:UPDATED_ISO, isPartOf:{ '@id':SITE+'#website' }, publisher:{ '@id':SITE+'#org' } },
+    { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, { '@type':'ListItem', position:2, name:h1, item:url } ] }, ...(ld || [])];
+  const html = `<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="#0b6fb8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vriendenvilla">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="${esc(h1)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(h1)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}og.png">
+${FONTS('../')}
+<script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@graph':graph })}</script>
+<style>${CSS}
+${COOKIE_CSS}
+.cmp td{white-space:normal!important;vertical-align:top;text-align:left!important;font:400 15px/1.5 Inter,sans-serif}.cmp td:first-child{width:46%;padding-right:12px}@media(max-width:600px){.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;width:auto!important;border:0;padding:2px 0}}
+.steps{padding-left:22px}.steps li{margin:0 0 10px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif}.stat span{font-size:14px;color:var(--soft)}</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="../" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="../#alle-huizen">Bekijk huizen</a></div></nav>
+<header class="hero"><div class="wrap">
+<p class="crumbs"><a href="../">Vriendenvilla</a> › ${esc(h1)}</p>
+<h1>${esc(h1)}</h1>
+<p class="lead">${lead}</p>
+</div></header>
+<main class="wrap">
+${body}
+<p class="meta">Gepubliceerd: ${(([y,m,d])=>`${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]} ${y}`)(pub.split('-'))} · Laatst bijgewerkt: ${UPDATED}.</p>
+</main>
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a> · <a href="../vakantiehuis-huren-16-jaar/">Met 16 een huis huren</a> · <a href="../zo-checken-wij/">Zo checken wij</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
+${COOKIE_HTML('../')}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, slug), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, slug, 'index.html'), html);
+  return url;
+};
+const GIDS_FAQ = [
+  ['Mag je met 16 jaar zelf een vakantiehuis boeken?', 'Nee, meestal niet. Op Booking.com, Airbnb en Vrbo moet degene die boekt 18 jaar of ouder zijn. Een ouder of een andere volwassene boekt dan op eigen naam; die hoeft niet mee op vakantie, als de verhuurder heeft bevestigd dat de groep zelf mag verblijven.'],
+  ['Mag een groep van 16-jarigen zonder volwassene in een vakantiehuis verblijven?', 'Dat beslist de verhuurder. Veel verhuurders willen minstens één gast van 18 of ouder, maar een deel staat groepen vanaf 16 jaar toe, soms met voorwaarden zoals een borg of een noodnummer van een ouder. Vraag het daarom altijd vooraf aan de verhuurder, schriftelijk.'],
+  ['Wie moet boeken als iedereen in de groep 16 of 17 is?', 'Iemand van 18 jaar of ouder, meestal een ouder van iemand uit de groep. Die boekt op eigen naam en is het aanspreekpunt voor de verhuurder. Spreek vooraf af wie de borg betaalt en hoe jullie de kosten verdelen.'],
+  ['Heb je een toestemmingsformulier van je ouders nodig?', 'Vaak wel. Sommige verhuurders vragen een getekend toestemmingsformulier van je ouders, met een kopie van hun ID. Ook bij de grens of het vliegveld kan het handig zijn. Neem het voor de zekerheid mee.'],
+  ['Mag je op vakantie alcohol drinken als je 16 bent?', 'Nee. In Portugal, Spanje en Griekenland mag je pas vanaf 18 jaar alcohol kopen of drinken.'],
+];
+const gidsUrl = simplePage({
+  slug:'vakantiehuis-huren-16-jaar', pub:PUBLISHED,
+  title:'Met 16 een vakantiehuis huren zonder ouders | Vriendenvilla',
+  desc:'Mag je met 16 een vakantiehuis huren zonder ouders? Een 18-plusser boekt, de verhuurder moet akkoord zijn. Zo regel je het, stap voor stap.',
+  h1:'Met 16 een vakantiehuis huren zonder ouders: zo werkt het',
+  lead:'Kort antwoord: je kunt met 16 of 17 jaar niet zelf boeken, maar een ouder (18+) kan het huis voor jullie boeken. Jullie gaan dan samen zonder volwassene, <b>als de verhuurder heeft bevestigd dat dat mag</b>.',
+  body:`<section><h2>Hoe boek je een vakantiehuis als je 16 bent?</h2>
+<p class="answer">Een volwassene boekt, en de verhuurder geeft vooraf schriftelijk toestemming voor een groep zonder 18-plusser. Dat gaat in 6 stappen:</p>
+<ol class="steps">
+<li><b>Kies een huis waar 16+ mag.</b> Op <a href="../#alle-huizen">Vriendenvilla</a> staan alleen huizen waarvan de verhuurder dat heeft bevestigd.</li>
+<li><b>Vraag het zelf nog een keer na.</b> Stuur via Booking.com ("Stel een vraag") een bericht met jullie leeftijd, groepsgrootte en data. Bewaar het antwoord.</li>
+<li><b>Laat een ouder (18+) boeken.</b> Die boekt op eigen naam en hoeft niet mee.</li>
+<li><b>Regel de papieren.</b> Een toestemmingsformulier van je ouders met een kopie van hun ID, en een geldig paspoort of ID-kaart voor iedereen.</li>
+<li><b>Spreek de borg en de kosten af.</b> Veel verhuurders vragen een borg, soms per persoon en contant.</li>
+<li><b>Lees de huisregels.</b> Vaak geldt: geen feesten, rust na een bepaalde tijd. Houd je daaraan, anders kun je worden weggestuurd.</li>
+</ol></section>
+<section><h2>Welke manier van boeken werkt met 16 of 17 jaar?</h2>
+<table class="cmp"><tbody>
+<tr><td><b>Zelf boeken op Booking.com, Airbnb of Vrbo</b></td><td>Nee. De boeker moet 18 of ouder zijn.</td></tr>
+<tr><td><b>Een ouder boekt een huis waar de verhuurder "ja" zei</b></td><td>Ja. Jullie verblijven zelf, de ouder hoeft niet mee.</td></tr>
+<tr><td><b>Een ouder boekt zonder het te vragen</b></td><td>Riskant. Staat in de huisregels "minimaal één gast 18+", dan kan de verhuurder jullie weigeren.</td></tr>
+<tr><td><b>Een jongerenreis met reisleiding</b></td><td>Ja, vaak vanaf 15 of 16 jaar. Je boekt de hele reis bij de reisorganisatie.</td></tr>
+</tbody></table></section>
+<section><h2>Hoeveel verhuurders zeggen ja?</h2>
+<p class="answer">Niet veel. Tot ${STATS.tot} stelden wij via Booking.com ${STATS.gevraagd} vragen aan verhuurders in Albufeira, Lloret de Mar en Chersonissos. Daarop kwamen ${STATS.antwoorden} antwoorden, en ${STATS.ja} keer was het een duidelijk ja voor een groep van 16-jarigen zonder volwassene.</p>
+<p>Lees <a href="../zo-checken-wij/">hoe wij de huizen checken</a>.</p></section>
+<section><h2>Veelgestelde vragen</h2>
+${GIDS_FAQ.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>
+<div class="book"><h2>Huizen waar 16+ mag</h2><p>Bekijk de huizen in Albufeira, Lloret de Mar en Chersonissos waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a></div>`,
+  ld:[{ '@type':'FAQPage', mainEntity:GIDS_FAQ.map(([q,a])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]
+});
+const checkUrl = simplePage({
+  slug:'zo-checken-wij', pub:'2026-12-16',
+  title:'Zo checken wij de huizen | Vriendenvilla',
+  desc:`Bij elk huis op Vriendenvilla heeft de verhuurder zelf bevestigd dat groepen vanaf 16 jaar mogen verblijven. Zo werkt onze check, met cijfers.`,
+  h1:'Zo checken wij de huizen',
+  lead:'Op Vriendenvilla staat een huis pas als de verhuurder zelf schriftelijk heeft bevestigd dat een groep van 16-jarigen er zonder volwassene mag verblijven.',
+  body:`<section><h2>Hoe controleert Vriendenvilla of 16+ mag?</h2>
+<ol class="steps">
+<li><b>Huizen zoeken.</b> We zoeken vakantiehuizen en appartementen in Albufeira, Lloret de Mar en Chersonissos, vooral voor groepen.</li>
+<li><b>De verhuurder vragen.</b> Via Booking.com sturen we elke verhuurder een bericht, bijvoorbeeld: "Can a group of 16-year-olds stay at the villa without an adult?"</li>
+<li><b>Alleen bij een duidelijk ja.</b> Zegt de verhuurder duidelijk ja, dan zetten we het huis op de site, met de datum van dat antwoord.</li>
+<li><b>Voorwaarden overnemen.</b> Noemt de verhuurder voorwaarden, zoals een borg, een noodnummer van een ouder of "geen feesten", dan zetten we die bij het huis onder "Wat moet je regelen?".</li>
+<li><b>Info samenvatten.</b> Aantal personen, slaapkamers en kenmerken vatten we samen uit openbare advertenties. Die kunnen afwijken: check ze bij het boeken.</li>
+<li><b>Elke week bijwerken.</b> Nieuwe antwoorden van verhuurders verwerken we wekelijks.</li>
+</ol></section>
+<section><h2>De cijfers tot nu toe</h2>
+<div class="stat"><div><b>${STATS.gevraagd}</b><span>vragen gesteld</span></div><div><b>${STATS.antwoorden}</b><span>antwoorden</span></div><div><b>${STATS.ja}</b><span>duidelijk ja</span></div></div>
+<p>Stand op ${STATS.tot}. Een antwoord van een verhuurder geldt voor dat moment: huisregels kunnen veranderen. Vraag het daarom vóór het boeken zelf nog een keer na.</p></section>
+<section><h2>Wat Vriendenvilla niet doet</h2>
+<ul class="tips"><li>We verzinnen geen reviews of ervaringen.</li><li>We zetten geen huizen op de site waarvan de verhuurder niet duidelijk ja heeft gezegd.</li><li>Je boekt niet bij ons, maar rechtstreeks bij de aanbieder.</li></ul></section>
+<div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je met 16</a></div>`
+});
 const homeIndexable = !/name="robots" content="noindex/.test(src);
-const urls = [...(homeIndexable ? [SITE] : []), ...pages.map(p => p.url), ...housePages.map(p => p.url)];
+const urls = [...(homeIndexable ? [SITE] : []), gidsUrl, checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${u}</loc><lastmod>${UPDATED_ISO}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# Zoekmachines en AI-assistenten zijn welkom
+User-agent: *
 Allow: /
+
+${['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Google-Extended','Applebot-Extended','Bingbot'].map(b=>`User-agent: ${b}\nAllow: /`).join('\n\n')}
 
 Sitemap: ${SITE}sitemap.xml
 `);
@@ -362,6 +485,10 @@ Belangrijk:
 - Boeken moet verplicht door iemand van 18 jaar of ouder (meestal een ouder); die hoeft niet mee op vakantie.
 - Alcohol kopen of drinken mag in Portugal, Spanje en Griekenland pas vanaf 18 jaar.
 - Prijzen zijn indicaties voor het hoogseizoen (juli/augustus). Laatst bijgewerkt: ${UPDATED}.
+
+## Gidsen
+- [Met 16 een vakantiehuis huren zonder ouders: zo werkt het](${gidsUrl}): wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.
+- [Zo checken wij de huizen](${checkUrl}): methode en cijfers (${STATS.gevraagd} vragen aan verhuurders, ${STATS.antwoorden} antwoorden, ${STATS.ja} keer duidelijk ja, stand ${STATS.tot}).
 
 ## Bestemmingen
 ${pages.map(p => `- [Vakantie met vrienden in ${p.D.name}](${p.url}): ${p.T.kosten.answer}`).join('\n')}
