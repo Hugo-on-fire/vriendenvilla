@@ -25,7 +25,7 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const CSS = `:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0b1620);--ink:light-dark(#0f1d2b,#eaf1f8);--soft:light-dark(#566575,#a3b3c4);--card:light-dark(#ffffff,#132434);--line:light-dark(#e6dccb,#22364a);--sea:#0b6fb8;--deep:#073b5c;--coral:#ff5d3a;--sun:#ffc94a;--tint:light-dark(#f4f7fa,#1a2d40)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 a{color:inherit}
 .wrap{max-width:900px;margin:0 auto;padding-inline:max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff}
@@ -393,7 +393,7 @@ ${COOKIE_CSS}
 ${body}
 <p class="meta">Gepubliceerd: ${(([y,m,d])=>`${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]} ${y}`)(pub.split('-'))} · Laatst bijgewerkt: ${UPDATED}.</p>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a> · <a href="../vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="../zo-checken-wij/">Zo checken wij</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a> · <a href="../vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="../zo-checken-wij/">Zo checken wij</a> · <a href="../gidsen/">Alle gidsen</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
 ${COOKIE_HTML('../')}
 </body>
 </html>
@@ -409,6 +409,11 @@ const GIDS_FAQ = [
   ['Heb je een toestemmingsformulier van je ouders nodig?', 'Vaak wel. Sommige verhuurders vragen een getekend toestemmingsformulier van je ouders, met een kopie van hun ID. Ook bij de grens of het vliegveld kan het handig zijn. Neem het voor de zekerheid mee.'],
   ['Mag je op vakantie alcohol drinken als je 16 of 17 jaar bent?', 'Nee. In Portugal, Spanje en Griekenland mag je pas vanaf 18 jaar alcohol kopen of drinken.'],
 ];
+const { ARTIKELEN } = require('./artikelen.js');
+// "Lees ook": elk artikel linkt naar minstens 3 andere gidsen (afspraak met Hugo, zie CLAUDE.md)
+const ALLG = [{ slug: 'vakantiehuis-huren-16-jaar', h1: 'Vakantiehuis huren zonder 18-plusser: zo werkt het' }, ...ARTIKELEN.map(a => ({ slug: a.slug, h1: a.h1 })), { slug: 'zo-checken-wij', h1: 'Zo checken wij de huizen' }];
+const leesOok = slug => { const i = ALLG.findIndex(g => g.slug === slug), n = ALLG.length; const pick = [1, 2, 3].map(k => ALLG[(i + k) % n]).filter(g => g.slug !== slug);
+  return `<section class="leesook"><h2>Lees ook</h2><ul class="tips">${pick.map(g => `<li><a href="../${g.slug}/">${esc(g.h1)}</a></li>`).join('')}<li><a href="../gidsen/">Alle gidsen</a></li></ul></section>`; };
 const gidsUrl = simplePage({
   slug:'vakantiehuis-huren-16-jaar', pub:PUBLISHED,
   title:'Vakantiehuis huren zonder 18-plusser | Vriendenvilla',
@@ -437,7 +442,7 @@ const gidsUrl = simplePage({
 <p>Lees <a href="../zo-checken-wij/">hoe wij de huizen checken</a>.</p></section>
 <section><h2>Veelgestelde vragen</h2>
 ${GIDS_FAQ.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>
-<div class="book"><h2>Huizen waar 16+ mag</h2><p>Bekijk de huizen in Albufeira, Lloret de Mar en Chersonissos waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a></div>`,
+<div class="book"><h2>Huizen waar 16+ mag</h2><p>Bekijk de huizen in Albufeira, Lloret de Mar en Chersonissos waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a></div>` + leesOok('vakantiehuis-huren-16-jaar'),
   ld:[{ '@type':'FAQPage', mainEntity:GIDS_FAQ.map(([q,a])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]
 });
 const checkUrl = simplePage({
@@ -460,10 +465,24 @@ const checkUrl = simplePage({
 <p>Stand op ${STATS.tot}. Een antwoord van een verhuurder geldt voor dat moment: huisregels kunnen veranderen. Vraag het daarom vóór het boeken zelf nog een keer na.</p></section>
 <section><h2>Wat Vriendenvilla niet doet</h2>
 <ul class="tips"><li>We verzinnen geen reviews of ervaringen.</li><li>We zetten geen huizen op de site waarvan de verhuurder niet duidelijk ja heeft gezegd.</li><li>Je boekt niet bij ons, maar rechtstreeks bij de aanbieder.</li></ul></section>
-<div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je zonder 18-plusser</a></div>`
+<div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je zonder 18-plusser</a></div>` + leesOok('zo-checken-wij')
 });
+
+// Gidsartikelen (tools/artikelen.js) + overzichtspagina /gidsen/
+const artUrls = ARTIKELEN.map(a => ({ url: simplePage({ slug: a.slug, pub: '2026-12-16', title: a.title, desc: a.desc, h1: a.h1, lead: a.lead, body: a.body + leesOok(a.slug),
+  ld: a.faq ? [{ '@type':'FAQPage', mainEntity: a.faq.map(([q, x]) => ({ '@type':'Question', name: q, acceptedAnswer: { '@type':'Answer', text: x } })) }] : [] }), a }));
+const GIDSEN = [{ url: gidsUrl, h1: 'Vakantiehuis huren zonder 18-plusser: zo werkt het', desc: 'Wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.' },
+  ...artUrls.map(({ url, a }) => ({ url, h1: a.h1, desc: a.desc })),
+  { url: checkUrl, h1: 'Zo checken wij de huizen', desc: 'Onze methode en cijfers.' }];
+const gidsenUrl = simplePage({ slug: 'gidsen', pub: '2026-12-16',
+  title: 'Gidsen: vakantie met vrienden van 16 of 17 | Vriendenvilla',
+  desc: 'Alle gidsen van Vriendenvilla: boeken zonder 18-plusser, toestemmingsformulier, borg, uitgaan, eindexamenreis, creditcard en een complete checklist.',
+  h1: 'Gidsen voor je vakantie met vrienden',
+  lead: 'Alles wat je moet weten als je met vrienden van 16 of 17 jaar op vakantie gaat, op één plek.',
+  body: `<ul class="hlist">${GIDSEN.map(g => `<li><a href="${g.url.replace(SITE, '../')}">${esc(g.h1)}</a><span>${esc(g.desc)}</span></li>`).join('')}</ul>`,
+  ld: [{ '@type':'ItemList', itemListElement: GIDSEN.map((g, i) => ({ '@type':'ListItem', position: i + 1, url: g.url, name: g.h1 })) }] });
 const homeIndexable = !/name="robots" content="noindex/.test(src);
-const urls = [...(homeIndexable ? [SITE] : []), gidsUrl, checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
+const urls = [...(homeIndexable ? [SITE] : []), gidsenUrl, gidsUrl, ...artUrls.map(x => x.url), checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${u}</loc><lastmod>${UPDATED_ISO}</lastmod></url>`).join('\n')}
@@ -490,6 +509,9 @@ Belangrijk:
 - [Vakantiehuis huren zonder 18-plusser: zo werkt het](${gidsUrl}): wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.
 - [Zo checken wij de huizen](${checkUrl}): methode en cijfers (${STATS.gevraagd} vragen aan verhuurders, ${STATS.antwoorden} antwoorden, ${STATS.ja} keer duidelijk ja, stand ${STATS.tot}).
 
+${artUrls.map(({url,a}) => `- [${a.h1}](${url}): ${a.desc}`).join('\n')}
+- [Alle gidsen](${gidsenUrl})
+
 ## Bestemmingen
 ${pages.map(p => `- [Vakantie met vrienden in ${p.D.name}](${p.url}): ${p.T.kosten.answer}`).join('\n')}
 
@@ -500,3 +522,17 @@ ${housePages.map(({url,h,D}) => `- [${h.name}](${url}): ${h.type} in ${D.name}; 
 - [Homepage met vakantiehuizen](${SITE}): zoeken op oudste in de groep, groepsgrootte en loopminuten naar de Strip.
 `);
 console.log('gebouwd:', pages.map(p => p.url).join(', '), '| huispagina\'s:', housePages.length, '| sitemap-urls:', urls.length);
+
+// Controle (afspraak met Hugo): elk gidsartikel linkt naar minstens 1 ander artikel en krijgt er minstens 1 binnen.
+{
+  const slugs = ALLG.map(g => g.slug), inc = Object.fromEntries(slugs.map(x => [x, 0])), fout = [];
+  for (const a of slugs) {
+    const h = fs.readFileSync(path.join(ROOT, a, 'index.html'), 'utf8'), main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+    const outs = new Set([...main.matchAll(/href="\.\.\/([a-z0-9-]+)\/"/g)].map(m => m[1]).filter(x => x !== a && slugs.includes(x)));
+    if (!outs.size) fout.push(`${a} linkt naar geen enkel ander artikel`);
+    outs.forEach(x => inc[x]++);
+  }
+  for (const [a, n] of Object.entries(inc)) if (!n) fout.push(`${a} krijgt van geen enkel artikel een link`);
+  if (fout.length) { console.error('LET OP, interne links:\n- ' + fout.join('\n- ')); process.exitCode = 1; }
+  else console.log(`interne links ok: ${slugs.length} artikelen linken allemaal naar elkaar`);
+}

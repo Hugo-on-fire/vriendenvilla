@@ -11,6 +11,7 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 5. **Geen persoonlijke gegevens** van Hugo op de site of in de repo (geen telefoonnummer, geen privé-e-mail). Commits met het noreply-adres van GitHub.
 6. **Taken zelf bijhouden.** Hugo wil dat Claude alle taken zelf opslaat en onthoudt. Elke nieuwe taak, afspraak of afgeronde stap meteen in dit handboek zetten (en committen), zodat een volgende sessie weet wat er speelt.
 7. **Preview in de Claude-app bijwerken.** Na elke livegang ook het Claude-artifact "Vriendenvilla" (claude.ai/artifact/Ne1JKAuHE2xYb4bEdzq4Pu) opnieuw publiceren, anders ziet Hugo daar een oude versie.
+8. **Artikelen linken naar elkaar.** Elk gidsartikel linkt naar minstens 1 ander artikel (en krijgt er minstens 1 binnen). `tools/build.js` zet onder elk artikel automatisch een blok "Lees ook" (functie `leesOok`) en controleert dit bij elke build; geeft de build "LET OP, interne links", dan eerst oplossen. Nieuwe artikelen komen in `tools/artikelen.js`.
 
 ## Taken voor later (niet vergeten)
 
