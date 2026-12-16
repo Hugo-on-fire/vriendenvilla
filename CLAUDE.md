@@ -37,6 +37,10 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 - [ ] **Pagina per huis** maken (met VacationRental-schema) zodra de echte huizen er zijn.
 - [ ] **E-mailadres toevoegen (later, als Hugo het aanmaakt).** Er is nog geen e-mailadres, dus de privacypagina noemt nu geen contactadres. Zodra Hugo een adres heeft (bijv. info@vriendenvilla.nl via Hostinger E-mails): vul `CONTACT` in `tools/build.js` in, draai `node tools/build.js` en stuur eerst een concept. Belangrijk: volgens de AVG hoort een privacyverklaring een contactmogelijkheid te hebben, dus dit niet te lang laten liggen.
 
+## Openstaande concepten (16 december 2026), wachten op Hugo
+- `concept/artikelen`: 9 gidsartikelen (`tools/artikelen.js`), overzicht `/gidsen/` met tips per bestemming, Tips-blok van de homepage gehaald.
+- `concept/summerbash-3`: keuze "Met reisleiding" in het zoekvak met Summerbash-huizen in dezelfde kaarten. Links via TradeTracker: `https://summerbash.nl/affiliate/?tt=40867_12_525531_vriendenvilla&r=<pagina, URL-encoded>`. Aanbod uit `tools/summerbash.py` (leest summerbash.nl, ±15 min; alleen "Unlocked 16+"/"Limited 15-17", geen 18+-regel, niet "unavailable") → `tools/summerbash.json` → `node tools/build.js`. Stand 16 december: 84 huizen. Plan: wekelijks draaien in de zondagtaak (na Hugo's akkoord). Artikelplan: `tools/artikelplan.md`.
+
 ## SEO-audit (16 december 2026), score 74/100
 Live sinds 16 december 2026 (getest: http→https, www→zonder www, 404, huispagina's, geen Google Fonts):
 - `.htaccess`: https afdwingen + www → vriendenvilla.nl (301) + eigen `404.html`. **Na livegang direct testen** (http, www, gewone pagina's, 404); bij problemen `.htaccess` terugdraaien.
