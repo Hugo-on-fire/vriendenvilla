@@ -341,7 +341,7 @@ dialog.dlg::backdrop{background:#05121dcc}
       <div class="full"><span class="t" id="agel">Oudste in de groep</span>
         <div class="seg" role="group" aria-labelledby="agel" id="age"><button type="button" data-v="16">16 jaar</button><button type="button" data-v="17">17 jaar</button><button type="button" data-v="18">18 of ouder</button></div></div>
       <div><label class="t" for="group">Groepsgrootte</label>
-        <select id="group"><option value="2">2 personen</option><option value="4">4 personen</option><option value="6" selected>6 personen</option><option value="8">8 personen</option><option value="10">10 personen</option><option value="12">12 personen</option><option value="14">14+ personen</option></select></div>
+        <select id="group"><option value="4">4 personen</option><option value="6" selected>6 personen</option><option value="8">8 personen</option><option value="10">10 personen</option><option value="12">12 personen</option><option value="14">14+ personen</option></select></div>
       <div><label class="t" for="strip">Lopen naar de Strip</label>
         <select id="strip"><option value="999">Maakt niet uit</option><option value="5">Max. 5 minuten</option><option value="10">Max. 10 minuten</option><option value="20">Max. 20 minuten</option></select></div>
       <div><label class="t" for="sort">Sorteren</label>
@@ -744,7 +744,7 @@ const st = {dest:'alle', age:16, g:'albufeira', all:false, t:'kosten'};
 const TOP = new Set(['villa-aliki-piskopiano','maison-de-mare','villa-con-infinity-pool','villa-crisandra','villa-chrisa-seaview','full-private-villa-300sqm-hammam-jacuzzi-heated-pool-billiard-bbq-ideal-quiet-location','villa-on-the-mountain-by-the-sea']);
 const TOPN = 7;
 const ids = ['group','strip','sort','pool','realbeds'];
-try{const s=JSON.parse(localStorage.getItem('z16d')||'{}');if(s.age)st.age=+s.age;ids.forEach(k=>{if(s[k]!=null){const e=$(k);e.type==='checkbox'?e.checked=s[k]:e.value=s[k]}})}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('z16d')||'{}');if(s.age)st.age=+s.age;ids.forEach(k=>{if(s[k]!=null){const e=$(k);e.type==='checkbox'?e.checked=s[k]:e.value=s[k];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.selectedIndex=e.querySelector('[selected]')?e.querySelector('[selected]').index:0}})}catch(e){}
 
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Loopminuten: ongeveer 80 meter per minuut (rustig wandeltempo)
@@ -826,7 +826,7 @@ $('dsel').addEventListener('change',e=>setDest(e.target.value));
 $('search').addEventListener('submit',e=>{e.preventDefault();st.all=true;setDest($('dsel').value,true)});
 function showAll(){st.all=true;render();history.replaceState(null,'','#alle-huizen');$('huizen').scrollIntoView()}
 $('more').addEventListener('click',e=>{if(e.target.closest('#showall'))showAll()});
-$('list').addEventListener('click',e=>{if(e.target.id==='reset'){$('group').value='2';$('strip').value='999';$('pool').checked=false;$('realbeds').checked=false;render()}});
+$('list').addEventListener('click',e=>{if(e.target.id==='reset'){$('group').value='4';$('strip').value='999';$('pool').checked=false;$('realbeds').checked=false;render()}});
 ids.forEach(k=>$(k).addEventListener('change',render));
 const tick='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1a9e5c"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const cross='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ff5d3a"/><path d="M12 12l10 10M22 12l-10 10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>';
