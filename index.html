@@ -341,7 +341,7 @@ dialog.dlg::backdrop{background:#05121dcc}
       <div class="full"><span class="t" id="agel">Oudste in de groep</span>
         <div class="seg" role="group" aria-labelledby="agel" id="age"><button type="button" data-v="16">16 jaar</button><button type="button" data-v="17">17 jaar</button><button type="button" data-v="18">18 of ouder</button></div></div>
       <div><label class="t" for="group">Groepsgrootte</label>
-        <select id="group"><option value="2">2 personen</option><option value="4">4 personen</option><option value="6" selected>6 personen</option><option value="8">8 personen</option><option value="10">10 personen</option><option value="12">12+ personen</option></select></div>
+        <select id="group"><option value="2">2 personen</option><option value="4">4 personen</option><option value="6" selected>6 personen</option><option value="8">8 personen</option><option value="10">10 personen</option><option value="12">12 personen</option><option value="14">14+ personen</option></select></div>
       <div><label class="t" for="strip">Lopen naar de Strip</label>
         <select id="strip"><option value="999">Maakt niet uit</option><option value="5">Max. 5 minuten</option><option value="10">Max. 10 minuten</option><option value="20">Max. 20 minuten</option></select></div>
       <div><label class="t" for="sort">Sorteren</label>
@@ -712,6 +712,7 @@ const INFO = {
   ]
   },
   "418-cozy-bright-apartment": {
+  "sleeps": 6, "multi": 2,
   "pool": true,
   "desc": "Appartement in Oura, de wijk naast de Strip van Albufeira, op ongeveer 2,6 km van het oude centrum. Met zwembad, tuin, airco en gratis parkeren.",
   "f": [
@@ -750,7 +751,8 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const walk = v => Math.max(1,Math.round(v/80));
 const m = v => walk(v)+' min'+(walk(v)>30?' (taxi)':'');
 const has = v => v!=null;
-const cap = h => Math.max(h.sleeps||0,h.sofa||0)||null; // max. personen, met slaapbank meegeteld
+const bedCap = h => (h.sleeps||0)*(h.multi||1); // echte bedden, bij meerdere appartementen samen
+const cap = h => Math.max(bedCap(h),h.sofa||0)||null; // max. personen, met slaapbank meegeteld
 const priceBox = h => has(h.price) ? `<div class="price"><small>vanaf</small>€ ${h.price}<small>p.p. per nacht</small></div>` : `<div class="price pna"><small>Prijs per datum</small>op ${esc(h.via)}</div>`;
 function link(h){
   const base = h.url || 'https://www.booking.com/searchresults.html?ss='+encodeURIComponent(DEST[h.d].q);
@@ -767,7 +769,7 @@ function card(h){
     <div class="body">
       <div class="place">${DEST[h.d].name} · ${esc(h.type)}</div>
       <h3>${esc(h.name)}</h3>
-      <div class="chips">${has(h.sleeps)?`<span><b>${h.sleepsTxt||h.sleeps}</b> personen${h.sleepsNote?' '+esc(h.sleepsNote):''}</span>`:''}${h.sofa?`<span class="sofa"><b>${h.sofa}</b> met slaapbank</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool&&!(h.f||[]).some(x=>/zwembad/i.test(x))?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${(h.f||[]).filter(x=>!(h.bedWarn&&/stapel/i.test(x))).map(x=>`<span>${esc(x)}</span>`).join('')}${bedSum(h)}</div>
+      <div class="chips">${has(h.sleeps)?`<span><b>${h.sleepsTxt||h.sleeps}</b> personen${h.sleepsNote?' '+esc(h.sleepsNote):''}</span>`:''}${h.sofa?`<span class="sofa"><b>${h.sofa}</b> met slaapbank</span>`:''}${h.multi?`<span class="sofa"><b>${bedCap(h)}</b> met ${h.multi} appartementen</span>`:''}${has(h.rooms)?`<span><b>${h.rooms}</b> slaapkamers</span>`:''}${h.pool&&!(h.f||[]).some(x=>/zwembad/i.test(x))?'<span><b>Zwembad</b></span>':''}${has(h.strip)?`<span>Strip <b>${m(h.strip)}</b> lopen</span>`:''}${has(h.beach)?`<span>Strand <b>${m(h.beach)}</b> lopen</span>`:''}${(h.f||[]).filter(x=>!(h.bedWarn&&/stapel/i.test(x))).map(x=>`<span>${esc(x)}</span>`).join('')}${bedSum(h)}</div>
       <div class="foot">${priceBox(h)}
       <button type="button" class="more" data-id="${h.id}">Meer info</button></div>
     </div></article>`;
@@ -781,7 +783,7 @@ function render(){
   $('msg').innerHTML = st.age>=18
     ? '<div class="info">Met een 18-plusser in de groep kun je bijna overal boeken. Hieronder zie je alle huizen, ook die alleen voor groepen met een 18-plusser zijn.</div>'
     : `<div class="info warn">De oudste is ${st.age}: je ziet alleen huizen die groepen zonder 18-plusser toelaten. Meestal heb je een toestemmingsformulier van je ouders nodig.</div>`;
-  const base=H.filter(h=>h.minAge<=st.age && (!cap(h)||($('realbeds').checked?(h.sleeps||cap(h)):cap(h))>=g) && (!has(h.strip)||walk(h.strip)<=max) && (!pool||h.pool) && (!$('realbeds').checked||!h.bedWarn));
+  const base=H.filter(h=>h.minAge<=st.age && (!cap(h)||($('realbeds').checked?(bedCap(h)||cap(h)):cap(h))>=g) && (!has(h.strip)||walk(h.strip)<=max) && (!pool||h.pool) && (!$('realbeds').checked||!h.bedWarn));
   const counts={alle:base.length}; base.forEach(h=>counts[h.d]=(counts[h.d]||0)+1);
   $('tabs').innerHTML=[['alle','Alle'],...Object.entries(DEST).map(([k,v])=>[k,v.name])]
     .map(([k,n])=>`<button class="tab" data-d="${k}" aria-pressed="${st.dest===k}">${n}<span>${counts[k]||0}</span></button>`).join('');
@@ -866,6 +868,7 @@ function detail(h){
         ${has(h.beach)?`<div class="tile"><dt>Lopen naar het strand</dt><dd>${wb} <small>min</small></dd></div>`:''}
         ${has(h.sleeps)?`<div class="tile"><dt>Personen</dt><dd>${h.sleepsTxt||h.sleeps} <small>${h.sleepsNote?esc(h.sleepsNote):h.sofa?'in bedden':'max.'}</small></dd></div>`:''}
         ${h.sofa?`<div class="tile"><dt>Met slaapbank</dt><dd>${h.sofa} <small>max.</small></dd></div>`:''}
+        ${h.multi?`<div class="tile"><dt>Met ${h.multi} appartementen</dt><dd>${bedCap(h)} <small>pers.</small></dd></div>`:''}
         ${has(h.rooms)?`<div class="tile"><dt>Slaapkamers</dt><dd>${h.rooms}</dd></div>`:''}
         ${has(h.pool)?`<div class="tile"><dt>Zwembad</dt><dd>${h.pool?'Ja':'Nee'}</dd></div>`:''}
       </dl>
@@ -875,6 +878,7 @@ function detail(h){
         <div><h3>Wat moet je regelen?</h3><ul>
           ${h.parents?'<li>Toestemmingsformulier van je ouders, met een kopie van hun ID</li>':''}
           <li>${esc(h.extra)}</li>
+          ${h.multi?`<li>Met meer dan ${h.sleeps} personen? Boek ${h.multi} appartementen (tot ${bedCap(h)} personen). Vraag de verhuurder of ze naast elkaar liggen.</li>`:''}
           <li>Geldig paspoort of ID-kaart voor iedereen</li>
           <li>Lees de huisregels bij ${esc(h.via)} nog even na voordat je betaalt</li></ul></div>
         <div><h3>Ligging in ${D.name}</h3><p>${GUIDE[h.d].strip.title}. ${GUIDE[h.d].strip.text}</p>
