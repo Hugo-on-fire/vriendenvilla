@@ -10,5 +10,35 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.vriendenvilla\.nl$ [NC]
 RewriteRule ^(.*)$ https://vriendenvilla.nl/$1 [L,R=301]
 
+# BEGIN doorverwijzingen (gemaakt door tools/build.js)
+RewriteRule ^albufeira/?$ /portugal/albufeira/ [R=301,L]
+RewriteRule ^lloret-de-mar/?$ /spanje/lloret-de-mar/ [R=301,L]
+RewriteRule ^chersonissos/?$ /griekenland/chersonissos/ [R=301,L]
+RewriteRule ^huis/villa-aliki-piskopiano/?$ /griekenland/chersonissos/huizen/villa-aliki-piskopiano/ [R=301,L]
+RewriteRule ^huis/erofili-apartments/?$ /griekenland/chersonissos/huizen/erofili-apartments/ [R=301,L]
+RewriteRule ^huis/villa-on-the-mountain-by-the-sea/?$ /griekenland/chersonissos/huizen/villa-on-the-mountain-by-the-sea/ [R=301,L]
+RewriteRule ^huis/villa-chrisa-seaview/?$ /griekenland/chersonissos/huizen/villa-chrisa-seaview/ [R=301,L]
+RewriteRule ^huis/maison-de-mare/?$ /griekenland/chersonissos/huizen/maison-de-mare/ [R=301,L]
+RewriteRule ^huis/4br-newly-renovated-retreat/?$ /griekenland/chersonissos/huizen/4br-newly-renovated-retreat/ [R=301,L]
+RewriteRule ^huis/aris-studios/?$ /griekenland/chersonissos/huizen/aris-studios/ [R=301,L]
+RewriteRule ^huis/villa-con-infinity-pool/?$ /spanje/lloret-de-mar/huizen/villa-con-infinity-pool/ [R=301,L]
+RewriteRule ^huis/villa-mimosa/?$ /spanje/lloret-de-mar/huizen/villa-mimosa/ [R=301,L]
+RewriteRule ^huis/full-private-villa-300sqm-hammam-jacuzzi-heated-pool-billiard-bbq-ideal-quiet-location/?$ /portugal/albufeira/huizen/full-private-villa-300sqm-hammam-jacuzzi-heated-pool-billiard-bbq-ideal-quiet-location/ [R=301,L]
+RewriteRule ^huis/villa-crisandra/?$ /portugal/albufeira/huizen/villa-crisandra/ [R=301,L]
+RewriteRule ^huis/418-cozy-bright-apartment/?$ /portugal/albufeira/huizen/418-cozy-bright-apartment/ [R=301,L]
+RewriteRule ^huis/?$ /#alle-huizen [R=301,L,NE]
+RewriteRule ^vakantiehuis-huren-16-jaar/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=301,L]
+RewriteRule ^zo-checken-wij/?$ /over/zo-checken-wij/ [R=301,L]
+# tijdelijk (302) tot deze pagina's bestaan
+RewriteRule ^portugal/?$ /portugal/albufeira/ [R=302,L]
+RewriteRule ^portugal/albufeira/huizen/?$ /#albufeira [R=302,L,NE]
+RewriteRule ^spanje/?$ /spanje/lloret-de-mar/ [R=302,L]
+RewriteRule ^spanje/lloret-de-mar/huizen/?$ /#lloret [R=302,L,NE]
+RewriteRule ^griekenland/?$ /griekenland/chersonissos/ [R=302,L]
+RewriteRule ^griekenland/chersonissos/huizen/?$ /#chersonissos [R=302,L,NE]
+RewriteRule ^gidsen/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=302,L]
+RewriteRule ^over/?$ /over/zo-checken-wij/ [R=302,L]
+# EINDE doorverwijzingen
+
 # 3. Eigen pagina als iets niet bestaat
 ErrorDocument 404 /404.html

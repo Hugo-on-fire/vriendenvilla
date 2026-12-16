@@ -21,6 +21,11 @@ const people = h => h.sleeps == null ? '' : `${h.sleepsTxt || h.sleeps} personen
 const houseFacts = h => [people(h), h.rooms != null ? `${h.rooms} slaapkamers` : '', h.pool && !(h.f||[]).some(x=>/zwembad/i.test(x)) ? 'zwembad' : '', ...(h.f || [])].filter(Boolean);
 const FONTS = pre => `<link rel="preload" href="${pre}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${[['Inter','inter',[400,500,600,700]],['Plus Jakarta Sans','plus-jakarta-sans',[500,700,800]]].flatMap(([fam,f,ws])=>ws.map(w=>`@font-face{font-family:'${fam}';font-style:normal;font-weight:${w};font-display:swap;src:url(${pre}fonts/${f}-latin-${w}-normal.woff2) format('woff2')}`)).join('\n')}</style>`;
+// Opbouw (zie CLAUDE.md): /<land>/<stad>/, /<land>/<stad>/huizen/<huis>/, /gidsen/<slug>/, /over/<slug>/
+const LAND = { albufeira: 'portugal', lloret: 'spanje', chersonissos: 'griekenland' };
+const CITY = k => `${LAND[k]}/${SLUG[k]}/`;            // pad vanaf de root, bijv. portugal/albufeira/
+const HPATH = h => `${CITY(h.d)}huizen/${h.id}/`;       // bijv. portugal/albufeira/huizen/villa-crisandra/
+const UP = p => '../'.repeat(p.split('/').filter(Boolean).length); // van een pad terug naar de root
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const CSS = `:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0b1620);--ink:light-dark(#0f1d2b,#eaf1f8);--soft:light-dark(#566575,#a3b3c4);--card:light-dark(#ffffff,#132434);--line:light-dark(#e6dccb,#22364a);--sea:#0b6fb8;--deep:#073b5c;--coral:#ff5d3a;--sun:#ffc94a;--tint:light-dark(#f4f7fa,#1a2d40)}
 *{box-sizing:border-box;min-width:0}
@@ -113,7 +118,7 @@ const QUESTION = { kosten:'Wat kost een week {d}?', uitgaan:'Waar gaan Nederland
 const PUB_DEST = '2026-12-10';
 const pages = [];
 for (const [k, D] of Object.entries(DEST)) {
-  const G = GUIDE[k], slug = SLUG[k], url = SITE + slug + '/';
+  const G = GUIDE[k], slug = SLUG[k], url = SITE + CITY(k), R = UP(CITY(k));
   const T = Object.fromEntries(G.topics.map(t => [t.id, t]));
   const title = `Vakantie met vrienden in ${D.name} (16+) | Vriendenvilla`;
   const desc = `${T.kosten.answer} Waar Nederlanders uitgaan, waar je slaapt, vervoer en tips voor je vakantie met vrienden in ${D.name}.`.slice(0, 158);
@@ -129,7 +134,7 @@ ${t.rows ? `<table><tbody>${t.rows.map((r,i)=>`<tr${i===t.rows.length-1?' class=
 ${t.list ? `<ul class="list">${t.list.map(([b,x])=>`<li><b>${b}</b><span>${x}</span></li>`).join('')}</ul>` : ''}
 ${t.tips ? `<ul class="tips">${t.tips.map(x=>`<li>${x}</li>`).join('')}</ul>` : ''}
 ${t.note ? `<p class="note">${t.note}</p>` : ''}</section>`;
-  const others = Object.entries(DEST).filter(([o]) => o !== k).map(([o, v]) => `<a class="cta" style="background:var(--sea)" href="../${SLUG[o]}/">${v.name}</a>`).join('');
+  const others = Object.entries(DEST).filter(([o]) => o !== k).map(([o, v]) => `<a class="cta" style="background:var(--sea)" href="${R}${CITY(o)}">${v.name}</a>`).join('');
   const html = `<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -139,9 +144,9 @@ ${t.note ? `<p class="note">${t.note}</p>` : ''}</section>`;
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#0b6fb8">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${R}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${R}apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vriendenvilla">
 <meta property="og:locale" content="nl_NL">
@@ -155,22 +160,22 @@ ${t.note ? `<p class="note">${t.note}</p>` : ''}</section>`;
 <meta name="twitter:title" content="Vakantie met vrienden in ${esc(D.name)} vanaf 16 jaar">
 <meta name="twitter:description" content="${esc(T.kosten.answer)}">
 <meta name="twitter:image" content="${SITE}og-${slug}.png">
-<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}</style>
+<link rel="preload" href="${R}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(${R}fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(${R}fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(${R}fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(${R}fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(${R}fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(${R}fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(${R}fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${CSS}
 ${COOKIE_CSS}</style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="../" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="../#${k}">Bekijk huizen</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="${R}" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="${R}#${k}">Bekijk huizen</a></div></nav>
 <header class="hero"><div class="wrap">
-<p class="crumbs"><a href="../">Vriendenvilla</a> › ${D.name}</p>
+<p class="crumbs"><a href="${R}">Vriendenvilla</a> › ${D.land.split(' · ')[0]} › ${D.name}</p>
 <h1>Vakantie met vrienden in ${D.name}: alles wat je moet weten</h1>
 <p class="lead">${D.land}. ${G.intro} ${T.kosten.answer}</p>
 <dl class="quick">${G.quick.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
@@ -179,18 +184,18 @@ ${COOKIE_CSS}</style>
 <ul class="toc">${G.topics.map(t=>`<li><a href="#${t.id}">${t.name}</a></li>`).join('')}</ul>
 ${G.topics.map(section).join('\n')}
 <div class="book"><h2>Vakantiehuizen in ${D.name} vanaf 16 jaar</h2><p>Bij deze huizen heeft de verhuurder bevestigd dat jullie groep zonder 18-plusser mag verblijven.</p>
-<ul class="hlist">${HOUSES.filter(h=>h.d===k).map(h=>`<li><a href="../huis/${h.id}/">${esc(h.name)}</a><span>${esc([h.type, ...houseFacts(h)].join(' · '))}</span></li>`).join('')}</ul>
-<a class="cta" href="../#${k}">Bekijk huizen in ${D.name}</a></div>
+<ul class="hlist">${HOUSES.filter(h=>h.d===k).map(h=>`<li><a href="${R}${HPATH(h)}">${esc(h.name)}</a><span>${esc([h.type, ...houseFacts(h)].join(' · '))}</span></li>`).join('')}</ul>
+<a class="cta" href="${R}#${k}">Bekijk huizen in ${D.name}</a></div>
 <p class="meta">Laatst bijgewerkt: ${UPDATED}. Prijzen en clubnamen zijn een indicatie op basis van reisgidsen en jongerenreisorganisaties; check ze altijd vóór je vertrek.</p>
 <p><b>Andere bestemmingen</b></p><div class="others">${others}</div>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · Vakantiehuizen en reisinfo voor vriendengroepen onder de 18 · <a href="../">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a> · <a href="#" onclick="vvCookies();return false">Cookie-instellingen</a></div></footer>
-${COOKIE_HTML('../')}
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · Vakantiehuizen en reisinfo voor vriendengroepen onder de 18 · <a href="${R}">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a> · <a href="#" onclick="vvCookies();return false">Cookie-instellingen</a></div></footer>
+${COOKIE_HTML(R)}
 </body>
 </html>
 `;
-  fs.mkdirSync(path.join(ROOT, slug), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, slug, 'index.html'), html);
+  fs.mkdirSync(path.join(ROOT, CITY(k)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, CITY(k), 'index.html'), html);
   pages.push({ url, D, G, T });
 }
 
@@ -250,11 +255,11 @@ ${COOKIE_HTML('../')}
 }
 // sitemap: alleen pagina's die Google mag opnemen (homepage alleen als die niet op noindex staat)
 
-// Pagina per huis: /huis/<id>/
+// Pagina per huis: /<land>/<stad>/huizen/<id>/
 const TYPE = { Villa:'House', Huis:'House', Appartement:'Apartment', Studio:'Apartment' };
 const housePages = [];
 for (const h of HOUSES) {
-  const D = DEST[h.d], url = SITE + 'huis/' + h.id + '/', land = D.land.split(' · ')[0];
+  const D = DEST[h.d], url = SITE + HPATH(h), R = UP(HPATH(h)), land = D.land.split(' · ')[0];
   const facts = houseFacts(h);
   // Titel max. 60 tekens: probeer lang → korter → naam ingekort op een heel woord
   const fit = (n, max) => { if (n.length <= max) return n; const c = n.slice(0, max + 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[\s,–-]+$/, ''); };
@@ -270,9 +275,9 @@ for (const h of HOUSES) {
       h.rooms != null ? { numberOfRooms:h.rooms } : {},
       h.sleeps != null ? { occupancy:{ '@type':'QuantitativeValue', maxValue:Math.max(h.sleeps*(h.multi||1), h.sofa||0), unitText:'personen' } } : {},
       (h.f||[]).length ? { amenityFeature:(h.f||[]).map(x=>({ '@type':'LocationFeatureSpecification', name:x, value:true })) } : {}),
-    { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, { '@type':'ListItem', position:2, name:D.name, item:SITE+SLUG[h.d]+'/' }, { '@type':'ListItem', position:3, name:h.name, item:url } ] } ] };
+    { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, { '@type':'ListItem', position:2, name:D.name, item:SITE+CITY(h.d) }, { '@type':'ListItem', position:3, name:h.name, item:url } ] } ] };
   const wa = 'https://wa.me/?text=' + encodeURIComponent(`Kijk dit huis in ${D.name}! 🏖️\n${h.name}: 16+ toegestaan${h.sleeps!=null?', '+people(h):''}.\n👉 ${url}`);
-  const pic = h.img ? `<img class="hpic" src="../../${esc(h.img)}" alt="${esc(h.name)} in ${esc(D.name)}" width="1024" height="683" loading="eager">` : '';
+  const pic = h.img ? `<img class="hpic" src="${R}${esc(h.img)}" alt="${esc(h.name)} in ${esc(D.name)}" width="1024" height="683" loading="eager">` : '';
   const html = `<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -282,9 +287,9 @@ for (const h of HOUSES) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#0b6fb8">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${R}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${R}apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vriendenvilla">
 <meta property="og:locale" content="nl_NL">
@@ -296,7 +301,7 @@ for (const h of HOUSES) {
 <meta name="twitter:title" content="${esc(h.name)} – ${esc(D.name)}, 16+ toegestaan">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${img}">
-${FONTS('../../')}
+${FONTS(R)}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${CSS}
 ${COOKIE_CSS}
@@ -306,9 +311,9 @@ ${COOKIE_CSS}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.acts .wa{background:#25D366;color:#063b1d}</style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="../../" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="../../#alle-huizen">Alle huizen</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="${R}" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="${R}#alle-huizen">Alle huizen</a></div></nav>
 <header class="hero"><div class="wrap">
-<p class="crumbs"><a href="../../">Vriendenvilla</a> › <a href="../../${SLUG[h.d]}/">${D.name}</a> › ${esc(h.name)}</p>
+<p class="crumbs"><a href="${R}">Vriendenvilla</a> › ${land} › <a href="${R}${CITY(h.d)}">${D.name}</a> › ${esc(h.name)}</p>
 <h1>${esc(h.name)}</h1>
 <p class="lead">${esc(h.type)} in ${D.name}, ${land}. Hier mag je met vrienden vanaf 16 jaar verblijven, zonder 18-plusser.</p>
 </div></header>
@@ -320,24 +325,27 @@ ${pic}
 <section><h2>Wat moet je regelen?</h2><ul class="tips"><li>${esc(h.extra)}</li>${h.multi?`<li>Met meer dan ${h.sleeps} personen? Boek ${h.multi} appartementen (tot ${h.sleeps*h.multi} personen) en vraag de verhuurder of ze naast elkaar liggen.</li>`:''}<li>Geldig paspoort of ID-kaart voor iedereen.</li><li>Lees de huisregels bij ${esc(h.via)} nog even na voordat je betaalt.</li></ul></section>
 <div class="acts"><a class="cta" href="${esc(h.url)}" target="_blank" rel="noopener sponsored">Bekijk op ${esc(h.via)} →</a><a class="cta wa" href="${esc(wa)}" target="_blank" rel="noopener">Deel met vrienden</a></div>
 <p class="meta">Meer foto's, prijzen per datum en de beschikbaarheid zie je op ${esc(h.via)}. Info samengevat uit openbare advertenties; laatst bijgewerkt: ${UPDATED}.</p>
-<p><b>Meer over ${D.name}</b>: <a href="../../${SLUG[h.d]}/">wat een week kost, waar Nederlanders uitgaan en hoe je overal komt</a>.</p>
+<p><b>Meer over ${D.name}</b>: <a href="${R}${CITY(h.d)}">wat een week kost, waar Nederlanders uitgaan en hoe je overal komt</a>.</p>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../../">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../../privacy/">Privacy en cookies</a></div></footer>
-${COOKIE_HTML('../../')}
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="${R}">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a></div></footer>
+${COOKIE_HTML(R)}
 </body>
 </html>
 `;
-  fs.mkdirSync(path.join(ROOT, 'huis', h.id), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'huis', h.id, 'index.html'), html);
+  fs.mkdirSync(path.join(ROOT, HPATH(h)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, HPATH(h), 'index.html'), html);
   housePages.push({ url, h, D });
 }
 // oude huispagina's opruimen (huizen die niet meer in de lijst staan)
-for (const d of fs.readdirSync(path.join(ROOT, 'huis'))) if (!HOUSES.some(h => h.id === d)) fs.rmSync(path.join(ROOT, 'huis', d), { recursive: true });
+// huispagina's van huizen die niet meer in de lijst staan opruimen
+for (const k of Object.keys(DEST)) { const dir = path.join(ROOT, CITY(k), 'huizen'); if (fs.existsSync(dir)) for (const d of fs.readdirSync(dir)) if (!HOUSES.some(h => h.id === d && h.d === k)) fs.rmSync(path.join(dir, d), { recursive: true }); }
+// oude adressen (voor de verhuizing van 16 december 2026) opruimen; de 301's staan in .htaccess
+for (const d of ['huis', 'albufeira', 'lloret-de-mar', 'chersonissos', 'vakantiehuis-huren-16-jaar', 'zo-checken-wij']) if (fs.existsSync(path.join(ROOT, d))) fs.rmSync(path.join(ROOT, d), { recursive: true });
 
 // Huizen als gewone tekst in index.html (voor zoekmachines en AI; JavaScript vervangt dit door de kaarten)
 {
   const START = '<!--HUIZEN-->', END = '<!--/HUIZEN-->';
-  const list = `${START}<ul class="hstatic">${HOUSES.map(h => `<li><a href="huis/${h.id}/">${esc(h.name)}</a> – ${esc(DEST[h.d].name)}, ${esc([h.type.toLowerCase(), ...houseFacts(h)].join(', '))}. 16+ toegestaan, door de verhuurder bevestigd.</li>`).join('')}</ul>${END}`;
+  const list = `${START}<ul class="hstatic">${HOUSES.map(h => `<li><a href="${HPATH(h)}">${esc(h.name)}</a> – ${esc(DEST[h.d].name)}, ${esc([h.type.toLowerCase(), ...houseFacts(h)].join(', '))}. 16+ toegestaan, door de verhuurder bevestigd.</li>`).join('')}</ul>${END}`;
   let idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   if (idx.includes(START)) idx = idx.slice(0, idx.indexOf(START)) + list + idx.slice(idx.indexOf(END) + END.length);
   else idx = idx.replace('<div class="grid" id="list"></div>', `<div class="grid" id="list">${list}</div>`);
@@ -348,7 +356,9 @@ for (const d of fs.readdirSync(path.join(ROOT, 'huis'))) if (!HOUSES.some(h => h
 const STATS = { gevraagd: 79, antwoorden: 33, ja: 13, tot: '16 december 2026' };
 const PUBLISHED = '2026-12-10';
 const simplePage = ({ slug, title, desc, h1, lead, body, ld, pub }) => {
-  const url = SITE + slug + '/';
+  const url = SITE + slug + '/', R = UP(slug + '/');
+  // links in de tekst: oude korte paden omzetten naar de opbouw
+  body = body.replace(/"\.\.\/zo-checken-wij\//g, '"@@over/zo-checken-wij/').replace(/"\.\.\/vakantiehuis-huren-16-jaar\//g, '"@@gidsen/vakantiehuis-huren-16-jaar/').replace(/"\.\.\//g, '"@@').replace(/"@@/g, '"' + R);
   const graph = [{ '@type':'WebPage', '@id':url, url, name:title, description:desc, inLanguage:'nl-NL', datePublished:pub, dateModified:UPDATED_ISO, isPartOf:{ '@id':SITE+'#website' }, publisher:{ '@id':SITE+'#org' } },
     { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, { '@type':'ListItem', position:2, name:h1, item:url } ] }, ...(ld || [])];
   const html = `<!DOCTYPE html>
@@ -360,9 +370,9 @@ const simplePage = ({ slug, title, desc, h1, lead, body, ld, pub }) => {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#0b6fb8">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="${R}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${R}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${R}apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vriendenvilla">
 <meta property="og:locale" content="nl_NL">
@@ -374,7 +384,7 @@ const simplePage = ({ slug, title, desc, h1, lead, body, ld, pub }) => {
 <meta name="twitter:title" content="${esc(h1)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}og.png">
-${FONTS('../')}
+${FONTS(R)}
 <script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@graph':graph })}</script>
 <style>${CSS}
 ${COOKIE_CSS}
@@ -383,9 +393,9 @@ ${COOKIE_CSS}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif}.stat span{font-size:14px;color:var(--soft)}</style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="../" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="../#alle-huizen">Bekijk huizen</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="${R}" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="${R}#alle-huizen">Bekijk huizen</a></div></nav>
 <header class="hero"><div class="wrap">
-<p class="crumbs"><a href="../">Vriendenvilla</a> › ${esc(h1)}</p>
+<p class="crumbs"><a href="${R}">Vriendenvilla</a> › ${esc(h1)}</p>
 <h1>${esc(h1)}</h1>
 <p class="lead">${lead}</p>
 </div></header>
@@ -393,8 +403,8 @@ ${COOKIE_CSS}
 ${body}
 <p class="meta">Gepubliceerd: ${(([y,m,d])=>`${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]} ${y}`)(pub.split('-'))} · Laatst bijgewerkt: ${UPDATED}.</p>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a> · <a href="../vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="../zo-checken-wij/">Zo checken wij</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
-${COOKIE_HTML('../')}
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="${R}">Naar de homepage</a> · <a href="${R}gidsen/vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="${R}over/zo-checken-wij/">Zo checken wij</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a></div></footer>
+${COOKIE_HTML(R)}
 </body>
 </html>
 `;
@@ -410,7 +420,7 @@ const GIDS_FAQ = [
   ['Mag je op vakantie alcohol drinken als je 16 of 17 jaar bent?', 'Nee. In Portugal, Spanje en Griekenland mag je pas vanaf 18 jaar alcohol kopen of drinken.'],
 ];
 const gidsUrl = simplePage({
-  slug:'vakantiehuis-huren-16-jaar', pub:PUBLISHED,
+  slug:'gidsen/vakantiehuis-huren-16-jaar', pub:PUBLISHED,
   title:'Vakantiehuis huren zonder 18-plusser | Vriendenvilla',
   desc:'Met vrienden van 16 of 17 jaar een vakantiehuis huren zonder 18-plusser? Een ouder boekt, de verhuurder moet akkoord zijn. Zo regel je het.',
   h1:'Vakantiehuis huren zonder 18-plusser: zo werkt het',
@@ -441,7 +451,7 @@ ${GIDS_FAQ.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</secti
   ld:[{ '@type':'FAQPage', mainEntity:GIDS_FAQ.map(([q,a])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]
 });
 const checkUrl = simplePage({
-  slug:'zo-checken-wij', pub:'2026-12-16',
+  slug:'over/zo-checken-wij', pub:'2026-12-16',
   title:'Zo checken wij de huizen | Vriendenvilla',
   desc:`Bij elk huis op Vriendenvilla heeft de verhuurder zelf bevestigd dat groepen vanaf 16 jaar mogen verblijven. Zo werkt onze check, met cijfers.`,
   h1:'Zo checken wij de huizen',
@@ -462,6 +472,28 @@ const checkUrl = simplePage({
 <ul class="tips"><li>We verzinnen geen reviews of ervaringen.</li><li>We zetten geen huizen op de site waarvan de verhuurder niet duidelijk ja heeft gezegd.</li><li>Je boekt niet bij ons, maar rechtstreeks bij de aanbieder.</li></ul></section>
 <div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je zonder 18-plusser</a></div>`
 });
+
+// 301-doorverwijzingen van oude adressen (verhuizing 16 december 2026) en tijdelijke (302) doorverwijzingen
+// voor mappen in de opbouw die nog geen eigen pagina hebben. Staat in .htaccess tussen de markeringen.
+{
+  const START = '# BEGIN doorverwijzingen (gemaakt door tools/build.js)', END = '# EINDE doorverwijzingen';
+  const r = [];
+  for (const k of Object.keys(DEST)) r.push(`RewriteRule ^${SLUG[k]}/?$ /${CITY(k)} [R=301,L]`);
+  for (const h of HOUSES) r.push(`RewriteRule ^huis/${h.id}/?$ /${HPATH(h)} [R=301,L]`);
+  r.push('RewriteRule ^huis/?$ /#alle-huizen [R=301,L,NE]');
+  r.push('RewriteRule ^vakantiehuis-huren-16-jaar/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=301,L]');
+  r.push('RewriteRule ^zo-checken-wij/?$ /over/zo-checken-wij/ [R=301,L]');
+  r.push('# tijdelijk (302) tot deze pagina\'s bestaan');
+  for (const k of Object.keys(DEST)) { r.push(`RewriteRule ^${LAND[k]}/?$ /${CITY(k)} [R=302,L]`); r.push(`RewriteRule ^${CITY(k)}huizen/?$ /#${k} [R=302,L,NE]`); }
+  r.push('RewriteRule ^gidsen/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=302,L]');
+  r.push('RewriteRule ^over/?$ /over/zo-checken-wij/ [R=302,L]');
+  const f = path.join(ROOT, '.htaccess');
+  let ht = fs.readFileSync(f, 'utf8');
+  const blk = `${START}\n${r.join('\n')}\n${END}`;
+  if (ht.includes(START)) ht = ht.slice(0, ht.indexOf(START)) + blk + ht.slice(ht.indexOf(END) + END.length);
+  else ht = ht.replace('# 3. Eigen pagina als iets niet bestaat', blk + '\n\n# 3. Eigen pagina als iets niet bestaat');
+  fs.writeFileSync(f, ht);
+}
 const homeIndexable = !/name="robots" content="noindex/.test(src);
 const urls = [...(homeIndexable ? [SITE] : []), gidsUrl, checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

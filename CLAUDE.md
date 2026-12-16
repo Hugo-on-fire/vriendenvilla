@@ -33,7 +33,8 @@ Vaste structuur: **land → stad → onderwerp → item**. Elke nieuwe pagina ko
 - Adressen: kleine letters, Nederlandse woorden, streepjes, geen jaartallen, altijd eindigend op `/`. Eén pagina = één adres; een adres verandert nooit meer. Moet het toch: 301-doorverwijzing in `.htaccess`.
 - Kruimelpad + BreadcrumbList-schema op elke pagina (Vriendenvilla › Land › Stad › Onderwerp › Item).
 - Interne links: omhoog (stad, land), opzij (andere onderwerpen in dezelfde stad), omlaag (items), plus "Lees ook" (regel 8).
-- **Verhuizing nog te doen** (in één concept, samen met artikelen en Summerbash), met 301's: `/albufeira/` → `/portugal/albufeira/` (ook lloret-de-mar → spanje, chersonissos → griekenland); `/huis/<id>/` → `/<land>/<stad>/huizen/<id>/`; artikelen → `/gidsen/<slug>/` (`vakantiehuis-huren-16-jaar` ook); `/zo-checken-wij/` → `/over/zo-checken-wij/`. Daarna sitemap opnieuw indienen in Search Console.
+- **Verhuizing live (16 december 2026).** `tools/build.js` maakt alles op de nieuwe adressen (helpers `LAND`, `CITY`, `HPATH`, `UP`) en zet de 301's van de oude adressen in `.htaccess` (blok tussen `# BEGIN doorverwijzingen` en `# EINDE doorverwijzingen`; niet met de hand aanpassen). Mappen zonder eigen pagina (`/portugal/`, `/…/huizen/`, `/gidsen/`, `/over/`) sturen tijdelijk (302) door; vervangen zodra die pagina's er zijn. `/privacy/` blijft. Hugo: nieuwe sitemap indienen in Search Console.
+- **Concepten `concept/artikelen` en `concept/summerbash-3` moeten nog worden aangepast aan de nieuwe opbouw** voordat ze live gaan (artikelen onder `/gidsen/`, Summerbash-lijsten onder `/<land>/<stad>/met-reisleiding/`).
 
 ## Taken voor later (niet vergeten)
 
