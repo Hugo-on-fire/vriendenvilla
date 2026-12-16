@@ -462,6 +462,17 @@ const checkUrl = simplePage({
 <ul class="tips"><li>We verzinnen geen reviews of ervaringen.</li><li>We zetten geen huizen op de site waarvan de verhuurder niet duidelijk ja heeft gezegd.</li><li>Je boekt niet bij ons, maar rechtstreeks bij de aanbieder.</li></ul></section>
 <div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je zonder 18-plusser</a></div>`
 });
+
+// Summerbash-aanbod uit tools/summerbash.json (gemaakt door tools/summerbash.py) in index.html zetten
+{
+  const f = path.join(__dirname, 'summerbash.json');
+  if (fs.existsSync(f)) {
+    const data = JSON.parse(fs.readFileSync(f, 'utf8'));
+    let idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const i = idx.indexOf('const SB = '), j = idx.indexOf(';\n', i);
+    if (i > 0 && j > i) { idx = idx.slice(0, i) + 'const SB = ' + JSON.stringify(data) + idx.slice(j); fs.writeFileSync(path.join(ROOT, 'index.html'), idx); }
+  }
+}
 const homeIndexable = !/name="robots" content="noindex/.test(src);
 const urls = [...(homeIndexable ? [SITE] : []), gidsUrl, checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
