@@ -327,7 +327,6 @@ dialog.dlg::backdrop{background:#05121dcc}
   <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Menu</button>
   <div class="links" id="links">
     <a class="l" href="#alle-huizen">Alle huizen</a>
-    <a class="l" href="#gids">Tips</a>
     <a class="l" href="#voorbereiden">Voorbereiden</a>
     <a class="l" href="#veilig">Veilig uitgaan</a>
     <a class="l" href="gidsen/">Gidsen</a>
@@ -378,13 +377,6 @@ dialog.dlg::backdrop{background:#05121dcc}
   <div class="tabs" role="group" aria-label="Bestemming" id="tabs"></div>
   <div class="grid" id="list"><!--HUIZEN--><ul class="hstatic"><li><a href="huis/villa-aliki-piskopiano/">Villa Aliki Piskopiano</a> – Chersonissos, villa, 8 personen, 3 slaapkamers, 150 m², 2 badkamers, Rustig dorp boven de stad. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/erofili-apartments/">Erofili Apartments</a> – Chersonissos, appartement, 2–6 personen per appartement, Airco, Keukentje, Gratis parkeren, Terras en tuin met bbq. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/villa-on-the-mountain-by-the-sea/">Villa On The Mountain By The Sea</a> – Chersonissos, villa, 13 personen, 6 slaapkamers, 2 badkamers, Op een heuvel bij zee, Taxi naar de Strip. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/villa-chrisa-seaview/">Villa Chrisa Seaview</a> – Chersonissos, villa, 6 personen (8 met slaapbank), 3 slaapkamers, 180 m², Eigen zwembad, Zeezicht, Volledige keuken. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/maison-de-mare/">Maison De Mare</a> – Chersonissos, huis, 10 personen, 4 slaapkamers, 9 bedden, 2 badkamers, Airco, Wifi en smart-tv, Wasmachine, Geen zwembad, Geen gratis parkeren. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/4br-newly-renovated-retreat/">4BR Newly Renovated Retreat</a> – Chersonissos, huis, 10 personen, 110 m², Buitenzwembad, Inchecken 14:00–22:00, Uitchecken 12:00. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/aris-studios/">Aris Studios</a> – Chersonissos, studio, 2–7 personen per studio of appartement, Aan het strand, Balkon, Zwembad bij partnerhotel, 13 studio’s. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/villa-con-infinity-pool/">Villa con Infinity pool</a> – Lloret de Mar, villa, 12 personen, 4 slaapkamers, 190 m², 5 badkamers, Infinity-zwembad, Zeezicht, Airco, Wifi. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/villa-mimosa/">Villa Mimosa</a> – Lloret de Mar, villa, 16 personen, Groot zwembad, Buitenkeuken en bbq, Zeezicht, Airco, Wifi, Rustige wijk op de heuvel. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/full-private-villa-300sqm-hammam-jacuzzi-heated-pool-billiard-bbq-ideal-quiet-location/">Full private villa - 300sqm Hammam Jacuzzi Heated Pool Billiard BBQ - Ideal &amp; quiet location</a> – Albufeira, villa, 12 personen (14 met slaapbank), 5 slaapkamers, 300 m², 6 badkamers, Verwarmd zwembad, Jacuzzi en hammam, Biljart, Bbq. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/villa-crisandra/">Villa Crisandra</a> – Albufeira, villa, 15 personen, 4 slaapkamers, Verwarmd zwembad, Lopen naar centrum en strand, Stapelbedden, Inchecken 16:00, Uitchecken 10:00. 16+ toegestaan, door de verhuurder bevestigd.</li><li><a href="huis/418-cozy-bright-apartment/">#418 Cozy &amp; Bright Apartment</a> – Albufeira, appartement, 6 personen (12 met 2 appartementen), Zwembad, Tuin, Airco, Gratis parkeren. 16+ toegestaan, door de verhuurder bevestigd.</li></ul><!--/HUIZEN--></div>
   <div id="more"></div>
-</div></section>
-
-<section class="band guide" id="gids"><div class="wrap">
-  <h2 style="font-size:clamp(28px,3.6vw,42px)">Tips voor je vakantie</h2>
-  <p class="lead">Waar Nederlanders uitgaan, wat een week kost, waar je het best slaapt en hoe je overal komt. Of lees alles per bestemming: <a href="albufeira/" style="color:#fff">Albufeira</a>, <a href="lloret-de-mar/" style="color:#fff">Lloret de Mar</a> en <a href="chersonissos/" style="color:#fff">Chersonissos</a>.</p>
-  <div class="gtabs" role="group" aria-label="Kies bestemming" id="gtabs"></div>
-  <div id="gbody"></div>
 </div></section>
 
 <section class="band prep" id="voorbereiden"><div class="wrap">
@@ -813,6 +805,7 @@ function render(){
 }
 
 function renderGuide(){
+  if(!$('gtabs'))return; // Tips staan nu op /gidsen/ en de bestemmingspagina's
   const d=DEST[st.g], G=GUIDE[st.g];
   const topics=G.topics;
   const T=topics.find(t=>t.id===st.t)||topics[0];
@@ -832,8 +825,8 @@ function renderGuide(){
 
 function setDest(d,scroll){st.dest=DEST[d]?d:'alle';if(DEST[d]){st.g=d;renderGuide()}history.replaceState(null,'','#'+st.dest);render();if(scroll)$('huizen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setDest(b.dataset.d)});
-$('gtabs').addEventListener('click',e=>{const b=e.target.closest('.gtab');if(b){st.g=b.dataset.g;renderGuide()}});
-$('gbody').addEventListener('click',e=>{const b=e.target.closest('.ttab');if(b){st.t=b.dataset.t;renderGuide()}});
+$('gtabs')&&$('gtabs').addEventListener('click',e=>{const b=e.target.closest('.gtab');if(b){st.g=b.dataset.g;renderGuide()}});
+$('gbody')&&$('gbody').addEventListener('click',e=>{const b=e.target.closest('.ttab');if(b){st.t=b.dataset.t;renderGuide()}});
 $('age').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.age=+b.dataset.v;render()}});
 $('dsel').addEventListener('change',e=>setDest(e.target.value));
 $('search').addEventListener('submit',e=>{e.preventDefault();st.all=true;setDest($('dsel').value,true)});
@@ -896,7 +889,7 @@ function detail(h){
           <li>Geldig paspoort of ID-kaart voor iedereen</li>
           <li>Lees de huisregels bij ${esc(h.via)} nog even na voordat je betaalt</li></ul></div>
         <div><h3>Ligging in ${D.name}</h3><p>${GUIDE[h.d].strip.title}. ${GUIDE[h.d].strip.text}</p>
-          <button type="button" class="dlink" data-guide="${h.d}">Tips voor ${D.name}</button> · <a class="dlink" href="huis/${h.id}/">Alle info over dit huis op één pagina</a></div>
+          <a class="dlink" href="${PAGE[h.d]}">Tips voor ${D.name}</a> · <a class="dlink" href="huis/${h.id}/">Alle info over dit huis op één pagina</a></div>
       </div>
     </div></div>
     <div class="dbar">${has(h.price)?priceBox(h):''}
@@ -940,8 +933,8 @@ $('list').addEventListener('click',e=>{
  L.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  document.addEventListener('click',e=>{if(!e.target.closest('nav'))set(false)});}
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('huis-'))return openHouse(h.slice(5));closeHouse();if(h==='alle-huizen')return showAll();if(DEST[h]||h==='alle')setDest(h,true)});
-{const h=location.hash.slice(1);st.dest=DEST[h]?h:'alle';if(DEST[h])st.g=h;if(h==='alle-huizen')st.all=true;renderGuide();render();if(h.startsWith('huis-'))openHouse(h.slice(5))}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='gids'){location.href='gidsen/';return}if(h.startsWith('huis-'))return openHouse(h.slice(5));closeHouse();if(h==='alle-huizen')return showAll();if(DEST[h]||h==='alle')setDest(h,true)});
+{const h=location.hash.slice(1);if(h==='gids')location.replace('gidsen/');st.dest=DEST[h]?h:'alle';if(DEST[h])st.g=h;if(h==='alle-huizen')st.all=true;renderGuide();render();if(h.startsWith('huis-'))openHouse(h.slice(5))}
 }
 </script>
 </body>

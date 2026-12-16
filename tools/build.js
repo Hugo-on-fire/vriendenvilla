@@ -379,6 +379,7 @@ ${FONTS('../')}
 <style>${CSS}
 ${COOKIE_CSS}
 .cmp td{white-space:normal!important;vertical-align:top;text-align:left!important;font:400 15px/1.5 Inter,sans-serif}.cmp td:first-child{width:46%;padding-right:12px}@media(max-width:600px){.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;width:auto!important;border:0;padding:2px 0}}
+.dgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.dcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}.dcard b{font:800 20px "Plus Jakarta Sans",sans-serif}.dcard .dl{font-size:13px;color:var(--soft)}.dcard dl{display:grid;gap:4px;margin:4px 0}.dcard dt{font-size:12px;color:var(--soft)}.dcard dd{margin:0;font-weight:700;font-size:15px}.dcard .more{margin-top:auto;font-weight:700;color:var(--sea)}
 .steps{padding-left:22px}.steps li{margin:0 0 10px}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif}.stat span{font-size:14px;color:var(--soft)}</style>
 </head>
@@ -475,11 +476,13 @@ const GIDSEN = [{ url: gidsUrl, h1: 'Vakantiehuis huren zonder 18-plusser: zo we
   ...artUrls.map(({ url, a }) => ({ url, h1: a.h1, desc: a.desc })),
   { url: checkUrl, h1: 'Zo checken wij de huizen', desc: 'Onze methode en cijfers.' }];
 const gidsenUrl = simplePage({ slug: 'gidsen', pub: '2026-12-16',
-  title: 'Gidsen: vakantie met vrienden van 16 of 17 | Vriendenvilla',
-  desc: 'Alle gidsen van Vriendenvilla: boeken zonder 18-plusser, toestemmingsformulier, borg, uitgaan, eindexamenreis, creditcard en een complete checklist.',
-  h1: 'Gidsen voor je vakantie met vrienden',
+  title: 'Gidsen en tips: vakantie met vrienden 16+ | Vriendenvilla',
+  desc: 'Tips per bestemming (Albufeira, Lloret, Kreta) en gidsen over boeken zonder 18-plusser, toestemmingsformulier, borg, uitgaan en eindexamenreis.',
+  h1: 'Gidsen en tips voor je vakantie met vrienden',
   lead: 'Alles wat je moet weten als je met vrienden van 16 of 17 jaar op vakantie gaat, op één plek.',
-  body: `<ul class="hlist">${GIDSEN.map(g => `<li><a href="${g.url.replace(SITE, '../')}">${esc(g.h1)}</a><span>${esc(g.desc)}</span></li>`).join('')}</ul>`,
+  body: `<section><h2>Tips per bestemming</h2><p>Wat een week kost, waar Nederlanders uitgaan, waar je het best slaapt en hoe je overal komt.</p>
+<div class="dgrid">${Object.entries(DEST).map(([k, D]) => `<a class="dcard" href="../${SLUG[k]}/"><b>${D.name}</b><span class="dl">${esc(D.land)}</span><span>${esc(GUIDE[k].intro)}</span><dl>${GUIDE[k].quick.slice(0, 2).map(([x, y]) => `<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl><span class="more">Alle tips over ${D.name} &rarr;</span></a>`).join('')}</div></section>
+<section><h2>Artikelen</h2><ul class="hlist">${GIDSEN.map(g => `<li><a href="${g.url.replace(SITE, '../')}">${esc(g.h1)}</a><span>${esc(g.desc)}</span></li>`).join('')}</ul></section>`,
   ld: [{ '@type':'ItemList', itemListElement: GIDSEN.map((g, i) => ({ '@type':'ListItem', position: i + 1, url: g.url, name: g.h1 })) }] });
 const homeIndexable = !/name="robots" content="noindex/.test(src);
 const urls = [...(homeIndexable ? [SITE] : []), gidsenUrl, gidsUrl, ...artUrls.map(x => x.url), checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
