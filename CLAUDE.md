@@ -13,6 +13,28 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 7. **Preview in de Claude-app bijwerken.** Na elke livegang ook het Claude-artifact "Vriendenvilla" (claude.ai/artifact/Ne1JKAuHE2xYb4bEdzq4Pu) opnieuw publiceren, anders ziet Hugo daar een oude versie.
 8. **Artikelen linken naar elkaar.** Elk gidsartikel linkt naar minstens 1 ander artikel (en krijgt er minstens 1 binnen). `tools/build.js` zet onder elk artikel automatisch een blok "Lees ook" (functie `leesOok`) en controleert dit bij elke build; geeft de build "LET OP, interne links", dan eerst oplossen. Nieuwe artikelen komen in `tools/artikelen.js`.
 
+## Opbouw van de site (afgesproken met Hugo, 16 december 2026)
+Vaste structuur: **land → stad → onderwerp → item**. Elke nieuwe pagina komt op deze plek; nieuwe steden krijgen dezelfde blokken.
+```
+/                                        homepage: zoeken + alle huizen
+/<land>/                                 land: regels (toestemming ouders, alcohol, papieren), steden
+/<land>/<stad>/                          stad: overzicht + korte tips
+/<land>/<stad>/huizen/                   alle huizen in die stad
+/<land>/<stad>/huizen/<huis>/            één huis (pagina per huis)
+/<land>/<stad>/met-reisleiding/          Summerbash-huizen in die stad (alleen een lijst, geen pagina per huis)
+/<land>/<stad>/uitgaan/                  uitgaan (de Strip, leeftijdsregels 16/17)
+/<land>/<stad>/uitgaan/<club>/           één club (altijd leeftijdsregels en deurbeleid erbij)
+/<land>/<stad>/kosten/                   wat kost een week
+/<land>/<stad>/vervoer/                  vliegveld, taxi, bus
+/gidsen/<onderwerp>/                     algemene gidsen die voor elk land gelden
+/over/<pagina>/                          over de site (bijv. zo-checken-wij)
+```
+- Landen: `portugal`, `spanje`, `griekenland`. Steden: `albufeira`, `lloret-de-mar`, `chersonissos`.
+- Adressen: kleine letters, Nederlandse woorden, streepjes, geen jaartallen, altijd eindigend op `/`. Eén pagina = één adres; een adres verandert nooit meer. Moet het toch: 301-doorverwijzing in `.htaccess`.
+- Kruimelpad + BreadcrumbList-schema op elke pagina (Vriendenvilla › Land › Stad › Onderwerp › Item).
+- Interne links: omhoog (stad, land), opzij (andere onderwerpen in dezelfde stad), omlaag (items), plus "Lees ook" (regel 8).
+- **Verhuizing nog te doen** (in één concept, samen met artikelen en Summerbash), met 301's: `/albufeira/` → `/portugal/albufeira/` (ook lloret-de-mar → spanje, chersonissos → griekenland); `/huis/<id>/` → `/<land>/<stad>/huizen/<id>/`; artikelen → `/gidsen/<slug>/` (`vakantiehuis-huren-16-jaar` ook); `/zo-checken-wij/` → `/over/zo-checken-wij/`. Daarna sitemap opnieuw indienen in Search Console.
+
 ## Taken voor later (niet vergeten)
 
 - [x] **Cookiemelding en privacypagina aangepast voor statistiekcookies** (december 2026). De site gebruikt nu Google Tag Manager `GTM-NT72BGT5`, dat **alleen na toestemming** laadt (code in `.ckb`-script in `index.html` en `COOKIE_HTML` in `tools/build.js`). Klikken worden naar `dataLayer` gestuurd met `vvTrack()`: `meer_info`, `bekijk_aanbieder`, `deel_whatsapp`. Komt er ooit een nieuw soort cookie of script bij (bijv. advertenties), dan opnieuw de cookiemelding en de privacypagina aanpassen en eerst een concept sturen.
