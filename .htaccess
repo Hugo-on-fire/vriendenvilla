@@ -1,0 +1,14 @@
+# Vriendenvilla - serverinstellingen (Hostinger / LiteSpeed)
+# Wordt meegeüpload door de GitHub-deploy. Pas aan via de repository, niet in hPanel.
+RewriteEngine On
+
+# 1. Altijd https (zelfde regel die Hostinger zelf gebruikt)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. www.vriendenvilla.nl -> vriendenvilla.nl (één versie van de site voor Google)
+RewriteCond %{HTTP_HOST} ^www\.vriendenvilla\.nl$ [NC]
+RewriteRule ^(.*)$ https://vriendenvilla.nl/$1 [L,R=301]
+
+# 3. Eigen pagina als iets niet bestaat
+ErrorDocument 404 /404.html

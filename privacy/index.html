@@ -9,8 +9,14 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}</style>
 <style>:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0b1620);--ink:light-dark(#0f1d2b,#eaf1f8);--soft:light-dark(#566575,#a3b3c4);--card:light-dark(#ffffff,#132434);--line:light-dark(#e6dccb,#22364a);--sea:#0b6fb8;--deep:#073b5c;--coral:#ff5d3a;--sun:#ffc94a;--tint:light-dark(#f4f7fa,#1a2d40)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -36,6 +42,8 @@ nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px;max-width:124
 @media(min-width:700px){.quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 .toc a{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:15px}
+
+.hlist{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.hlist li{background:var(--card);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}.hlist a{font-weight:700;color:inherit}.hlist span{font-size:14px;color:var(--soft)}
 main section{padding-block:26px;border-bottom:1px solid var(--line)}
 main h2{font-size:clamp(22px,3vw,28px);margin-bottom:10px;scroll-margin-top:72px}
 .answer{font-size:17px;font-weight:600;margin:0 0 14px}
@@ -84,10 +92,10 @@ main section ul{padding-left:20px}
 <section><h2>Cookies en opslag op je apparaat</h2><ul><li><b>Statistiekcookies (alleen met toestemming):</b> via Google Tag Manager laden we Google Analytics. Dat plaatst cookies om te meten hoeveel bezoekers we hebben en wat ze op de site doen. Zonder jouw toestemming wordt dit niet geladen. Google verwerkt deze gegevens voor ons; dat kan ook buiten de EU gebeuren, onder het EU-VS-gegevensprivacykader.</li><li><b>Geen advertentiecookies:</b> we plaatsen geen cookies om je te volgen voor advertenties.</li><li><b>Zoekfilters:</b> je keuzes in het zoekvak (zoals de oudste in de groep en de groepsgrootte) bewaart je browser in zijn eigen opslag, zodat je ze bij een volgend bezoek niet opnieuw hoeft in te vullen. Die gegevens blijven op je apparaat; wij krijgen ze niet.</li><li><b>Je cookiekeuze:</b> je browser onthoudt of je statistiekcookies hebt geaccepteerd of geweigerd, zodat de melding niet steeds terugkomt.</li></ul><p>Je kunt je keuze altijd wijzigen via <a href="#" onclick="vvCookies();return false">Cookie-instellingen</a>, en alles wissen via de instellingen van je browser.</p></section>
 <section><h2>Links naar aanbieders</h2><p>Klik je op een knop als "Bekijk op Booking.com", dan ga je naar de website van die aanbieder. Daar gelden hun eigen privacy- en cookiebeleid. Die websites kunnen een cookie plaatsen waarmee ze zien dat je via Vriendenvilla kwam (een partnerlink).</p></section>
 <section><h2>Delen via WhatsApp</h2><p>De deelknop opent WhatsApp op je eigen telefoon of computer met een bericht dat je zelf verstuurt. Wij zien niet wat je deelt of met wie.</p></section>
-<section><h2>Hosting en lettertypen</h2><ul><li><b>Hosting:</b> de website staat bij Hostinger. Zoals bij elke website houdt de server korte logboeken bij (zoals je IP-adres en welke pagina is opgevraagd) voor beveiliging en het oplossen van storingen.</li><li><b>Lettertypen:</b> de lettertypen worden geladen via Google Fonts. Je browser maakt daarvoor verbinding met Google, waarbij je IP-adres naar Google gaat.</li></ul></section>
+<section><h2>Hosting en lettertypen</h2><ul><li><b>Hosting:</b> de website staat bij Hostinger. Zoals bij elke website houdt de server korte logboeken bij (zoals je IP-adres en welke pagina is opgevraagd) voor beveiliging en het oplossen van storingen.</li><li><b>Lettertypen:</b> de lettertypen staan op onze eigen website. Er gaat daarvoor niets naar Google of een andere partij.</li></ul></section>
 <section><h2>Google Search Console</h2><p>We gebruiken Google Search Console om te zien hoe de site in Google wordt gevonden. Dit plaatst geen cookies bij jou.</p></section>
 <section><h2>Jouw rechten</h2><p>Je hebt het recht om te vragen welke gegevens we van je hebben, en om die te laten aanpassen of verwijderen. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p></section>
-<p class="meta">Laatst bijgewerkt: 15 december 2026.</p>
+<p class="meta">Laatst bijgewerkt: 16 december 2026.</p>
 </main>
 <footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a></div></footer>
 <div class="ckb" id="ckb" hidden role="dialog" aria-label="Cookies" aria-describedby="cktxt">

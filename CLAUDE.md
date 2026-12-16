@@ -36,13 +36,14 @@ Website vriendenvilla.nl: vakantiehuizen in Albufeira, Lloret de Mar en Chersoni
 - [ ] **Pagina per huis** maken (met VacationRental-schema) zodra de echte huizen er zijn.
 - [ ] **E-mailadres toevoegen (later, als Hugo het aanmaakt).** Er is nog geen e-mailadres, dus de privacypagina noemt nu geen contactadres. Zodra Hugo een adres heeft (bijv. info@vriendenvilla.nl via Hostinger E-mails): vul `CONTACT` in `tools/build.js` in, draai `node tools/build.js` en stuur eerst een concept. Belangrijk: volgens de AVG hoort een privacyverklaring een contactmogelijkheid te hebben, dus dit niet te lang laten liggen.
 
-## SEO-audit (16 december 2026), score 74/100. Nog te doen (eerst concept naar Hugo):
-- [ ] www.vriendenvilla.nl doorsturen (301) naar vriendenvilla.nl via `.htaccess` (nu 2 versies van de site).
-- [ ] De 12 huizen ook als gewone tekst in de HTML zetten (nu alleen via JavaScript), en in `llms.txt` en op de bestemmingspagina's. Belangrijk voor AI-zoekmachines (GEO).
-- [ ] Pagina per huis met VacationRental-schema; ItemList-schema op de homepage.
-- [ ] Meta-description homepage: "Met prijzen" klopt niet meer (er staan geen prijzen).
-- [ ] Google Fonts zelf hosten (sneller, en geen IP-adres naar Google zonder toestemming, AVG).
-- [ ] Eigen 404-pagina; width/height op afbeeldingen; Twitter-titel/beschrijving op bestemmingspagina's; OG-tags op privacypagina.
+## SEO-audit (16 december 2026), score 74/100
+Concept op branch `concept/seo-audit` (wacht op Hugo):
+- `.htaccess`: https afdwingen + www → vriendenvilla.nl (301) + eigen `404.html`. **Na livegang direct testen** (http, www, gewone pagina's, 404); bij problemen `.htaccess` terugdraaien.
+- Lettertypen staan zelf op de site (`fonts/`, OFL-licentie), geen Google Fonts meer; privacytekst aangepast.
+- Huizen als gewone tekst in `index.html` (tussen `<!--HUIZEN-->` en `<!--/HUIZEN-->`, gemaakt door `tools/build.js`), op de bestemmingspagina's en in `llms.txt`.
+- Pagina per huis: `huis/<id>/` (gemaakt door `tools/build.js`) met schema House/Apartment + BreadcrumbList, in de sitemap. WhatsApp-delen linkt nu naar die pagina.
+- Meta-description homepage zonder "prijzen".
+Nog open (kansen): ItemList-schema homepage, width/height op kaartfoto's.
 
 ## Belangrijk om te weten
 
