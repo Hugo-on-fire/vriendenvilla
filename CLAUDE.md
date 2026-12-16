@@ -45,6 +45,11 @@ Live sinds 16 december 2026 (getest: http→https, www→zonder www, 404, huispa
 - Meta-description homepage zonder "prijzen".
 Nog open (kansen): ItemList-schema homepage, width/height op kaartfoto's.
 
+## GEO (live 16 december 2026)
+- Gidspagina `vakantiehuis-huren-16-jaar/` en `zo-checken-wij/` (gemaakt door `tools/build.js`, functie `simplePage`). Eigen cijfers in `STATS` in `tools/build.js` (79 vragen, 33 antwoorden, 13 ja, geteld in Gmail op 16 december 2026); bijwerken als er veel nieuwe antwoorden zijn.
+- Organization-schema met beschrijving, WebPage met datePublished/dateModified, AI-bots expliciet in robots.txt, gidsen in llms.txt.
+- Geen naam van Hugo op de site (hij gaf geen toestemming). Later: Instagram/TikTok + sameAs. Volgende GEO-check: maart 2027 (zie `tools/aeo-geo-strategy.md`).
+
 ## Belangrijk om te weten
 
 - De FTP-upload naar Hostinger mislukt soms met "Timeout (control socket)" (2 keer op 15/16 december). Dan de run opnieuw starten (`gh run rerun <id>`); dat werkte steeds. Altijd na een push controleren of de run gelukt is.
