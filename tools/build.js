@@ -393,7 +393,7 @@ ${COOKIE_CSS}
 ${body}
 <p class="meta">Gepubliceerd: ${(([y,m,d])=>`${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]} ${y}`)(pub.split('-'))} · Laatst bijgewerkt: ${UPDATED}.</p>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a> · <a href="../vakantiehuis-huren-16-jaar/">Met 16 een huis huren</a> · <a href="../zo-checken-wij/">Zo checken wij</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="../">Naar de homepage</a> · <a href="../vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="../zo-checken-wij/">Zo checken wij</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="../privacy/">Privacy en cookies</a></div></footer>
 ${COOKIE_HTML('../')}
 </body>
 </html>
@@ -403,19 +403,19 @@ ${COOKIE_HTML('../')}
   return url;
 };
 const GIDS_FAQ = [
-  ['Mag je met 16 jaar zelf een vakantiehuis boeken?', 'Nee, meestal niet. Op Booking.com, Airbnb en Vrbo moet degene die boekt 18 jaar of ouder zijn. Een ouder of een andere volwassene boekt dan op eigen naam; die hoeft niet mee op vakantie, als de verhuurder heeft bevestigd dat de groep zelf mag verblijven.'],
+  ['Mag je met 16 of 17 jaar zelf een vakantiehuis boeken?', 'Nee, meestal niet. Op Booking.com, Airbnb en Vrbo moet degene die boekt 18 jaar of ouder zijn. Een ouder of een andere volwassene boekt dan op eigen naam; die hoeft niet mee op vakantie, als de verhuurder heeft bevestigd dat de groep zelf mag verblijven.'],
   ['Mag een groep van 16-jarigen zonder volwassene in een vakantiehuis verblijven?', 'Dat beslist de verhuurder. Veel verhuurders willen minstens één gast van 18 of ouder, maar een deel staat groepen vanaf 16 jaar toe, soms met voorwaarden zoals een borg of een noodnummer van een ouder. Vraag het daarom altijd vooraf aan de verhuurder, schriftelijk.'],
   ['Wie moet boeken als iedereen in de groep 16 of 17 is?', 'Iemand van 18 jaar of ouder, meestal een ouder van iemand uit de groep. Die boekt op eigen naam en is het aanspreekpunt voor de verhuurder. Spreek vooraf af wie de borg betaalt en hoe jullie de kosten verdelen.'],
   ['Heb je een toestemmingsformulier van je ouders nodig?', 'Vaak wel. Sommige verhuurders vragen een getekend toestemmingsformulier van je ouders, met een kopie van hun ID. Ook bij de grens of het vliegveld kan het handig zijn. Neem het voor de zekerheid mee.'],
-  ['Mag je op vakantie alcohol drinken als je 16 bent?', 'Nee. In Portugal, Spanje en Griekenland mag je pas vanaf 18 jaar alcohol kopen of drinken.'],
+  ['Mag je op vakantie alcohol drinken als je 16 of 17 jaar bent?', 'Nee. In Portugal, Spanje en Griekenland mag je pas vanaf 18 jaar alcohol kopen of drinken.'],
 ];
 const gidsUrl = simplePage({
   slug:'vakantiehuis-huren-16-jaar', pub:PUBLISHED,
-  title:'Met 16 een vakantiehuis huren zonder ouders | Vriendenvilla',
-  desc:'Mag je met 16 een vakantiehuis huren zonder ouders? Een 18-plusser boekt, de verhuurder moet akkoord zijn. Zo regel je het, stap voor stap.',
-  h1:'Met 16 een vakantiehuis huren zonder ouders: zo werkt het',
+  title:'Vakantiehuis huren zonder 18-plusser | Vriendenvilla',
+  desc:'Met vrienden van 16 of 17 jaar een vakantiehuis huren zonder 18-plusser? Een ouder boekt, de verhuurder moet akkoord zijn. Zo regel je het.',
+  h1:'Vakantiehuis huren zonder 18-plusser: zo werkt het',
   lead:'Kort antwoord: je kunt met 16 of 17 jaar niet zelf boeken, maar een ouder (18+) kan het huis voor jullie boeken. Jullie gaan dan samen zonder volwassene, <b>als de verhuurder heeft bevestigd dat dat mag</b>.',
-  body:`<section><h2>Hoe boek je een vakantiehuis als je 16 bent?</h2>
+  body:`<section><h2>Hoe boek je een vakantiehuis als je 16 of 17 jaar bent?</h2>
 <p class="answer">Een volwassene boekt, en de verhuurder geeft vooraf schriftelijk toestemming voor een groep zonder 18-plusser. Dat gaat in 6 stappen:</p>
 <ol class="steps">
 <li><b>Kies een huis waar 16+ mag.</b> Op <a href="../#alle-huizen">Vriendenvilla</a> staan alleen huizen waarvan de verhuurder dat heeft bevestigd.</li>
@@ -460,7 +460,7 @@ const checkUrl = simplePage({
 <p>Stand op ${STATS.tot}. Een antwoord van een verhuurder geldt voor dat moment: huisregels kunnen veranderen. Vraag het daarom vóór het boeken zelf nog een keer na.</p></section>
 <section><h2>Wat Vriendenvilla niet doet</h2>
 <ul class="tips"><li>We verzinnen geen reviews of ervaringen.</li><li>We zetten geen huizen op de site waarvan de verhuurder niet duidelijk ja heeft gezegd.</li><li>Je boekt niet bij ons, maar rechtstreeks bij de aanbieder.</li></ul></section>
-<div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je met 16</a></div>`
+<div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je zonder 18-plusser</a></div>`
 });
 const homeIndexable = !/name="robots" content="noindex/.test(src);
 const urls = [...(homeIndexable ? [SITE] : []), gidsUrl, checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
@@ -487,7 +487,7 @@ Belangrijk:
 - Prijzen zijn indicaties voor het hoogseizoen (juli/augustus). Laatst bijgewerkt: ${UPDATED}.
 
 ## Gidsen
-- [Met 16 een vakantiehuis huren zonder ouders: zo werkt het](${gidsUrl}): wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.
+- [Vakantiehuis huren zonder 18-plusser: zo werkt het](${gidsUrl}): wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.
 - [Zo checken wij de huizen](${checkUrl}): methode en cijfers (${STATS.gevraagd} vragen aan verhuurders, ${STATS.antwoorden} antwoorden, ${STATS.ja} keer duidelijk ja, stand ${STATS.tot}).
 
 ## Bestemmingen
