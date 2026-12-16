@@ -255,7 +255,10 @@ const housePages = [];
 for (const h of HOUSES) {
   const D = DEST[h.d], url = SITE + 'huis/' + h.id + '/', land = D.land.split(' · ')[0];
   const facts = houseFacts(h);
-  const title = `${h.name} – ${D.name}, 16+ toegestaan | Vriendenvilla`;
+  // Titel max. 60 tekens: probeer lang → korter → naam ingekort op een heel woord
+  const fit = (n, max) => { if (n.length <= max) return n; const c = n.slice(0, max + 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[\s,–-]+$/, ''); };
+  const title = [`${h.name} in ${D.name} (16+) | Vriendenvilla`, `${h.name}, ${D.name} | Vriendenvilla`, `${h.name} (16+) | Vriendenvilla`]
+    .find(t => t.length <= 60) || `${fit(h.name, 60 - ' (16+) | Vriendenvilla'.length)} (16+) | Vriendenvilla`;
   const desc = `${h.type} in ${D.name} waar je met vrienden vanaf 16 jaar mag verblijven, zonder 18-plusser. ${people(h) ? people(h).charAt(0).toUpperCase() + people(h).slice(1) + '.' : ''} Door de verhuurder bevestigd.`.replace(/\s+/g,' ').slice(0, 158);
   const img = h.img ? SITE + h.img.split('?')[0] : `${SITE}og-${SLUG[h.d]}.png`;
   const about = h.desc || `${h.type} in ${D.name}.`;
