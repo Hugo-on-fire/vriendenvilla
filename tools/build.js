@@ -133,7 +133,7 @@ ${t.answer ? `<p class="answer">${t.answer}</p>` : ''}
 ${t.rows ? `<table><tbody>${t.rows.map((r,i)=>`<tr${i===t.rows.length-1?' class="tot"':''}><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>` : ''}
 ${t.list ? `<ul class="list">${t.list.map(([b,x])=>`<li><b>${b}</b><span>${x}</span></li>`).join('')}</ul>` : ''}
 ${t.tips ? `<ul class="tips">${t.tips.map(x=>`<li>${x}</li>`).join('')}</ul>` : ''}
-${t.note ? `<p class="note">${t.note}</p>` : ''}${t.id === 'uitgaan' ? `<p class="note"><a href="${R}${CITY(k)}uitgaan/">Ben je 16 of 17? Lees wat je in ${D.name} wel en niet mag →</a></p>` : ''}</section>`;
+${t.note ? `<p class="note">${t.note}</p>` : ''}${t.id === 'uitgaan' ? `<p class="note"><a href="${R}gidsen/uitgaan-${SLUG[k]}/">Uitgaan in ${D.name} met 16 of 17: alle tips →</a></p>` : ''}</section>`;
   const others = Object.entries(DEST).filter(([o]) => o !== k).map(([o, v]) => `<a class="cta" style="background:var(--sea)" href="${R}${CITY(o)}">${v.name}</a>`).join('');
   const html = `<!DOCTYPE html>
 <html lang="nl">
@@ -399,7 +399,7 @@ ${FONTS(R)}
 <script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@graph':graph })}</script>
 <style>${CSS}
 ${COOKIE_CSS}
-.cmp td{white-space:normal!important;vertical-align:top;text-align:left!important;font:400 15px/1.5 Inter,sans-serif}.cmp td:first-child{width:46%;padding-right:12px}@media(max-width:600px){.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;width:auto!important;border:0;padding:2px 0}.cmp thead{display:none}.cmp td[data-k]::before{content:attr(data-k) ': ';font-weight:700}.cmp td[data-k]{padding-left:12px!important}.cmp tr:has(td[data-k]) td:first-child{font-weight:700}}
+.cmp td{white-space:normal!important;vertical-align:top;text-align:left!important;font:400 15px/1.5 Inter,sans-serif}.cmp td:first-child{width:46%;padding-right:12px}.cmp:has(thead) td:first-child{width:22%;font-weight:700}.cmp th{text-align:left;font:700 15px/1.4 Inter,sans-serif;padding:8px 12px 8px 0}.cmp:has(thead) td{padding-left:0;padding-right:12px}@media(max-width:600px){.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;width:auto!important;border:0;padding:2px 0}.cmp thead{display:none}.cmp td[data-k]::before{content:attr(data-k) ': ';font-weight:700}.cmp td[data-k]{padding-left:12px!important}.cmp tr:has(td[data-k]) td:first-child{font-weight:700}}
 .dgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.dcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}.dcard b{font:800 20px "Plus Jakarta Sans",sans-serif}.dcard .dl{font-size:13px;color:var(--soft)}.dcard dl{display:grid;gap:4px;margin:4px 0}.dcard dt{font-size:12px;color:var(--soft)}.dcard dd{margin:0;font-weight:700;font-size:15px}.dcard .more{margin-top:auto;font-weight:700;color:var(--sea)}
 .steps{padding-left:22px}.steps li{margin:0 0 10px}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif}.stat span{font-size:14px;color:var(--soft)}</style>

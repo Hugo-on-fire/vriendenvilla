@@ -22,8 +22,6 @@ Vaste structuur: **land → stad → onderwerp → item**. Elke nieuwe pagina ko
 /<land>/<stad>/huizen/                   alle huizen in die stad
 /<land>/<stad>/huizen/<huis>/            één huis (pagina per huis)
 /<land>/<stad>/met-reisleiding/          Summerbash-huizen in die stad (alleen een lijst, geen pagina per huis)
-/<land>/<stad>/uitgaan/                  uitgaan (de Strip, leeftijdsregels 16/17)
-/<land>/<stad>/uitgaan/<club>/           één club (altijd leeftijdsregels en deurbeleid erbij)
 /<land>/<stad>/kosten/                   wat kost een week
 /<land>/<stad>/vervoer/                  vliegveld, taxi, bus
 /gidsen/<onderwerp>/                     algemene gidsen die voor elk land gelden
@@ -62,8 +60,8 @@ Vaste structuur: **land → stad → onderwerp → item**. Elke nieuwe pagina ko
 
 ## Openstaande concepten (16 december 2026), wachten op Hugo
 - **Live 17 december 2026** (was `concept/artikelen-2`): 9 gidsartikelen onder `/gidsen/<slug>/` (`tools/artikelen.js`), overzicht `/gidsen/` met tips per bestemming + alle artikelen, menu "Tips" vervangen door "Gidsen", Tips-blok van de homepage gehaald. Korte paden in artikelteksten ("../borg-vakantiehuis/") zet `simplePage` om via `MOVE`.
-- **Concept `concept/meer-artikelen`** (17 december 2026, wacht op "ja" van Hugo): 6 nieuwe artikelen voor 16- en 17-jarigen op basis van Google-zoeksuggesties (zie `tools/zoekvragen.md`): uitgaanspagina's per stad onder `/<land>/<stad>/uitgaan/` (artikel met `path` en `parent` in `tools/artikelen.js`), plus `/gidsen/jongerenreis-of-zelf-villa-huren/`, `/gidsen/paklijst-jongerenvakantie/`, `/gidsen/ouders-overtuigen-vakantie-met-vrienden/`. Bestemmingspagina's linken bij Uitgaan naar de uitgaanspagina. Tabel `.cmp` met 3 kolommen: `data-k` per cel voor labels op mobiel. Volgende ronde: kosten en vervoer per stad (lijst in `tools/zoekvragen.md`).
-- **Afspraak artikelen:** schrijven voor de jeugd die zoekt (16 en 17 jaar). Onderwerpen kiezen uit echte zoekvragen.
+- **Concept `concept/meer-artikelen`** (17 december 2026, wacht op "ja" van Hugo): 7 nieuwe artikelen voor 16- en 17-jarigen op basis van Google-zoeksuggesties (zie `tools/zoekvragen.md`), allemaal onder `/gidsen/`: `uitgaan-albufeira`, `uitgaan-lloret-de-mar`, `uitgaan-chersonissos`, `albufeira-lloret-of-chersonissos` (vergelijking: wie kiest wat), `jongerenreis-of-zelf-villa-huren`, `paklijst-jongerenvakantie`, `ouders-overtuigen-vakantie-met-vrienden`. Bestemmingspagina's linken bij Uitgaan naar `/gidsen/uitgaan-<stad>/`. Het live artikel `uitgaan-met-16-of-17` is positiever gemaakt. Tabel `.cmp` met meer kolommen: `data-k` per cel voor labels op mobiel. Volgende ronde: kosten en vervoer per stad (lijst in `tools/zoekvragen.md`).
+- **Afspraak artikelen:** schrijven voor de jeugd die zoekt (16 en 17 jaar). Onderwerpen kiezen uit echte zoekvragen. **Alle artikelen onder `/gidsen/`** (Hugo, 17 december; niet onder `/<land>/<stad>/`). **Positief schrijven:** negatieve dingen liever niet benoemen, geen boetes of verboden als hoofdpunt; wel feitelijk juist blijven (alcohol 18+, ID meenemen, officiële leeftijdsregel kort en neutraal). Nooit schrijven dat clubs zich niet aan de wet houden of dat je regels kunt omzeilen.
 - `concept/summerbash-3`: keuze "Met reisleiding" in het zoekvak met Summerbash-huizen in dezelfde kaarten. Links via TradeTracker: `https://summerbash.nl/affiliate/?tt=40867_12_525531_vriendenvilla&r=<pagina, URL-encoded>`. Aanbod uit `tools/summerbash.py` (leest summerbash.nl, ±15 min; alleen "Unlocked 16+"/"Limited 15-17", geen 18+-regel, niet "unavailable") → `tools/summerbash.json` → `node tools/build.js`. Stand 16 december: 84 huizen. Plan: wekelijks draaien in de zondagtaak (na Hugo's akkoord). Artikelplan: `tools/artikelplan.md`.
 
 ## SEO-audit (16 december 2026), score 74/100

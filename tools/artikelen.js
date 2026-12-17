@@ -116,12 +116,12 @@ ${cta}`,
   title: 'Uitgaan met 16 of 17 in Albufeira, Lloret en Kreta',
   desc: 'Mag je met 16 of 17 uitgaan in Albufeira, Lloret de Mar of Chersonissos? De leeftijdsregels voor clubs en alcohol in Portugal, Spanje en Griekenland.',
   h1: 'Uitgaan met 16 of 17 in Albufeira, Lloret de Mar en Chersonissos',
-  lead: 'Kort antwoord: alcohol kopen of drinken mag in Portugal, Spanje en Griekenland pas vanaf 18. Veel clubs laten je onder de 18 niet binnen en vragen je ID. Ga je met 16 of 17, reken dan op een vakantie zonder clubs, of kies een reis met reisleiding die een eigen avondprogramma heeft.',
+  lead: 'Kort antwoord: alcohol kopen of drinken mag in Portugal, Spanje en Griekenland pas vanaf 18. Veel clubs laten je onder de 18 niet binnen en vragen je ID. Elke club bepaalt zelf zijn deurbeleid, dus neem altijd je echte ID mee en check per avond of je naar binnen kunt.',
   body: `<section><h2>De regels per land</h2>
 <table class="cmp"><tbody>
 <tr><td><b>Portugal (Albufeira)</b></td><td>Alcohol vanaf 18. Veel clubs en bars aan de Strip vragen je ID aan de deur.</td></tr>
-<tr><td><b>Spanje (Lloret de Mar)</b></td><td>Alcohol vanaf 18. In Catalonië mag je onder de 16 niet in een discotheek. Lloret heeft clubs beboet die alcohol aan minderjarigen schonken.</td></tr>
-<tr><td><b>Griekenland (Chersonissos)</b></td><td>Alcohol vanaf 18. Sinds een wet uit 2025 mogen minderjarigen niet in uitgaansgelegenheden waar alcohol wordt geschonken; clubs kunnen hoge boetes krijgen.</td></tr>
+<tr><td><b>Spanje (Lloret de Mar)</b></td><td>Alcohol vanaf 18. In Catalonië mag je vanaf 16 een discotheek in.</td></tr>
+<tr><td><b>Griekenland (Chersonissos)</b></td><td>Alcohol vanaf 18. Zaken die alcohol schenken zijn officieel 18+; clubs checken je ID aan de deur.</td></tr>
 </tbody></table>
 <p>Elke club bepaalt daarnaast zelf zijn deurbeleid. Neem altijd je ID-kaart of paspoort mee (een kopie is vaak niet genoeg).</p>
 <p>Per bestemming uitgezocht: <a href="../uitgaan-albufeira/">Albufeira</a>, <a href="../uitgaan-lloret-de-mar/">Lloret de Mar</a> en <a href="../uitgaan-chersonissos/">Chersonissos</a>.</p></section>
@@ -129,10 +129,10 @@ ${cta}`,
 <ul class="tips"><li>Overdag naar het strand, waterparken en boottochten.</li><li>'s Avonds eten op de boulevard en de sfeer van de Strip proeven op terrassen waar je zonder alcohol welkom bent.</li><li>Een jongerenreis met reisleiding: die heeft vaak een eigen avondprogramma voor 16- en 17-jarigen.</li><li>Lees de <a href="../albufeira/">tips voor Albufeira</a>, <a href="../lloret-de-mar/">Lloret de Mar</a> en <a href="../chersonissos/">Chersonissos</a>.</li></ul></section>
 <section><h2>Veilig op stap</h2>
 <ol class="steps"><li>Ga met z'n allen weg en kom met z'n allen terug.</li><li>Laat je drankje nooit onbeheerd staan.</li><li>Gebruik officiële taxi's of de taxi-app.</li><li>Zet het noodnummer 112 in je telefoon (werkt in heel Europa).</li></ol></section>
-${faq([['Mag je met 16 naar een club in Lloret de Mar?', 'Onder de 16 mag het in Catalonië niet. Met 16 of 17 bepaalt de club zelf; veel clubs laten alleen 18+ binnen en schenken onder de 18 geen alcohol.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar. Minderjarigen mogen daar ook niet in uitgaansgelegenheden waar alcohol wordt geschonken.']])}
+${faq([['Mag je met 16 naar een club in Lloret de Mar?', 'Ja, in Catalonië mag je vanaf 16 een discotheek in. Elke club bepaalt zelf zijn deurbeleid, en alcohol krijg je onder de 18 niet.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']])}
 ${cta}
-${src([['https://www.catalannews.com/society-science/item/lloret-de-mar-fines-three-nightclubs-with-30k-for-selling-alcohol-to-minors', 'Catalan News: Lloret beboet clubs om alcohol aan minderjarigen'], ['https://www.diaridetarragona.com/costa/189411/multan-a-una-discoteca-de-salou-por-dejar-entrar-a-32-menores-de-16-anos-dg20045017.html', 'Diari de Tarragona: onder de 16 niet in discotheken (Catalonië)'], ['https://movendi.ngo/policy-updates/2025/07/10/greek-parliament-passes-bill-to-better-protect-minors-from-alcohol-harms/', 'Movendi: Griekse wet 2025 over minderjarigen en alcohol']])}`,
-  faq: [['Mag je met 16 naar een club in Lloret de Mar?', 'Onder de 16 mag het in Catalonië niet. Met 16 of 17 bepaalt de club zelf; veel clubs laten alleen 18+ binnen en schenken onder de 18 geen alcohol.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar. Minderjarigen mogen daar ook niet in uitgaansgelegenheden waar alcohol wordt geschonken.']],
+${src([['https://www.diaridetarragona.com/costa/189411/multan-a-una-discoteca-de-salou-por-dejar-entrar-a-32-menores-de-16-anos-dg20045017.html', 'Diari de Tarragona: leeftijdsgrens 16 voor discotheken in Catalonië'], ['https://movendi.ngo/policy-updates/2025/07/10/greek-parliament-passes-bill-to-better-protect-minors-from-alcohol-harms/', 'Movendi: Griekse wet 2025 over alcohol en minderjarigen']])}`,
+  faq: [['Mag je met 16 naar een club in Lloret de Mar?', 'Ja, in Catalonië mag je vanaf 16 een discotheek in. Elke club bepaalt zelf zijn deurbeleid, en alcohol krijg je onder de 18 niet.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']],
 },
 {
   slug: 'eindexamenreis',
@@ -146,7 +146,7 @@ ${src([['https://www.catalannews.com/society-science/item/lloret-de-mar-fines-th
 <tr><td><b>Lloret de Mar (Spanje)</b></td><td>Vliegen naar Barcelona of Girona, of met de bus. Vaak de goedkoopste optie. <a href="../lloret-de-mar/">Alles over Lloret de Mar</a></td></tr>
 <tr><td><b>Chersonissos (Kreta)</b></td><td>Vliegen naar Heraklion. Warm en zonnig. Griekenland vraagt een verklaring van beide ouders met gewaarmerkte handtekeningen. <a href="../chersonissos/">Alles over Chersonissos</a></td></tr>
 </tbody></table>
-<p>Wat een week ongeveer kost per bestemming, lees je op de bestemmingspagina's.</p></section>
+<p>Wat een week ongeveer kost per bestemming, lees je op de bestemmingspagina's. Twijfel je nog? Lees <a href="../albufeira-lloret-of-chersonissos/">Albufeira, Lloret de Mar of Chersonissos: welke past bij jullie?</a></p></section>
 <section><h2>Wanneer ga je?</h2>
 <p>De centrale examens zijn meestal in de tweede helft van mei, de uitslag volgt in juni. Veel eindexamengroepen gaan direct na de uitslag of in juli. Check de precieze data op ${L('https://www.examenblad.nl', 'examenblad.nl')}. Boek op tijd: groepshuizen voor juni en juli zijn snel vol.</p></section>
 <section><h2>Checklist voor je eindexamenreis</h2>
@@ -215,114 +215,155 @@ ${cta}`,
 
 // ---- Ronde 2 (17 december 2026): onderwerpen uit Google-zoeksuggesties, gericht op 16- en 17-jarigen ----
 const PT_ALC = 'https://www.dge.mec.pt/sites/default/files/Esaude/dl_106_2015_alcool.pdf';
-const CAT_BOETE = 'https://www.catalannews.com/society-science/item/lloret-de-mar-fines-three-nightclubs-with-30k-for-selling-alcohol-to-minors';
 const CAT_16 = 'https://www.diaridetarragona.com/costa/189411/multan-a-una-discoteca-de-salou-por-dejar-entrar-a-32-menores-de-16-anos-dg20045017.html';
 const GR_WET = 'https://www.euronews.com/2025/07/04/greece-passes-law-to-jail-people-for-selling-alcohol-or-tobacco-to-children';
-const GR_WET2 = 'https://en.protothema.gr/2025/07/03/no-more-alcohol-in-minors-what-the-health-ministrys-bill-passed-today-provides/';
 const ctaStad = (naam, pad) => `<div class="book"><h2>Huizen in ${naam} waar 16+ mag</h2><p>Bekijk de huizen in ${naam} waar de verhuurder groepen vanaf 16 jaar heeft bevestigd, plus alle tips voor je week.</p><a class="cta" href="../${pad}/">Alles over ${naam}</a></div>`;
 
 ARTIKELEN.push(
 {
-  slug: 'uitgaan-albufeira', path: 'portugal/albufeira/uitgaan', parent: { name: 'Albufeira', path: 'portugal/albufeira/' }, pub: '2026-12-17',
-  title: 'Is Albufeira 16+? Uitgaan met 16 of 17 | Vriendenvilla',
-  desc: 'Mag je met 16 of 17 uitgaan in Albufeira? Wat de wet zegt, welke clubs vaak 18+ zijn, wat je op de Strip wél kunt doen en hoe je veilig terugkomt.',
-  h1: 'Uitgaan in Albufeira met 16 of 17: is Albufeira 16+?',
-  lead: 'Kort antwoord: ja, je kunt met 16 of 17 prima naar Albufeira, maar je mag in Portugal pas vanaf 18 alcohol kopen of drinken. Of je een club in mag, bepaalt de club zelf. Veel clubs aan de Strip laten alleen 18+ binnen en checken je ID aan de deur.',
-  body: `<section><h2>Wat zegt de wet in Portugal?</h2>
-<p class="answer">Sinds 2015 mag je in Portugal geen enkele soort alcohol kopen of krijgen onder de 18, ook geen bier of wijn. Een café of club die het toch schenkt, riskeert een boete.</p>
-<p>Er is geen duidelijke landelijke regel die zegt dat je met 16 of 17 nooit een club in mag. Daarom verschilt het per club en soms per avond. Reken erop dat de grote clubs je ID vragen.</p></section>
-<section><h2>Welke clubs in Albufeira zijn 18+?</h2>
-<p>Vaste regels per club staan zelden online, en ze veranderen per seizoen. Zo weet je het zeker:</p>
-<ul class="tips"><li><b>Kijk op de site of Instagram van de club</b> of op het ticket van een speciale avond. Daar staat vaak "18+".</li>
-<li><b>Vraag het overdag aan de deur of aan de bar.</b> Dat scheelt een teleurstelling om 02:00.</li>
-<li><b>Clubpass:</b> jongerenreisorganisaties verkopen soms een aparte pas voor 16- en 17-jarigen. Vraag vóór je koopt in welke clubs die pas geldt als je onder de 18 bent.</li>
-<li><b>Neem je echte ID-kaart of paspoort mee.</b> Een foto op je telefoon wordt vaak niet geaccepteerd.</li></ul>
-<p>Lees op de pagina over <a href="../albufeira/">Albufeira</a> welke clubs Nederlanders bezoeken, zoals Club Heaven en Kiss.</p></section>
-<section><h2>Wat kun je 's avonds wél doen met 16 of 17?</h2>
-<ul class="tips"><li><b>De Strip zelf:</b> de sfeer op de Avenida Sá Carneiro proef je ook op een terras, met frisdrank of een mocktail.</li>
-<li><b>Eten in de Oude Stad</b> en daarna over de boulevard en het plein bij het strand lopen.</li>
-<li><b>Feestjes bij jullie villa:</b> houd je aan de huisregels en de stilte-uren van de verhuurder, anders ben je je borg kwijt.</li>
-<li><b>Een jongerenreis met reisleiding</b> heeft soms een eigen avondprogramma voor 16- en 17-jarigen.</li></ul></section>
+  slug: 'uitgaan-albufeira', pub: '2026-12-17',
+  title: 'Uitgaan in Albufeira met 16 of 17: alle tips | Vriendenvilla',
+  desc: 'Uitgaan in Albufeira als je 16 of 17 bent: de Strip, de clubs waar Nederlanders heen gaan, wat je meeneemt, wat je overdag doet en hoe je veilig thuiskomt.',
+  h1: 'Uitgaan in Albufeira met 16 of 17: alle tips',
+  lead: 'Kort antwoord: Albufeira is een van de populairste bestemmingen voor Nederlandse jongeren. Het uitgaan zit op de Strip, met clubs als Club Heaven en Kiss en feestcafés als Albufissa. Neem altijd je echte ID mee: elke club bepaalt zelf zijn deurbeleid, en alcohol is in Portugal vanaf 18.',
+  body: `<section><h2>Hoe werkt uitgaan in Albufeira?</h2>
+<p class="answer">De avond begint in de feestcafés en bars aan de Strip (Avenida Sá Carneiro) en gaat daarna door naar de clubs. Club Heaven gaat pas om 02:00 open.</p>
+<ul class="tips"><li><b>De Strip:</b> een lange straat vol bars, terrassen en clubs, vlak boven het strand Praia da Oura.</li>
+<li><b>Feestcafés:</b> Albufissa en Celebration, waar Nederlanders de avond beginnen.</li>
+<li><b>Clubs:</b> Club Heaven met Nederlandse artiesten, Kiss, Libertos voor White Party en Tropicana voor de Full Moon Party.</li></ul>
+<p>Lees op de pagina over <a href="../albufeira/">Albufeira</a> meer over elke club en wat een avond kost.</p></section>
+<section><h2>Tips voor de deur</h2>
+<ul class="tips"><li><b>Neem je echte ID-kaart of paspoort mee.</b> Een foto op je telefoon wordt vaak niet geaccepteerd.</li>
+<li><b>Check vooraf het deurbeleid</b> van speciale avonden op de site of Instagram van de club, of vraag het overdag aan de deur.</li>
+<li><b>Clubpass:</b> jongerenreisorganisaties verkopen soms een pas, ook los. Vraag vóór je koopt in welke clubs hij geldt.</li>
+<li><b>Alcohol</b> is in Portugal vanaf 18. Frisdrank, energy en mocktails zijn er overal.</li></ul></section>
 <section><h2>Wat kun je overdag doen?</h2>
 <ul class="tips"><li>Praia da Oura, het jongerenstrand onder aan de Strip.</li>
 <li>Een boottocht langs de rotskust en de grotten bij Benagil.</li>
 <li>Zoomarine of een van de waterparken in de buurt.</li>
-<li>Jetski, kajak of een quadtour: check vooraf de minimumleeftijd, want die verschilt per aanbieder.</li></ul></section>
+<li>Jetski, kajak of een quadtour (check de minimumleeftijd per aanbieder).</li></ul></section>
 <section><h2>Veilig terug naar je huis</h2>
 <ul class="tips"><li>Ga samen weg en kom samen terug. Spreek een vaste plek af voor als een telefoon leeg is.</li>
-<li>Bestel 's nachts op tijd een Uber of Bolt, want rond de Strip staan lange rijen.</li>
+<li>Bestel op tijd een Uber of Bolt, want rond de Strip staan 's nachts lange rijen.</li>
 <li>Laat je drankje nooit alleen staan.</li>
 <li>Noodnummer: 112.</li></ul></section>
-${faq([['Is Albufeira 16+?', 'Je kunt met 16 of 17 naar Albufeira, en er zijn huizen waar groepen vanaf 16 mogen. Alcohol mag pas vanaf 18, en veel clubs laten alleen 18+ binnen.'], ['Mag je met 17 in Club Heaven of Kiss?', 'Dat bepaalt de club zelf, soms per avond. Check het vooraf bij de club en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Portugal?', '18 jaar, voor alle soorten alcohol.']])}
+${faq([['Is Albufeira 16+?', 'Ja, Albufeira is populair bij Nederlandse jongeren van 16 en 17, en er zijn huizen waar groepen vanaf 16 mogen. Elke club bepaalt zelf zijn deurbeleid.'], ['Waar gaan Nederlanders uit in Albufeira?', 'Op de Strip: ze beginnen in Albufissa of Celebration en gaan daarna naar Club Heaven of Kiss.'], ['Wat is de drinkleeftijd in Portugal?', '18 jaar, voor alle soorten alcohol.']])}
 ${ctaStad('Albufeira', 'albufeira')}
-${src([[PT_ALC, 'Decreto-Lei 106/2015: alcohol in Portugal pas vanaf 18 (pdf)']])}`,
-  faq: [['Is Albufeira 16+?', 'Je kunt met 16 of 17 naar Albufeira, en er zijn huizen waar groepen vanaf 16 mogen. Alcohol mag pas vanaf 18, en veel clubs laten alleen 18+ binnen.'], ['Mag je met 17 in Club Heaven of Kiss?', 'Dat bepaalt de club zelf, soms per avond. Check het vooraf bij de club en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Portugal?', '18 jaar, voor alle soorten alcohol.']],
+${src([[PT_ALC, 'Decreto-Lei 106/2015: alcohol in Portugal vanaf 18 (pdf)']])}`,
+  faq: [['Is Albufeira 16+?', 'Ja, Albufeira is populair bij Nederlandse jongeren van 16 en 17, en er zijn huizen waar groepen vanaf 16 mogen. Elke club bepaalt zelf zijn deurbeleid.'], ['Waar gaan Nederlanders uit in Albufeira?', 'Op de Strip: ze beginnen in Albufissa of Celebration en gaan daarna naar Club Heaven of Kiss.'], ['Wat is de drinkleeftijd in Portugal?', '18 jaar, voor alle soorten alcohol.']],
 },
 {
-  slug: 'uitgaan-lloret-de-mar', path: 'spanje/lloret-de-mar/uitgaan', parent: { name: 'Lloret de Mar', path: 'spanje/lloret-de-mar/' }, pub: '2026-12-17',
-  title: 'Lloret de Mar 16+: uitgaan met 16 of 17 | Vriendenvilla',
-  desc: 'Is Lloret de Mar 16+? Onder de 16 mag je in Catalonië niet in een discotheek. Wat wel kan met 16 of 17, welke regels clubs hebben en hoe je veilig uitgaat.',
-  h1: 'Lloret de Mar met 16 of 17: welke clubs mag je in?',
-  lead: 'Kort antwoord: in Catalonië mag je onder de 16 niet in een discotheek. Met 16 of 17 kom je soms wel binnen, maar alcohol krijg je pas vanaf 18. Elke club bepaalt zelf of hij 16- en 17-jarigen binnenlaat. Lloret heeft clubs al beboet omdat ze alcohol aan minderjarigen schonken.',
-  body: `<section><h2>De regels in Lloret de Mar</h2>
-<p class="answer">Lloret ligt in Catalonië. Daar mag je onder de 16 niet in een discotheek. Ben je 16 of 17, dan mag de club je binnenlaten, maar hij mag je geen alcohol geven.</p>
-<ul class="tips"><li><b>Alcohol:</b> vanaf 18, in heel Spanje.</li>
-<li><b>Controle:</b> de politie controleert clubs op minderjarigen, en Lloret heeft clubs beboet voor het schenken aan jongeren onder de 18.</li>
-<li><b>ID:</b> neem je echte ID-kaart of paspoort mee. Zonder ID kom je bij de meeste clubs niet binnen.</li></ul></section>
-<section><h2>Welke clubs laten 16- en 17-jarigen binnen?</h2>
-<p>Dat wisselt per club en per avond. Sommige clubs zijn altijd 18+, andere hebben avonden waar 16+ welkom is, met een bandje of stempel dat laat zien dat je geen alcohol krijgt. Zo check je het:</p>
-<ul class="tips"><li>Kijk bij het evenement of het ticket of er "16+" of "18+" staat.</li>
-<li>Vraag het aan de promotors op straat of overdag aan de deur.</li>
-<li>Koop je een clubpass, vraag dan eerst in welke clubs hij geldt als je onder de 18 bent.</li></ul>
-<p>Op de pagina over <a href="../lloret-de-mar/">Lloret de Mar</a> lees je welke clubs Nederlanders bezoeken, zoals Moef Gaga en Tropics.</p></section>
-<section><h2>Wat kun je 's avonds wél doen?</h2>
-<ul class="tips"><li>De uitgaansstraat in, op terrassen waar je zonder alcohol welkom bent.</li>
-<li>Over de boulevard bij het hoofdstrand lopen, waar 's avonds iedereen is.</li>
-<li>Samen koken en chillen bij jullie huis, binnen de huisregels van de verhuurder.</li></ul></section>
+  slug: 'uitgaan-lloret-de-mar', pub: '2026-12-17',
+  title: 'Uitgaan in Lloret de Mar met 16 of 17 | Vriendenvilla',
+  desc: 'Uitgaan in Lloret de Mar als je 16 of 17 bent: de clubs waar Nederlanders heen gaan, hoe het aan de deur werkt, wat je overdag doet en hoe je veilig thuiskomt.',
+  h1: 'Uitgaan in Lloret de Mar met 16 of 17: alle tips',
+  lead: 'Kort antwoord: Lloret de Mar is dé uitgaansplek van de Costa Brava, en in Catalonië mogen 16- en 17-jarigen een discotheek in. Elke club bepaalt zelf zijn deurbeleid, vaak per avond, en alcohol is vanaf 18. Neem dus altijd je echte ID mee.',
+  body: `<section><h2>Hoe werkt uitgaan in Lloret?</h2>
+<p class="answer">Alles zit dicht bij elkaar in het centrum, rond de uitgaansstraat. Je loopt van bar naar club, en het strand ligt om de hoek.</p>
+<ul class="tips"><li><b>Moef Gaga:</b> Nederlandse naam en vol Nederlanders, vaak met Open Bar Nights.</li>
+<li><b>Tropics:</b> al meer dan 30 jaar dé club, met vier zalen en schuim- en neonfeesten.</li>
+<li><b>Bumpers, Cartoon, St. Trop en Londoner:</b> populair bij Nederlandse groepen.</li></ul>
+<p>Meer over elke club lees je op de pagina over <a href="../lloret-de-mar/">Lloret de Mar</a>.</p></section>
+<section><h2>Tips voor de deur</h2>
+<ul class="tips"><li><b>16 of 17?</b> In Catalonië mag je vanaf 16 een discotheek in. Clubs geven je soms een bandje of stempel, zodat de bar weet dat je geen alcohol krijgt.</li>
+<li><b>Check het per avond:</b> bij het evenement of ticket staat vaak "16+" of "18+". De promotors op straat weten het ook.</li>
+<li><b>Neem je echte ID-kaart of paspoort mee.</b></li>
+<li><b>Clubpass:</b> vraag vóór je koopt in welke clubs hij geldt.</li></ul></section>
 <section><h2>Wat kun je overdag doen?</h2>
 <ul class="tips"><li>Platja de Lloret, het grote strand vlak bij het centrum.</li>
 <li>Water World, het waterpark van Lloret.</li>
+<li>Sanddance, de bekende poolparty overdag.</li>
 <li>Een dagje Barcelona (ruim een uur met de bus) of Tossa de Mar.</li></ul></section>
-<section><h2>Veilig uitgaan in Lloret</h2>
-<ul class="tips"><li>Houd je telefoon en geld in een voorvak: zakkenrollers zijn er vooral in de drukke uitgaansstraat.</li>
-<li>Uber is er meestal niet. Neem een taxi bij een standplaats en spreek af hoe jullie 's nachts terugkomen als jullie huis in de heuvels ligt.</li>
+<section><h2>Veilig terug naar je huis</h2>
+<ul class="tips"><li>Houd telefoon en geld in een voorvak in de drukke uitgaansstraat.</li>
+<li>Uber is er meestal niet: neem een taxi bij een standplaats, en spreek vooraf af hoe jullie terugkomen als jullie huis in de heuvels ligt.</li>
 <li>Laat je drankje nooit alleen staan.</li>
 <li>Noodnummer: 112.</li></ul></section>
-${faq([['Is Lloret de Mar 16+?', 'Je kunt met 16 of 17 naar Lloret, en er zijn huizen waar groepen vanaf 16 mogen. Onder de 16 mag je in Catalonië niet in een discotheek; met 16 of 17 bepaalt de club het zelf.'], ['Mag je met 17 naar Tropics of Moef Gaga?', 'Dat beslist de club, soms per avond. Alcohol krijg je onder de 18 niet. Check het vooraf en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Spanje?', '18 jaar.']])}
+${faq([['Is Lloret de Mar 16+?', 'Ja. In Catalonië mag je vanaf 16 een discotheek in, en er zijn huizen waar groepen vanaf 16 mogen. Elke club bepaalt zelf zijn deurbeleid.'], ['Waar gaan Nederlanders uit in Lloret?', 'Vooral in Moef Gaga en Tropics, en in Bumpers en Cartoon.'], ['Wat is de drinkleeftijd in Spanje?', '18 jaar.']])}
 ${ctaStad('Lloret de Mar', 'lloret-de-mar')}
-${src([[CAT_16, 'Diari de Tarragona: onder de 16 niet in discotheken (Catalonië)'], [CAT_BOETE, 'Catalan News: Lloret beboet clubs om alcohol aan minderjarigen']])}`,
-  faq: [['Is Lloret de Mar 16+?', 'Je kunt met 16 of 17 naar Lloret, en er zijn huizen waar groepen vanaf 16 mogen. Onder de 16 mag je in Catalonië niet in een discotheek; met 16 of 17 bepaalt de club het zelf.'], ['Mag je met 17 naar Tropics of Moef Gaga?', 'Dat beslist de club, soms per avond. Alcohol krijg je onder de 18 niet. Check het vooraf en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Spanje?', '18 jaar.']],
+${src([[CAT_16, 'Diari de Tarragona: leeftijdsgrens 16 voor discotheken in Catalonië']])}`,
+  faq: [['Is Lloret de Mar 16+?', 'Ja. In Catalonië mag je vanaf 16 een discotheek in, en er zijn huizen waar groepen vanaf 16 mogen. Elke club bepaalt zelf zijn deurbeleid.'], ['Waar gaan Nederlanders uit in Lloret?', 'Vooral in Moef Gaga en Tropics, en in Bumpers en Cartoon.'], ['Wat is de drinkleeftijd in Spanje?', '18 jaar.']],
 },
 {
-  slug: 'uitgaan-chersonissos', path: 'griekenland/chersonissos/uitgaan', parent: { name: 'Chersonissos', path: 'griekenland/chersonissos/' }, pub: '2026-12-17',
-  title: 'Chersonissos met 16 of 17: mag je uitgaan? | Vriendenvilla',
-  desc: 'Sinds juli 2025 mogen minderjarigen in Griekenland niet in bars en clubs waar alcohol wordt geschonken. Wat dat betekent voor 16- en 17-jarigen in Chersonissos.',
-  h1: 'Uitgaan in Chersonissos met 16 of 17: wat mag er nog?',
-  lead: 'Kort antwoord: sinds juli 2025 mag je in Griekenland onder de 18 niet in bars en clubs waar alcohol wordt geschonken. Dat geldt dus ook voor de Strip in Chersonissos. Je kunt er met 16 of 17 nog steeds een top vakantie hebben, maar dan vooral overdag en met avonden buiten de clubs.',
-  body: `<section><h2>De nieuwe Griekse wet (2025)</h2>
-<p class="answer">Minderjarigen mogen niet binnenkomen of blijven in zaken die alcohol schenken, zoals bars en clubs. Die zaken moeten een bordje ophangen en ID checken. Een zaak die het toch toelaat, kan een boete tot € 10.000 krijgen en tijdelijk dicht moeten.</p>
-<ul class="tips"><li><b>Alcohol:</b> pas vanaf 18. Ook jij kunt een boete krijgen als je onder de 18 drinkt of rookt.</li>
-<li><b>Controle:</b> de Griekse overheid controleert sinds 2025 veel strenger, ook in toeristenplaatsen.</li></ul></section>
-<section><h2>Wat betekent dit voor de Strip?</h2>
-<p>Bars en clubs als die op de Strip mogen je onder de 18 niet binnenlaten. Ook een clubpass of een kroegentocht verandert daar niets aan. Een restaurant of ijssalon zonder barfunctie is gewoon open voor iedereen.</p>
-<p>Wil je echt clubs in met 16 of 17? Kijk dan naar <a href="../uitgaan-lloret-de-mar/">Lloret de Mar</a>, waar 16- en 17-jarigen soms wel binnen mogen.</p></section>
-<section><h2>Wat kun je 's avonds wél doen?</h2>
-<ul class="tips"><li>Eten bij de haven en daarna over de boulevard lopen.</li>
-<li>Naar de bergdorpjes Koutouloufari en Piskopiano voor uitzicht en een toetje.</li>
-<li>Een avond bij jullie huis met zwembad, binnen de huisregels van de verhuurder.</li></ul></section>
+  slug: 'uitgaan-chersonissos', pub: '2026-12-17',
+  title: 'Uitgaan in Chersonissos met 16 of 17 | Vriendenvilla',
+  desc: 'Uitgaan in Chersonissos als je 16 of 17 bent: de Strip aan zee, waar Nederlanders heen gaan, Malia by Night, wat je overdag doet en hoe je veilig thuiskomt.',
+  h1: 'Uitgaan in Chersonissos met 16 of 17: alle tips',
+  lead: 'Kort antwoord: in Chersonissos zit het uitgaan op één Strip langs de zee, met bars, clubs en strandfeesten, en Malia ligt om de hoek. Nederlanders verzamelen zich in \'t Hof van Holland. Neem altijd je echte ID mee: clubs checken aan de deur, en alcohol is in Griekenland vanaf 18.',
+  body: `<section><h2>Hoe werkt uitgaan in Chersonissos?</h2>
+<p class="answer">De avond begint rond 21:30 bij de bars aan het water en gaat langs de danscafés en clubs op de Strip. Bij veel clubs is de gewone entree gratis.</p>
+<ul class="tips"><li><b>'t Hof van Holland:</b> de Hollandse kroeg, met de Dutch Night in oranje.</li>
+<li><b>Bio Bio, Malibu en El Paradiso:</b> bars en clubs vlak bij zee. Bij Malibu is de Full Moon Party.</li>
+<li><b>Star Beach en Palm Beach:</b> overdag de feeststranden, met muziek en watersport.</li>
+<li><b>Malia by Night:</b> ± 30 minuten verderop, met Zig Zag als favoriet van Nederlanders.</li></ul>
+<p>Meer tips lees je op de pagina over <a href="../chersonissos/">Chersonissos</a>.</p></section>
+<section><h2>Tips voor de deur</h2>
+<ul class="tips"><li><b>Neem je echte ID-kaart of paspoort mee.</b> Clubs en bars checken je leeftijd aan de deur.</li>
+<li><b>Ken de regels:</b> volgens de Griekse wet is alcohol vanaf 18, en zaken die alcohol schenken zijn officieel 18+.</li>
+<li><b>Speciale avonden</b> kosten vaak apart entree. Check het vooraf.</li></ul></section>
 <section><h2>Wat kun je overdag doen?</h2>
 <ul class="tips"><li>Star Beach, het strand bij de Strip, met watersport.</li>
 <li>Een van de waterparken rond Chersonissos.</li>
-<li>Een boottocht naar Spinalonga of een dagje naar het paleis van Knossos.</li></ul>
-<p>Meer tips lees je op de pagina over <a href="../chersonissos/">Chersonissos</a>.</p></section>
-<section><h2>Veilig op stap</h2>
+<li>Een boottocht naar Spinalonga of een dagje naar het paleis van Knossos.</li>
+<li>'s Avonds eten bij de haven of in de bergdorpjes Koutouloufari en Piskopiano.</li></ul></section>
+<section><h2>Veilig terug naar je huis</h2>
 <ul class="tips"><li>Uber werkt niet op Kreta; gebruik Bolt of FREENOW.</li>
 <li>Ga samen weg en kom samen terug.</li>
+<li>Laat je drankje nooit alleen staan.</li>
 <li>Noodnummer: 112.</li></ul></section>
-${faq([['Mag je met 17 in een club in Chersonissos?', 'Nee. Sinds juli 2025 mogen minderjarigen in Griekenland niet in bars en clubs waar alcohol wordt geschonken.'], ['Is Chersonissos nog leuk met 16?', 'Ja, voor strand, waterparken, boottochten en avonden samen. Voor clubs moet je 18 zijn.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']])}
+${faq([['Waar gaan Nederlanders uit in Chersonissos?', "In 't Hof van Holland en de bars op de Strip, zoals Bio Bio, Malibu en El Paradiso. Voor een avond Malia gaan ze vaak naar Zig Zag."], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']])}
 ${ctaStad('Chersonissos', 'chersonissos')}
-${src([[GR_WET, 'Euronews: Griekse wet tegen alcohol en tabak voor minderjarigen (2025)'], [GR_WET2, 'Proto Thema: wat de nieuwe wet regelt, met boetes']])}`,
-  faq: [['Mag je met 17 in een club in Chersonissos?', 'Nee. Sinds juli 2025 mogen minderjarigen in Griekenland niet in bars en clubs waar alcohol wordt geschonken.'], ['Is Chersonissos nog leuk met 16?', 'Ja, voor strand, waterparken, boottochten en avonden samen. Voor clubs moet je 18 zijn.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']],
+${src([[GR_WET, 'Euronews: Griekse wet over alcohol en minderjarigen (2025)']])}`,
+  faq: [['Waar gaan Nederlanders uit in Chersonissos?', "In 't Hof van Holland en de bars op de Strip, zoals Bio Bio, Malibu en El Paradiso. Voor een avond Malia gaan ze vaak naar Zig Zag."], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']],
+},
+{
+  slug: 'albufeira-lloret-of-chersonissos', pub: '2026-12-17',
+  title: 'Albufeira, Lloret of Chersonissos kiezen? | Vriendenvilla',
+  desc: 'Twijfel je tussen Albufeira, Lloret de Mar en Chersonissos? De verschillen in prijs, reis, strand, uitgaan en sfeer, en welke bestemming bij jullie groep past.',
+  h1: 'Albufeira, Lloret de Mar of Chersonissos: welke past bij jullie?',
+  lead: 'Kort antwoord: kies Lloret de Mar als je budget krap is en je alles op loopafstand wilt. Kies Albufeira voor de meeste Nederlanders, Club Heaven en mooie stranden. Kies Chersonissos voor de warmste zee, het eilandgevoel en de meeste zon.',
+  body: `<section><h2>De 3 bestemmingen naast elkaar</h2>
+<table class="cmp"><thead><tr><th></th><th>Albufeira</th><th>Lloret de Mar</th><th>Chersonissos</th></tr></thead><tbody>
+<tr><td>Land</td><td data-k="Albufeira">Portugal (Algarve)</td><td data-k="Lloret">Spanje (Costa Brava)</td><td data-k="Chersonissos">Griekenland (Kreta)</td></tr>
+<tr><td>Reis</td><td data-k="Albufeira">Vliegen naar Faro, ± 2 u 45</td><td data-k="Lloret">Vliegen naar Girona of Barcelona, ± 2 uur, of met de bus</td><td data-k="Chersonissos">Vliegen naar Heraklion, ± 3 u 30</td></tr>
+<tr><td>Week per persoon</td><td data-k="Albufeira">± € 975 – 1.675</td><td data-k="Lloret">± € 755 – 1.440</td><td data-k="Chersonissos">± € 880 – 1.550</td></tr>
+<tr><td>Zee in de zomer</td><td data-k="Albufeira">Fris, ± 20 – 22 °C</td><td data-k="Lloret">± 23 – 24 °C</td><td data-k="Chersonissos">Warmst, ± 25 – 26 °C</td></tr>
+<tr><td>Strand</td><td data-k="Albufeira">Gouden zand en rotsen</td><td data-k="Lloret">Groot stadsstrand, grof zand</td><td data-k="Chersonissos">Baaien en feeststranden</td></tr>
+<tr><td>Uitgaan</td><td data-k="Albufeira">De Strip, Club Heaven, veel Nederlanders</td><td data-k="Lloret">Veel clubs dicht bij elkaar, vanaf 16 de disco in</td><td data-k="Chersonissos">Strip aan zee, Malia om de hoek</td></tr>
+<tr><td>Vervoer ter plekke</td><td data-k="Albufeira">Uber en Bolt</td><td data-k="Lloret">Lopen; taxi bij de standplaats</td><td data-k="Chersonissos">Bolt en FREENOW, bus</td></tr></tbody></table>
+<p class="note">Kosten: indicatie voor een week in juli of augustus, met vlucht of bus, verblijf, eten, uitgaan en vervoer. Watertemperaturen zijn gemiddelden in juli en augustus.</p></section>
+<section><h2>Kies Albufeira als…</h2>
+<ul class="tips"><li>jullie willen waar de meeste Nederlandse jongeren zijn;</li>
+<li>jullie naar Club Heaven willen, met optredens van Nederlandse artiesten;</li>
+<li>jullie van mooie stranden met rotsen en boottochten naar grotten houden;</li>
+<li>jullie het handig vinden dat Uber en Bolt werken.</li></ul>
+<p>Minder geschikt als jullie het goedkoopst willen of een warme zee belangrijk vinden. <a href="../albufeira/">Alles over Albufeira</a> · <a href="../uitgaan-albufeira/">Uitgaan in Albufeira</a></p></section>
+<section><h2>Kies Lloret de Mar als…</h2>
+<ul class="tips"><li>jullie budget het belangrijkst is: dit is meestal de goedkoopste;</li>
+<li>jullie met de bus willen, of een korte vlucht;</li>
+<li>jullie alles op loopafstand willen: strand, clubs en supermarkt;</li>
+<li>jullie vooral 16 zijn: in Catalonië mag je vanaf 16 de disco in;</li>
+<li>jullie een dagje Barcelona leuk vinden.</li></ul>
+<p>Minder geschikt als jullie rust of de mooiste stranden zoeken. <a href="../lloret-de-mar/">Alles over Lloret de Mar</a> · <a href="../uitgaan-lloret-de-mar/">Uitgaan in Lloret</a></p></section>
+<section><h2>Kies Chersonissos als…</h2>
+<ul class="tips"><li>jullie de meeste zon en de warmste zee willen;</li>
+<li>jullie van een eilandgevoel en baaien houden;</li>
+<li>jullie overdag veel willen doen: waterparken, boottochten, Knossos;</li>
+<li>jullie het gezellig vinden om met andere Nederlanders in 't Hof van Holland te zitten.</li></ul>
+<p>Minder geschikt als jullie een korte reis willen: de vlucht is het langst. <a href="../chersonissos/">Alles over Chersonissos</a> · <a href="../uitgaan-chersonissos/">Uitgaan in Chersonissos</a></p></section>
+<section><h2>Snel kiezen</h2>
+<table class="cmp"><tbody>
+<tr><td><b>Kleinste budget</b></td><td>Lloret de Mar</td></tr>
+<tr><td><b>Meeste Nederlanders</b></td><td>Albufeira</td></tr>
+<tr><td><b>Warmste zee</b></td><td>Chersonissos</td></tr>
+<tr><td><b>Alles op loopafstand</b></td><td>Lloret de Mar</td></tr>
+<tr><td><b>Mooiste stranden</b></td><td>Albufeira of Chersonissos</td></tr>
+<tr><td><b>Met de bus</b></td><td>Lloret de Mar</td></tr></tbody></table></section>
+<section><h2>Wat moet je overal regelen?</h2>
+<p>Waar je ook heen gaat: een 18-plusser boekt, en je ouders vullen het <a href="../toestemmingsformulier-ouders-vakantie/">toestemmingsformulier</a> in. Voor Portugal en Griekenland heb je dat echt nodig. Gaan jullie na je examen? Lees ook <a href="../eindexamenreis/">eindexamenreis</a>.</p></section>
+${faq([['Wat is goedkoper, Albufeira of Lloret de Mar?', 'Lloret de Mar is meestal goedkoper, vooral omdat je ook met de bus kunt en de reis korter is.'], ['Waar is het het warmst?', 'In Chersonissos op Kreta. Daar is ook de zee het warmst, rond 25 °C in de zomer.'], ['Waar gaan de meeste Nederlandse jongeren heen?', 'Albufeira en Lloret de Mar zijn het populairst; in Chersonissos is ook een vaste Nederlandse groep.']])}
+${cta}`,
+  faq: [['Wat is goedkoper, Albufeira of Lloret de Mar?', 'Lloret de Mar is meestal goedkoper, vooral omdat je ook met de bus kunt en de reis korter is.'], ['Waar is het het warmst?', 'In Chersonissos op Kreta. Daar is ook de zee het warmst, rond 25 °C in de zomer.'], ['Waar gaan de meeste Nederlandse jongeren heen?', 'Albufeira en Lloret de Mar zijn het populairst; in Chersonissos is ook een vaste Nederlandse groep.']],
 },
 {
   slug: 'jongerenreis-of-zelf-villa-huren', pub: '2026-12-17',
