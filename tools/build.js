@@ -133,7 +133,7 @@ ${t.answer ? `<p class="answer">${t.answer}</p>` : ''}
 ${t.rows ? `<table><tbody>${t.rows.map((r,i)=>`<tr${i===t.rows.length-1?' class="tot"':''}><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>` : ''}
 ${t.list ? `<ul class="list">${t.list.map(([b,x])=>`<li><b>${b}</b><span>${x}</span></li>`).join('')}</ul>` : ''}
 ${t.tips ? `<ul class="tips">${t.tips.map(x=>`<li>${x}</li>`).join('')}</ul>` : ''}
-${t.note ? `<p class="note">${t.note}</p>` : ''}</section>`;
+${t.note ? `<p class="note">${t.note}</p>` : ''}${t.id === 'uitgaan' ? `<p class="note"><a href="${R}${CITY(k)}uitgaan/">Ben je 16 of 17? Lees wat je in ${D.name} wel en niet mag →</a></p>` : ''}</section>`;
   const others = Object.entries(DEST).filter(([o]) => o !== k).map(([o, v]) => `<a class="cta" style="background:var(--sea)" href="${R}${CITY(o)}">${v.name}</a>`).join('');
   const html = `<!DOCTYPE html>
 <html lang="nl">
@@ -357,20 +357,21 @@ const STATS = { gevraagd: 79, antwoorden: 33, ja: 13, tot: '16 december 2026' };
 const PUBLISHED = '2026-12-10';
 // Gidsartikelen staan in tools/artikelen.js; ze komen onder /gidsen/<slug>/ (zie opbouw in CLAUDE.md)
 const { ARTIKELEN } = require('./artikelen.js');
-const GPATH = slug => slug === 'zo-checken-wij' ? 'over/zo-checken-wij' : 'gidsen/' + slug;
+const APATH = a => a.path || 'gidsen/' + a.slug; // artikelen met path staan onder een stad, bijv. portugal/albufeira/uitgaan
+const GPATH = slug => { const a = ARTIKELEN.find(x => x.slug === slug); return slug === 'zo-checken-wij' ? 'over/zo-checken-wij' : a ? APATH(a) : 'gidsen/' + slug; };
 // "Lees ook": elk artikel linkt naar minstens 3 andere gidsen (afspraak met Hugo, regel 8 in CLAUDE.md)
 const ALLG = [{ slug: 'vakantiehuis-huren-16-jaar', h1: 'Vakantiehuis huren zonder 18-plusser: zo werkt het' }, ...ARTIKELEN.map(a => ({ slug: a.slug, h1: a.h1 })), { slug: 'zo-checken-wij', h1: 'Zo checken wij de huizen' }];
 const leesOok = slug => { const i = ALLG.findIndex(g => g.slug === slug), n = ALLG.length; const pick = [1, 2, 3].map(k => ALLG[(i + k) % n]).filter(g => g.slug !== slug);
   return `<section class="leesook"><h2>Lees ook</h2><ul class="tips">${pick.map(g => `<li><a href="@@${GPATH(g.slug)}/">${esc(g.h1)}</a></li>`).join('')}<li><a href="@@gidsen/">Alle gidsen</a></li></ul></section>`; };
 // Korte paden in teksten ("../borg-vakantiehuis/", "../albufeira/") omzetten naar de echte opbouw
 const MOVE = Object.assign({ 'zo-checken-wij': 'over/zo-checken-wij', 'vakantiehuis-huren-16-jaar': 'gidsen/vakantiehuis-huren-16-jaar', 'gidsen': 'gidsen' },
-  Object.fromEntries(ARTIKELEN.map(a => [a.slug, 'gidsen/' + a.slug])), Object.fromEntries(Object.keys(DEST).map(k => [SLUG[k], CITY(k).slice(0, -1)])));
-const simplePage = ({ slug, title, desc, h1, lead, body, ld, pub }) => {
+  Object.fromEntries(ARTIKELEN.map(a => [a.slug, APATH(a)])), Object.fromEntries(Object.keys(DEST).map(k => [SLUG[k], CITY(k).slice(0, -1)])));
+const simplePage = ({ slug, title, desc, h1, lead, body, ld, pub, parent }) => {
   const url = SITE + slug + '/', R = UP(slug + '/');
   // links in de tekst: oude korte paden omzetten naar de opbouw
   body = body.replace(/"\.\.\/([a-z0-9-]+)\//g, (m, x) => MOVE[x] ? `"@@${MOVE[x]}/` : m).replace(/"\.\.\//g, '"@@').replace(/"@@/g, '"' + R);
   const graph = [{ '@type':'WebPage', '@id':url, url, name:title, description:desc, inLanguage:'nl-NL', datePublished:pub, dateModified:UPDATED_ISO, isPartOf:{ '@id':SITE+'#website' }, publisher:{ '@id':SITE+'#org' } },
-    { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, { '@type':'ListItem', position:2, name:h1, item:url } ] }, ...(ld || [])];
+    { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, ...(parent ? [{ '@type':'ListItem', position:2, name:parent.name, item:SITE + parent.path }] : []), { '@type':'ListItem', position:parent ? 3 : 2, name:h1, item:url } ] }, ...(ld || [])];
   const html = `<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -398,7 +399,7 @@ ${FONTS(R)}
 <script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@graph':graph })}</script>
 <style>${CSS}
 ${COOKIE_CSS}
-.cmp td{white-space:normal!important;vertical-align:top;text-align:left!important;font:400 15px/1.5 Inter,sans-serif}.cmp td:first-child{width:46%;padding-right:12px}@media(max-width:600px){.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;width:auto!important;border:0;padding:2px 0}}
+.cmp td{white-space:normal!important;vertical-align:top;text-align:left!important;font:400 15px/1.5 Inter,sans-serif}.cmp td:first-child{width:46%;padding-right:12px}@media(max-width:600px){.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;width:auto!important;border:0;padding:2px 0}.cmp thead{display:none}.cmp td[data-k]::before{content:attr(data-k) ': ';font-weight:700}.cmp td[data-k]{padding-left:12px!important}.cmp tr:has(td[data-k]) td:first-child{font-weight:700}}
 .dgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.dcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}.dcard b{font:800 20px "Plus Jakarta Sans",sans-serif}.dcard .dl{font-size:13px;color:var(--soft)}.dcard dl{display:grid;gap:4px;margin:4px 0}.dcard dt{font-size:12px;color:var(--soft)}.dcard dd{margin:0;font-weight:700;font-size:15px}.dcard .more{margin-top:auto;font-weight:700;color:var(--sea)}
 .steps{padding-left:22px}.steps li{margin:0 0 10px}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif}.stat span{font-size:14px;color:var(--soft)}</style>
@@ -406,7 +407,7 @@ ${COOKIE_CSS}
 <body>
 <nav><div class="wrap"><a class="logo" href="${R}" aria-label="Vriendenvilla, vakantiehuizen vanaf 16 jaar">${house}<i>16+</i><span>Vriendenvilla</span></a><a class="cta" href="${R}#alle-huizen">Bekijk huizen</a></div></nav>
 <header class="hero"><div class="wrap">
-<p class="crumbs"><a href="${R}">Vriendenvilla</a> › ${esc(h1)}</p>
+<p class="crumbs"><a href="${R}">Vriendenvilla</a> › ${parent ? `<a href="${R}${parent.path}">${esc(parent.name)}</a> › ` : ''}${esc(h1)}</p>
 <h1>${esc(h1)}</h1>
 <p class="lead">${lead}</p>
 </div></header>
@@ -506,7 +507,7 @@ const checkUrl = simplePage({
 }
 
 // Gidsartikelen + overzichtspagina /gidsen/ (tips per bestemming + alle artikelen)
-const artUrls = ARTIKELEN.map(a => ({ url: simplePage({ slug: 'gidsen/' + a.slug, pub: '2026-12-17', title: a.title, desc: a.desc, h1: a.h1, lead: a.lead, body: a.body + leesOok(a.slug),
+const artUrls = ARTIKELEN.map(a => ({ url: simplePage({ slug: APATH(a), pub: a.pub || '2026-12-17', parent: a.parent, title: a.title, desc: a.desc, h1: a.h1, lead: a.lead, body: a.body + leesOok(a.slug),
   ld: a.faq ? [{ '@type':'FAQPage', mainEntity: a.faq.map(([q, x]) => ({ '@type':'Question', name: q, acceptedAnswer: { '@type':'Answer', text: x } })) }] : [] }), a }));
 const GIDSEN = [{ url: gidsUrl, h1: 'Vakantiehuis huren zonder 18-plusser: zo werkt het', desc: 'Wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.' },
   ...artUrls.map(({ url, a }) => ({ url, h1: a.h1, desc: a.desc })),

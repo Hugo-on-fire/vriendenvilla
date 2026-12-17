@@ -1,0 +1,22 @@
+# Zoekvragen van jongeren (Google-suggesties, 17 december 2026)
+
+Bron: Google-zoeksuggesties (nl, NL) voor Lloret de Mar, Albufeira, Chersonissos/Hersonissos, jongerenreis, vakantie 16 jaar e.d. Ruim 2.500 suggesties.
+Doelgroep: 16- en 17-jarigen (afspraak met Hugo: "vooral de jeugd die zoekt").
+
+## Gedaan (concept/meer-artikelen)
+| Zoekvragen | Pagina |
+|---|---|
+| is albufeira 16+, albufeira 16+ clubs, albufeira uitgaan/club/drank leeftijd, albufeira 17 jaar | /portugal/albufeira/uitgaan/ |
+| is lloret de mar 16+, lloret de mar clubs 16+, lloret de mar uitgaan 16 / leeftijd, 17 jaar naar lloret de mar | /spanje/lloret-de-mar/uitgaan/ |
+| chersonissos clubs leeftijd, chersonissos uitgaan leeftijd | /griekenland/chersonissos/uitgaan/ |
+| jongerenreis lloret/albufeira, jongerenreis met begeleiding, albufeira jongeren villa | /gidsen/jongerenreis-of-zelf-villa-huren/ |
+| inpaklijst jongerenvakantie | /gidsen/paklijst-jongerenvakantie/ |
+| 16 jaar alleen op vakantie, bedtijd 16 jaar vakantie | /gidsen/ouders-overtuigen-vakantie-met-vrienden/ |
+
+## Volgende ronde (nog niet geschreven)
+- Kosten per stad (/<land>/<stad>/kosten/): "wat kost uitgaan in albufeira", "albufeira prijzen uitgaan", "chersonissos uitgaan prijzen", "lloret de mar drink prices", "albufeira duur".
+- Vervoer per stad (/<land>/<stad>/vervoer/): "lloret de mar welke luchthaven", "busreis lloret de mar jongeren", "albufeira naar faro", "hersonissos heraklion bus".
+- Waar slapen / de Strip: "albufeira appartement dichtbij de strip", "best area of albufeira to stay", "chersonissos de strip".
+- Feesten per maand: "chersonissos feesten juli/augustus", "albufeira feesten 2027", "lloret de mar feesten 2027".
+- Wat te doen met jongeren: "wat te doen in lloret de mar jongeren", "albufeira activiteiten jongeren".
+Niet doen: "zuipvakantie" en "booze cruise" (past niet bij 16/17).

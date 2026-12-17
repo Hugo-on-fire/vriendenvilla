@@ -123,7 +123,8 @@ ${cta}`,
 <tr><td><b>Spanje (Lloret de Mar)</b></td><td>Alcohol vanaf 18. In Catalonië mag je onder de 16 niet in een discotheek. Lloret heeft clubs beboet die alcohol aan minderjarigen schonken.</td></tr>
 <tr><td><b>Griekenland (Chersonissos)</b></td><td>Alcohol vanaf 18. Sinds een wet uit 2025 mogen minderjarigen niet in uitgaansgelegenheden waar alcohol wordt geschonken; clubs kunnen hoge boetes krijgen.</td></tr>
 </tbody></table>
-<p>Elke club bepaalt daarnaast zelf zijn deurbeleid. Neem altijd je ID-kaart of paspoort mee (een kopie is vaak niet genoeg).</p></section>
+<p>Elke club bepaalt daarnaast zelf zijn deurbeleid. Neem altijd je ID-kaart of paspoort mee (een kopie is vaak niet genoeg).</p>
+<p>Per bestemming uitgezocht: <a href="../uitgaan-albufeira/">Albufeira</a>, <a href="../uitgaan-lloret-de-mar/">Lloret de Mar</a> en <a href="../uitgaan-chersonissos/">Chersonissos</a>.</p></section>
 <section><h2>Wat kun je wel doen?</h2>
 <ul class="tips"><li>Overdag naar het strand, waterparken en boottochten.</li><li>'s Avonds eten op de boulevard en de sfeer van de Strip proeven op terrassen waar je zonder alcohol welkom bent.</li><li>Een jongerenreis met reisleiding: die heeft vaak een eigen avondprogramma voor 16- en 17-jarigen.</li><li>Lees de <a href="../albufeira/">tips voor Albufeira</a>, <a href="../lloret-de-mar/">Lloret de Mar</a> en <a href="../chersonissos/">Chersonissos</a>.</li></ul></section>
 <section><h2>Veilig op stap</h2>
@@ -211,4 +212,218 @@ ${cta}`,
   faq: [['Hoe groot moet een villa zijn voor 10 personen?', 'Kijk naar het aantal echte bedden en badkamers, niet alleen naar het maximum aantal personen. Voor 10 personen zijn 4 à 5 slaapkamers en minstens 2 badkamers prettig.'], ['Mag je met vrienden van 16 een villa huren?', 'Een 18-plusser moet boeken, en de verhuurder moet akkoord zijn met een groep zonder 18-plusser. Op Vriendenvilla staan alleen huizen waar dat is bevestigd.']],
 },
 ];
+
+// ---- Ronde 2 (17 december 2026): onderwerpen uit Google-zoeksuggesties, gericht op 16- en 17-jarigen ----
+const PT_ALC = 'https://www.dge.mec.pt/sites/default/files/Esaude/dl_106_2015_alcool.pdf';
+const CAT_BOETE = 'https://www.catalannews.com/society-science/item/lloret-de-mar-fines-three-nightclubs-with-30k-for-selling-alcohol-to-minors';
+const CAT_16 = 'https://www.diaridetarragona.com/costa/189411/multan-a-una-discoteca-de-salou-por-dejar-entrar-a-32-menores-de-16-anos-dg20045017.html';
+const GR_WET = 'https://www.euronews.com/2025/07/04/greece-passes-law-to-jail-people-for-selling-alcohol-or-tobacco-to-children';
+const GR_WET2 = 'https://en.protothema.gr/2025/07/03/no-more-alcohol-in-minors-what-the-health-ministrys-bill-passed-today-provides/';
+const ctaStad = (naam, pad) => `<div class="book"><h2>Huizen in ${naam} waar 16+ mag</h2><p>Bekijk de huizen in ${naam} waar de verhuurder groepen vanaf 16 jaar heeft bevestigd, plus alle tips voor je week.</p><a class="cta" href="../${pad}/">Alles over ${naam}</a></div>`;
+
+ARTIKELEN.push(
+{
+  slug: 'uitgaan-albufeira', path: 'portugal/albufeira/uitgaan', parent: { name: 'Albufeira', path: 'portugal/albufeira/' }, pub: '2026-12-17',
+  title: 'Is Albufeira 16+? Uitgaan met 16 of 17 | Vriendenvilla',
+  desc: 'Mag je met 16 of 17 uitgaan in Albufeira? Wat de wet zegt, welke clubs vaak 18+ zijn, wat je op de Strip wél kunt doen en hoe je veilig terugkomt.',
+  h1: 'Uitgaan in Albufeira met 16 of 17: is Albufeira 16+?',
+  lead: 'Kort antwoord: ja, je kunt met 16 of 17 prima naar Albufeira, maar je mag in Portugal pas vanaf 18 alcohol kopen of drinken. Of je een club in mag, bepaalt de club zelf. Veel clubs aan de Strip laten alleen 18+ binnen en checken je ID aan de deur.',
+  body: `<section><h2>Wat zegt de wet in Portugal?</h2>
+<p class="answer">Sinds 2015 mag je in Portugal geen enkele soort alcohol kopen of krijgen onder de 18, ook geen bier of wijn. Een café of club die het toch schenkt, riskeert een boete.</p>
+<p>Er is geen duidelijke landelijke regel die zegt dat je met 16 of 17 nooit een club in mag. Daarom verschilt het per club en soms per avond. Reken erop dat de grote clubs je ID vragen.</p></section>
+<section><h2>Welke clubs in Albufeira zijn 18+?</h2>
+<p>Vaste regels per club staan zelden online, en ze veranderen per seizoen. Zo weet je het zeker:</p>
+<ul class="tips"><li><b>Kijk op de site of Instagram van de club</b> of op het ticket van een speciale avond. Daar staat vaak "18+".</li>
+<li><b>Vraag het overdag aan de deur of aan de bar.</b> Dat scheelt een teleurstelling om 02:00.</li>
+<li><b>Clubpass:</b> jongerenreisorganisaties verkopen soms een aparte pas voor 16- en 17-jarigen. Vraag vóór je koopt in welke clubs die pas geldt als je onder de 18 bent.</li>
+<li><b>Neem je echte ID-kaart of paspoort mee.</b> Een foto op je telefoon wordt vaak niet geaccepteerd.</li></ul>
+<p>Lees op de pagina over <a href="../albufeira/">Albufeira</a> welke clubs Nederlanders bezoeken, zoals Club Heaven en Kiss.</p></section>
+<section><h2>Wat kun je 's avonds wél doen met 16 of 17?</h2>
+<ul class="tips"><li><b>De Strip zelf:</b> de sfeer op de Avenida Sá Carneiro proef je ook op een terras, met frisdrank of een mocktail.</li>
+<li><b>Eten in de Oude Stad</b> en daarna over de boulevard en het plein bij het strand lopen.</li>
+<li><b>Feestjes bij jullie villa:</b> houd je aan de huisregels en de stilte-uren van de verhuurder, anders ben je je borg kwijt.</li>
+<li><b>Een jongerenreis met reisleiding</b> heeft soms een eigen avondprogramma voor 16- en 17-jarigen.</li></ul></section>
+<section><h2>Wat kun je overdag doen?</h2>
+<ul class="tips"><li>Praia da Oura, het jongerenstrand onder aan de Strip.</li>
+<li>Een boottocht langs de rotskust en de grotten bij Benagil.</li>
+<li>Zoomarine of een van de waterparken in de buurt.</li>
+<li>Jetski, kajak of een quadtour: check vooraf de minimumleeftijd, want die verschilt per aanbieder.</li></ul></section>
+<section><h2>Veilig terug naar je huis</h2>
+<ul class="tips"><li>Ga samen weg en kom samen terug. Spreek een vaste plek af voor als een telefoon leeg is.</li>
+<li>Bestel 's nachts op tijd een Uber of Bolt, want rond de Strip staan lange rijen.</li>
+<li>Laat je drankje nooit alleen staan.</li>
+<li>Noodnummer: 112.</li></ul></section>
+${faq([['Is Albufeira 16+?', 'Je kunt met 16 of 17 naar Albufeira, en er zijn huizen waar groepen vanaf 16 mogen. Alcohol mag pas vanaf 18, en veel clubs laten alleen 18+ binnen.'], ['Mag je met 17 in Club Heaven of Kiss?', 'Dat bepaalt de club zelf, soms per avond. Check het vooraf bij de club en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Portugal?', '18 jaar, voor alle soorten alcohol.']])}
+${ctaStad('Albufeira', 'albufeira')}
+${src([[PT_ALC, 'Decreto-Lei 106/2015: alcohol in Portugal pas vanaf 18 (pdf)']])}`,
+  faq: [['Is Albufeira 16+?', 'Je kunt met 16 of 17 naar Albufeira, en er zijn huizen waar groepen vanaf 16 mogen. Alcohol mag pas vanaf 18, en veel clubs laten alleen 18+ binnen.'], ['Mag je met 17 in Club Heaven of Kiss?', 'Dat bepaalt de club zelf, soms per avond. Check het vooraf bij de club en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Portugal?', '18 jaar, voor alle soorten alcohol.']],
+},
+{
+  slug: 'uitgaan-lloret-de-mar', path: 'spanje/lloret-de-mar/uitgaan', parent: { name: 'Lloret de Mar', path: 'spanje/lloret-de-mar/' }, pub: '2026-12-17',
+  title: 'Lloret de Mar 16+: uitgaan met 16 of 17 | Vriendenvilla',
+  desc: 'Is Lloret de Mar 16+? Onder de 16 mag je in Catalonië niet in een discotheek. Wat wel kan met 16 of 17, welke regels clubs hebben en hoe je veilig uitgaat.',
+  h1: 'Lloret de Mar met 16 of 17: welke clubs mag je in?',
+  lead: 'Kort antwoord: in Catalonië mag je onder de 16 niet in een discotheek. Met 16 of 17 kom je soms wel binnen, maar alcohol krijg je pas vanaf 18. Elke club bepaalt zelf of hij 16- en 17-jarigen binnenlaat. Lloret heeft clubs al beboet omdat ze alcohol aan minderjarigen schonken.',
+  body: `<section><h2>De regels in Lloret de Mar</h2>
+<p class="answer">Lloret ligt in Catalonië. Daar mag je onder de 16 niet in een discotheek. Ben je 16 of 17, dan mag de club je binnenlaten, maar hij mag je geen alcohol geven.</p>
+<ul class="tips"><li><b>Alcohol:</b> vanaf 18, in heel Spanje.</li>
+<li><b>Controle:</b> de politie controleert clubs op minderjarigen, en Lloret heeft clubs beboet voor het schenken aan jongeren onder de 18.</li>
+<li><b>ID:</b> neem je echte ID-kaart of paspoort mee. Zonder ID kom je bij de meeste clubs niet binnen.</li></ul></section>
+<section><h2>Welke clubs laten 16- en 17-jarigen binnen?</h2>
+<p>Dat wisselt per club en per avond. Sommige clubs zijn altijd 18+, andere hebben avonden waar 16+ welkom is, met een bandje of stempel dat laat zien dat je geen alcohol krijgt. Zo check je het:</p>
+<ul class="tips"><li>Kijk bij het evenement of het ticket of er "16+" of "18+" staat.</li>
+<li>Vraag het aan de promotors op straat of overdag aan de deur.</li>
+<li>Koop je een clubpass, vraag dan eerst in welke clubs hij geldt als je onder de 18 bent.</li></ul>
+<p>Op de pagina over <a href="../lloret-de-mar/">Lloret de Mar</a> lees je welke clubs Nederlanders bezoeken, zoals Moef Gaga en Tropics.</p></section>
+<section><h2>Wat kun je 's avonds wél doen?</h2>
+<ul class="tips"><li>De uitgaansstraat in, op terrassen waar je zonder alcohol welkom bent.</li>
+<li>Over de boulevard bij het hoofdstrand lopen, waar 's avonds iedereen is.</li>
+<li>Samen koken en chillen bij jullie huis, binnen de huisregels van de verhuurder.</li></ul></section>
+<section><h2>Wat kun je overdag doen?</h2>
+<ul class="tips"><li>Platja de Lloret, het grote strand vlak bij het centrum.</li>
+<li>Water World, het waterpark van Lloret.</li>
+<li>Een dagje Barcelona (ruim een uur met de bus) of Tossa de Mar.</li></ul></section>
+<section><h2>Veilig uitgaan in Lloret</h2>
+<ul class="tips"><li>Houd je telefoon en geld in een voorvak: zakkenrollers zijn er vooral in de drukke uitgaansstraat.</li>
+<li>Uber is er meestal niet. Neem een taxi bij een standplaats en spreek af hoe jullie 's nachts terugkomen als jullie huis in de heuvels ligt.</li>
+<li>Laat je drankje nooit alleen staan.</li>
+<li>Noodnummer: 112.</li></ul></section>
+${faq([['Is Lloret de Mar 16+?', 'Je kunt met 16 of 17 naar Lloret, en er zijn huizen waar groepen vanaf 16 mogen. Onder de 16 mag je in Catalonië niet in een discotheek; met 16 of 17 bepaalt de club het zelf.'], ['Mag je met 17 naar Tropics of Moef Gaga?', 'Dat beslist de club, soms per avond. Alcohol krijg je onder de 18 niet. Check het vooraf en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Spanje?', '18 jaar.']])}
+${ctaStad('Lloret de Mar', 'lloret-de-mar')}
+${src([[CAT_16, 'Diari de Tarragona: onder de 16 niet in discotheken (Catalonië)'], [CAT_BOETE, 'Catalan News: Lloret beboet clubs om alcohol aan minderjarigen']])}`,
+  faq: [['Is Lloret de Mar 16+?', 'Je kunt met 16 of 17 naar Lloret, en er zijn huizen waar groepen vanaf 16 mogen. Onder de 16 mag je in Catalonië niet in een discotheek; met 16 of 17 bepaalt de club het zelf.'], ['Mag je met 17 naar Tropics of Moef Gaga?', 'Dat beslist de club, soms per avond. Alcohol krijg je onder de 18 niet. Check het vooraf en neem je echte ID mee.'], ['Wat is de drinkleeftijd in Spanje?', '18 jaar.']],
+},
+{
+  slug: 'uitgaan-chersonissos', path: 'griekenland/chersonissos/uitgaan', parent: { name: 'Chersonissos', path: 'griekenland/chersonissos/' }, pub: '2026-12-17',
+  title: 'Chersonissos met 16 of 17: mag je uitgaan? | Vriendenvilla',
+  desc: 'Sinds juli 2025 mogen minderjarigen in Griekenland niet in bars en clubs waar alcohol wordt geschonken. Wat dat betekent voor 16- en 17-jarigen in Chersonissos.',
+  h1: 'Uitgaan in Chersonissos met 16 of 17: wat mag er nog?',
+  lead: 'Kort antwoord: sinds juli 2025 mag je in Griekenland onder de 18 niet in bars en clubs waar alcohol wordt geschonken. Dat geldt dus ook voor de Strip in Chersonissos. Je kunt er met 16 of 17 nog steeds een top vakantie hebben, maar dan vooral overdag en met avonden buiten de clubs.',
+  body: `<section><h2>De nieuwe Griekse wet (2025)</h2>
+<p class="answer">Minderjarigen mogen niet binnenkomen of blijven in zaken die alcohol schenken, zoals bars en clubs. Die zaken moeten een bordje ophangen en ID checken. Een zaak die het toch toelaat, kan een boete tot € 10.000 krijgen en tijdelijk dicht moeten.</p>
+<ul class="tips"><li><b>Alcohol:</b> pas vanaf 18. Ook jij kunt een boete krijgen als je onder de 18 drinkt of rookt.</li>
+<li><b>Controle:</b> de Griekse overheid controleert sinds 2025 veel strenger, ook in toeristenplaatsen.</li></ul></section>
+<section><h2>Wat betekent dit voor de Strip?</h2>
+<p>Bars en clubs als die op de Strip mogen je onder de 18 niet binnenlaten. Ook een clubpass of een kroegentocht verandert daar niets aan. Een restaurant of ijssalon zonder barfunctie is gewoon open voor iedereen.</p>
+<p>Wil je echt clubs in met 16 of 17? Kijk dan naar <a href="../uitgaan-lloret-de-mar/">Lloret de Mar</a>, waar 16- en 17-jarigen soms wel binnen mogen.</p></section>
+<section><h2>Wat kun je 's avonds wél doen?</h2>
+<ul class="tips"><li>Eten bij de haven en daarna over de boulevard lopen.</li>
+<li>Naar de bergdorpjes Koutouloufari en Piskopiano voor uitzicht en een toetje.</li>
+<li>Een avond bij jullie huis met zwembad, binnen de huisregels van de verhuurder.</li></ul></section>
+<section><h2>Wat kun je overdag doen?</h2>
+<ul class="tips"><li>Star Beach, het strand bij de Strip, met watersport.</li>
+<li>Een van de waterparken rond Chersonissos.</li>
+<li>Een boottocht naar Spinalonga of een dagje naar het paleis van Knossos.</li></ul>
+<p>Meer tips lees je op de pagina over <a href="../chersonissos/">Chersonissos</a>.</p></section>
+<section><h2>Veilig op stap</h2>
+<ul class="tips"><li>Uber werkt niet op Kreta; gebruik Bolt of FREENOW.</li>
+<li>Ga samen weg en kom samen terug.</li>
+<li>Noodnummer: 112.</li></ul></section>
+${faq([['Mag je met 17 in een club in Chersonissos?', 'Nee. Sinds juli 2025 mogen minderjarigen in Griekenland niet in bars en clubs waar alcohol wordt geschonken.'], ['Is Chersonissos nog leuk met 16?', 'Ja, voor strand, waterparken, boottochten en avonden samen. Voor clubs moet je 18 zijn.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']])}
+${ctaStad('Chersonissos', 'chersonissos')}
+${src([[GR_WET, 'Euronews: Griekse wet tegen alcohol en tabak voor minderjarigen (2025)'], [GR_WET2, 'Proto Thema: wat de nieuwe wet regelt, met boetes']])}`,
+  faq: [['Mag je met 17 in een club in Chersonissos?', 'Nee. Sinds juli 2025 mogen minderjarigen in Griekenland niet in bars en clubs waar alcohol wordt geschonken.'], ['Is Chersonissos nog leuk met 16?', 'Ja, voor strand, waterparken, boottochten en avonden samen. Voor clubs moet je 18 zijn.'], ['Wat is de drinkleeftijd in Griekenland?', '18 jaar.']],
+},
+{
+  slug: 'jongerenreis-of-zelf-villa-huren', pub: '2026-12-17',
+  title: 'Jongerenreis of zelf een villa huren met 16? | Vriendenvilla',
+  desc: 'Jongerenreis boeken of zelf met je vrienden een villa huren als je 16 of 17 bent? De verschillen in prijs, vrijheid, begeleiding en hoe je boekt, op een rij.',
+  h1: 'Jongerenreis of zelf een villa huren met 16 of 17?',
+  lead: 'Kort antwoord: een jongerenreis is makkelijk, want alles is geregeld en er is reisleiding. Zelf een villa huren geeft meer vrijheid en een eigen zwembad, en is met een grote groep vaak niet duurder. Wel moet een 18-plusser boeken en moet de verhuurder akkoord zijn met een groep van 16 en 17.',
+  body: `<section><h2>De verschillen op een rij</h2>
+<table class="cmp"><thead><tr><th></th><th>Jongerenreis</th><th>Zelf een villa</th></tr></thead><tbody>
+<tr><td>Wie boekt?</td><td data-k="Jongerenreis">Jij, met handtekening van je ouders</td><td data-k="Villa">Een 18-plusser (hoeft niet mee)</td></tr>
+<tr><td>Begeleiding</td><td data-k="Jongerenreis">Reisleiding ter plekke</td><td data-k="Villa">Geen; jullie regelen alles zelf</td></tr>
+<tr><td>Slapen</td><td data-k="Jongerenreis">Hotel of appartement, vaak met andere groepen</td><td data-k="Villa">Alleen jullie groep, vaak met zwembad</td></tr>
+<tr><td>Avondprogramma</td><td data-k="Jongerenreis">Vaak inbegrepen of als clubpass erbij</td><td data-k="Villa">Zelf kiezen; clubs bepalen of 16+ mag</td></tr>
+<tr><td>Vervoer</td><td data-k="Jongerenreis">Vaak vlucht of bus plus transfer inbegrepen</td><td data-k="Villa">Zelf vlucht of bus en taxi regelen</td></tr>
+<tr><td>Prijs</td><td data-k="Jongerenreis">Vaste prijs per persoon</td><td data-k="Villa">Huur delen: hoe groter de groep, hoe goedkoper</td></tr></tbody></table></section>
+<section><h2>Wanneer kies je een jongerenreis?</h2>
+<ul class="tips"><li>Je wilt dat alles geregeld is, ook vervoer van het vliegveld.</li>
+<li>Je ouders voelen zich prettiger met reisleiding in de buurt.</li>
+<li>Je wilt veel andere jongeren leren kennen en mee met een avondprogramma.</li></ul></section>
+<section><h2>Wanneer kies je zelf een villa?</h2>
+<ul class="tips"><li>Je gaat met een vaste vriendengroep en wilt jullie eigen plek.</li>
+<li>Jullie willen zelf bepalen wanneer jullie opstaan, eten en weggaan.</li>
+<li>Jullie zijn met 8 of meer: dan wordt de huur per persoon vaak laag.</li></ul>
+<p>Belangrijk: niet elke verhuurder wil een groep onder de 18. Op Vriendenvilla staan alleen huizen waar de verhuurder dat heeft bevestigd. Lees hoe dat werkt in <a href="../vakantiehuis-huren-16-jaar/">vakantiehuis huren zonder 18-plusser</a>.</p></section>
+<section><h2>Wat moet je bij een villa zelf regelen?</h2>
+<ol class="steps"><li><b>Een 18-plusser die boekt</b>, bijvoorbeeld een ouder. Zie <a href="../boeken-onder-18-booking-airbnb/">boeken onder de 18</a>.</li>
+<li><b>Toestemming van je ouders</b> op papier: <a href="../toestemmingsformulier-ouders-vakantie/">het toestemmingsformulier</a>.</li>
+<li><b>De borg</b>: hoeveel en hoe je hem terugkrijgt, lees je in <a href="../borg-vakantiehuis/">borg bij een vakantiehuis</a>.</li>
+<li><b>Vervoer</b> van en naar het vliegveld, en 's nachts van de clubs naar jullie huis.</li></ol></section>
+${faq([['Is een jongerenreis goedkoper dan een villa?', 'Niet altijd. Met een grote groep is een villa per persoon vaak even duur of goedkoper, maar dan regel je vlucht en vervoer zelf.'], ['Mag ik met 16 zelf een jongerenreis boeken?', 'Bij veel organisaties wel, met toestemming of handtekening van je ouders. Een villa moet altijd een 18-plusser boeken.']])}
+${cta}`,
+  faq: [['Is een jongerenreis goedkoper dan een villa?', 'Niet altijd. Met een grote groep is een villa per persoon vaak even duur of goedkoper, maar dan regel je vlucht en vervoer zelf.'], ['Mag ik met 16 zelf een jongerenreis boeken?', 'Bij veel organisaties wel, met toestemming of handtekening van je ouders. Een villa moet altijd een 18-plusser boeken.']],
+},
+{
+  slug: 'paklijst-jongerenvakantie', pub: '2026-12-17',
+  title: 'Paklijst jongerenvakantie zonder ouders | Vriendenvilla',
+  desc: 'De paklijst voor je vakantie met vrienden als je 16 of 17 bent: papieren, geld, kleding voor de themafeesten en spullen voor de villa. Vink af en vergeet niks.',
+  h1: 'Paklijst voor je jongerenvakantie (16 of 17 jaar)',
+  lead: 'Kort antwoord: het belangrijkste zijn je papieren. Neem je ID-kaart of paspoort mee, het toestemmingsformulier van je ouders met een kopie van hun ID, je zorgpas en een pinpas. Al het andere kun je ter plekke nog kopen.',
+  body: `<section><h2>Papieren (handbagage!)</h2>
+<ul class="tips"><li>ID-kaart of paspoort, minstens geldig tot na je terugreis.</li>
+<li><a href="../toestemmingsformulier-ouders-vakantie/">Toestemmingsformulier van je ouders</a>, met een kopie van hun ID. Voor Portugal en Griekenland heb je dit echt nodig.</li>
+<li>Je zorgpas. Op de achterkant staat vaak de Europese zorgpas (EHIC) voor de dokter in het buitenland.</li>
+<li>Gegevens van je reisverzekering.</li>
+<li>De boekingsbevestiging, het adres van het huis en het nummer van de verhuurder, ook offline op je telefoon.</li></ul></section>
+<section><h2>Geld</h2>
+<ul class="tips"><li>Een pinpas die in het buitenland werkt. Zet hem in je bank-app op "Europa".</li>
+<li>Wat contant geld voor taxi's en entree.</li>
+<li>Spreek af wie de <a href="../borg-vakantiehuis/">borg</a> betaalt en hoe jullie de kosten delen, bijvoorbeeld met een app.</li>
+<li>Een creditcard heb je onder de 18 meestal niet nodig: zie <a href="../creditcard-onder-18/">creditcard onder de 18</a>.</li></ul></section>
+<section><h2>Kleding</h2>
+<ul class="tips"><li>Zwemkleding (2 of 3 sets), slippers en een strandlaken.</li>
+<li>Een wit outfit voor een White Party en iets oranjes voor een Dutch Night.</li>
+<li>Kleding en schoenen voor 's avonds; sommige clubs laten je niet binnen op slippers.</li>
+<li>Een vest of trui: 's avonds kan het aan zee afkoelen.</li></ul></section>
+<section><h2>Spullen</h2>
+<ul class="tips"><li>Oplader en powerbank. Spanje, Portugal en Griekenland hebben dezelfde stekker als Nederland.</li>
+<li>Zonnebrand (factor 30 of hoger) en aftersun.</li>
+<li>Je eigen medicijnen, met een lijstje in je handbagage.</li>
+<li>Oordopjes: in een villa met 10 vrienden slaapt niet iedereen tegelijk.</li>
+<li>Een speaker, maar houd je aan de stilte-uren van het huis.</li></ul></section>
+<section><h2>Afspraken voor vertrek</h2>
+<ul class="tips"><li>Wie neemt wat mee voor het hele huis (handdoeken? kijk wat de verhuurder levert).</li>
+<li>Een groepsapp met iedereen en een vaste plek om af te spreken.</li>
+<li>Het noodnummer 112 en het adres van het huis in je telefoon.</li></ul>
+<p>Nog niks geboekt? Gebruik de <a href="../checklist-vakantiehuis-huren/">checklist voor het huren van een vakantiehuis</a>.</p></section>
+${faq([['Wat mag je echt niet vergeten?', 'Je ID-kaart of paspoort en het toestemmingsformulier van je ouders. Zonder ID kom je het land of het vliegtuig niet in.'], ['Heb je een andere stekker nodig?', 'Nee. Spanje, Portugal en Griekenland hebben dezelfde stopcontacten als Nederland.']])}
+${cta}`,
+  faq: [['Wat mag je echt niet vergeten?', 'Je ID-kaart of paspoort en het toestemmingsformulier van je ouders. Zonder ID kom je het land of het vliegtuig niet in.'], ['Heb je een andere stekker nodig?', 'Nee. Spanje, Portugal en Griekenland hebben dezelfde stopcontacten als Nederland.']],
+},
+{
+  slug: 'ouders-overtuigen-vakantie-met-vrienden', pub: '2026-12-17',
+  title: 'Ouders overtuigen: op vakantie met vrienden | Vriendenvilla',
+  desc: 'Wil je met 16 of 17 met vrienden op vakantie maar twijfelen je ouders? Zo pak je het gesprek aan, met de afspraken waar ouders het vaakst om vragen.',
+  h1: 'Zo overtuig je je ouders om met vrienden op vakantie te gaan',
+  lead: 'Kort antwoord: laat zien dat je het goed hebt uitgezocht. Kom met een plan: waar jullie slapen, hoe jullie reizen, wat het kost en welke afspraken jullie maken. Ouders zeggen eerder ja als ze weten dat de verhuurder akkoord is met een groep van 16 en 17, en dat ze je altijd kunnen bereiken.',
+  body: `<section><h2>Waar maken ouders zich zorgen over?</h2>
+<ul class="tips"><li><b>Veiligheid:</b> wat als er iets gebeurt?</li>
+<li><b>Alcohol en uitgaan:</b> wat doen jullie 's avonds?</li>
+<li><b>Geld:</b> wat kost het en wie betaalt de borg?</li>
+<li><b>De groep:</b> met wie ga je, en kennen zij hun ouders?</li></ul>
+<p>Heb op elk punt een antwoord voordat je het vraagt.</p></section>
+<section><h2>Stap voor stap</h2>
+<ol class="steps"><li><b>Kies een huis waar 16+ is bevestigd.</b> Laat zien dat de verhuurder akkoord is met jullie groep. Op Vriendenvilla staan alleen zulke huizen.</li>
+<li><b>Maak een begroting.</b> Reis, huis, eten, uitgaan. De pagina's over <a href="../albufeira/">Albufeira</a>, <a href="../lloret-de-mar/">Lloret de Mar</a> en <a href="../chersonissos/">Chersonissos</a> geven per bestemming een indicatie.</li>
+<li><b>Laat zien hoe de regels zijn.</b> Bijvoorbeeld dat alcohol in alle drie de landen pas vanaf 18 mag: zie <a href="../uitgaan-met-16-of-17/">uitgaan met 16 of 17</a>.</li>
+<li><b>Stel zelf afspraken voor</b> (zie hieronder), in plaats van te wachten tot je ouders ze opleggen.</li>
+<li><b>Laat de ouders van de groep elkaar spreken,</b> bijvoorbeeld in een eigen groepsapp.</li></ol></section>
+<section><h2>Afspraken waar ouders vaak om vragen</h2>
+<ul class="tips"><li>Elke dag even een berichtje of belletje op een vaste tijd.</li>
+<li>Je locatie delen met je ouders zolang je weg bent.</li>
+<li>Nooit alleen terug naar huis; altijd met z'n tweeën of meer.</li>
+<li>Een tijd waarop jullie 's nachts thuis zijn, of in elk geval een berichtje als jullie thuis zijn.</li>
+<li>Een vast bedrag aan geld per dag, en wie wat betaalt.</li>
+<li>Wat jullie doen als iemand ziek wordt of iets kwijtraakt: zorgpas, reisverzekering en 112.</li></ul></section>
+<section><h2>Twijfelen ze nog?</h2>
+<p>Dan is een reis met reisleiding misschien een tussenstap. Vergelijk het in <a href="../jongerenreis-of-zelf-villa-huren/">jongerenreis of zelf een villa huren</a>. Of stel voor dat er een ouder in de buurt verblijft, bijvoorbeeld in hetzelfde dorp.</p></section>
+${faq([['Vanaf welke leeftijd mag je zonder ouders op vakantie?', 'Er is geen vaste leeftijd in de wet. Met 16 of 17 kan het, met toestemming van je ouders en een huis waar de verhuurder een groep onder de 18 toelaat.'], ['Moeten mijn ouders iets tekenen?', 'Ja, het is slim om het toestemmingsformulier van de Rijksoverheid te laten invullen. Voor Portugal en Griekenland heb je het echt nodig.']])}
+${cta}`,
+  faq: [['Vanaf welke leeftijd mag je zonder ouders op vakantie?', 'Er is geen vaste leeftijd in de wet. Met 16 of 17 kan het, met toestemming van je ouders en een huis waar de verhuurder een groep onder de 18 toelaat.'], ['Moeten mijn ouders iets tekenen?', 'Ja, het is slim om het toestemmingsformulier van de Rijksoverheid te laten invullen. Voor Portugal en Griekenland heb je het echt nodig.']],
+},
+);
+
 module.exports = { ARTIKELEN };
