@@ -22,8 +22,6 @@ Vaste structuur: **land → stad → onderwerp → item**. Elke nieuwe pagina ko
 /<land>/<stad>/huizen/                   alle huizen in die stad
 /<land>/<stad>/huizen/<huis>/            één huis (pagina per huis)
 /<land>/<stad>/met-reisleiding/          Summerbash-huizen in die stad (alleen een lijst, geen pagina per huis)
-/<land>/<stad>/kosten/                   wat kost een week
-/<land>/<stad>/vervoer/                  vliegveld, taxi, bus
 /gidsen/<onderwerp>/                     algemene gidsen die voor elk land gelden
 /over/<pagina>/                          over de site (bijv. zo-checken-wij)
 ```
