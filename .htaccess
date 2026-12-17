@@ -36,7 +36,6 @@ RewriteRule ^spanje/?$ /spanje/lloret-de-mar/ [R=302,L]
 RewriteRule ^spanje/lloret-de-mar/huizen/?$ /#lloret [R=302,L,NE,QSD]
 RewriteRule ^griekenland/?$ /griekenland/chersonissos/ [R=302,L]
 RewriteRule ^griekenland/chersonissos/huizen/?$ /#chersonissos [R=302,L,NE,QSD]
-RewriteRule ^gidsen/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=302,L]
 RewriteRule ^over/?$ /over/zo-checken-wij/ [R=302,L]
 # EINDE doorverwijzingen
 

@@ -30,7 +30,7 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const CSS = `:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#0b1620);--ink:light-dark(#0f1d2b,#eaf1f8);--soft:light-dark(#566575,#a3b3c4);--card:light-dark(#ffffff,#132434);--line:light-dark(#e6dccb,#22364a);--sea:#0b6fb8;--deep:#073b5c;--coral:#ff5d3a;--sun:#ffc94a;--tint:light-dark(#f4f7fa,#1a2d40)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 a{color:inherit}
 .wrap{max-width:900px;margin:0 auto;padding-inline:max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff}
@@ -355,10 +355,20 @@ for (const d of ['huis', 'albufeira', 'lloret-de-mar', 'chersonissos', 'vakantie
 // GEO-pagina's: gids + methode (eigen cijfers uit Gmail, geteld op 16 december 2026)
 const STATS = { gevraagd: 79, antwoorden: 33, ja: 13, tot: '16 december 2026' };
 const PUBLISHED = '2026-12-10';
+// Gidsartikelen staan in tools/artikelen.js; ze komen onder /gidsen/<slug>/ (zie opbouw in CLAUDE.md)
+const { ARTIKELEN } = require('./artikelen.js');
+const GPATH = slug => slug === 'zo-checken-wij' ? 'over/zo-checken-wij' : 'gidsen/' + slug;
+// "Lees ook": elk artikel linkt naar minstens 3 andere gidsen (afspraak met Hugo, regel 8 in CLAUDE.md)
+const ALLG = [{ slug: 'vakantiehuis-huren-16-jaar', h1: 'Vakantiehuis huren zonder 18-plusser: zo werkt het' }, ...ARTIKELEN.map(a => ({ slug: a.slug, h1: a.h1 })), { slug: 'zo-checken-wij', h1: 'Zo checken wij de huizen' }];
+const leesOok = slug => { const i = ALLG.findIndex(g => g.slug === slug), n = ALLG.length; const pick = [1, 2, 3].map(k => ALLG[(i + k) % n]).filter(g => g.slug !== slug);
+  return `<section class="leesook"><h2>Lees ook</h2><ul class="tips">${pick.map(g => `<li><a href="@@${GPATH(g.slug)}/">${esc(g.h1)}</a></li>`).join('')}<li><a href="@@gidsen/">Alle gidsen</a></li></ul></section>`; };
+// Korte paden in teksten ("../borg-vakantiehuis/", "../albufeira/") omzetten naar de echte opbouw
+const MOVE = Object.assign({ 'zo-checken-wij': 'over/zo-checken-wij', 'vakantiehuis-huren-16-jaar': 'gidsen/vakantiehuis-huren-16-jaar', 'gidsen': 'gidsen' },
+  Object.fromEntries(ARTIKELEN.map(a => [a.slug, 'gidsen/' + a.slug])), Object.fromEntries(Object.keys(DEST).map(k => [SLUG[k], CITY(k).slice(0, -1)])));
 const simplePage = ({ slug, title, desc, h1, lead, body, ld, pub }) => {
   const url = SITE + slug + '/', R = UP(slug + '/');
   // links in de tekst: oude korte paden omzetten naar de opbouw
-  body = body.replace(/"\.\.\/zo-checken-wij\//g, '"@@over/zo-checken-wij/').replace(/"\.\.\/vakantiehuis-huren-16-jaar\//g, '"@@gidsen/vakantiehuis-huren-16-jaar/').replace(/"\.\.\//g, '"@@').replace(/"@@/g, '"' + R);
+  body = body.replace(/"\.\.\/([a-z0-9-]+)\//g, (m, x) => MOVE[x] ? `"@@${MOVE[x]}/` : m).replace(/"\.\.\//g, '"@@').replace(/"@@/g, '"' + R);
   const graph = [{ '@type':'WebPage', '@id':url, url, name:title, description:desc, inLanguage:'nl-NL', datePublished:pub, dateModified:UPDATED_ISO, isPartOf:{ '@id':SITE+'#website' }, publisher:{ '@id':SITE+'#org' } },
     { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:'Vriendenvilla', item:SITE }, { '@type':'ListItem', position:2, name:h1, item:url } ] }, ...(ld || [])];
   const html = `<!DOCTYPE html>
@@ -389,6 +399,7 @@ ${FONTS(R)}
 <style>${CSS}
 ${COOKIE_CSS}
 .cmp td{white-space:normal!important;vertical-align:top;text-align:left!important;font:400 15px/1.5 Inter,sans-serif}.cmp td:first-child{width:46%;padding-right:12px}@media(max-width:600px){.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{display:block;width:auto!important;border:0;padding:2px 0}}
+.dgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.dcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}.dcard b{font:800 20px "Plus Jakarta Sans",sans-serif}.dcard .dl{font-size:13px;color:var(--soft)}.dcard dl{display:grid;gap:4px;margin:4px 0}.dcard dt{font-size:12px;color:var(--soft)}.dcard dd{margin:0;font-weight:700;font-size:15px}.dcard .more{margin-top:auto;font-weight:700;color:var(--sea)}
 .steps{padding-left:22px}.steps li{margin:0 0 10px}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif}.stat span{font-size:14px;color:var(--soft)}</style>
 </head>
@@ -403,7 +414,7 @@ ${COOKIE_CSS}
 ${body}
 <p class="meta">Gepubliceerd: ${(([y,m,d])=>`${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]} ${y}`)(pub.split('-'))} · Laatst bijgewerkt: ${UPDATED}.</p>
 </main>
-<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="${R}">Naar de homepage</a> · <a href="${R}gidsen/vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="${R}over/zo-checken-wij/">Zo checken wij</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a></div></footer>
+<footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="${R}">Naar de homepage</a> · <a href="${R}gidsen/vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="${R}over/zo-checken-wij/">Zo checken wij</a> · <a href="${R}gidsen/">Alle gidsen</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a></div></footer>
 ${COOKIE_HTML(R)}
 </body>
 </html>
@@ -447,7 +458,7 @@ const gidsUrl = simplePage({
 <p>Lees <a href="../zo-checken-wij/">hoe wij de huizen checken</a>.</p></section>
 <section><h2>Veelgestelde vragen</h2>
 ${GIDS_FAQ.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>
-<div class="book"><h2>Huizen waar 16+ mag</h2><p>Bekijk de huizen in Albufeira, Lloret de Mar en Chersonissos waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a></div>`,
+<div class="book"><h2>Huizen waar 16+ mag</h2><p>Bekijk de huizen in Albufeira, Lloret de Mar en Chersonissos waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a></div>` + leesOok('vakantiehuis-huren-16-jaar'),
   ld:[{ '@type':'FAQPage', mainEntity:GIDS_FAQ.map(([q,a])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]
 });
 const checkUrl = simplePage({
@@ -470,7 +481,7 @@ const checkUrl = simplePage({
 <p>Stand op ${STATS.tot}. Een antwoord van een verhuurder geldt voor dat moment: huisregels kunnen veranderen. Vraag het daarom vóór het boeken zelf nog een keer na.</p></section>
 <section><h2>Wat Vriendenvilla niet doet</h2>
 <ul class="tips"><li>We verzinnen geen reviews of ervaringen.</li><li>We zetten geen huizen op de site waarvan de verhuurder niet duidelijk ja heeft gezegd.</li><li>Je boekt niet bij ons, maar rechtstreeks bij de aanbieder.</li></ul></section>
-<div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je zonder 18-plusser</a></div>`
+<div class="book"><h2>Bekijk de huizen</h2><p>Alle huizen waar de verhuurder groepen vanaf 16 jaar heeft bevestigd.</p><a class="cta" href="../#alle-huizen">Bekijk alle huizen</a> <a class="cta" style="background:var(--sea)" href="../vakantiehuis-huren-16-jaar/">Zo boek je zonder 18-plusser</a></div>` + leesOok('zo-checken-wij')
 });
 
 // 301-doorverwijzingen van oude adressen (verhuizing 16 december 2026) en tijdelijke (302) doorverwijzingen
@@ -485,7 +496,6 @@ const checkUrl = simplePage({
   r.push('RewriteRule ^zo-checken-wij/?$ /over/zo-checken-wij/ [R=301,L]');
   r.push('# tijdelijk (302) tot deze pagina\'s bestaan');
   for (const k of Object.keys(DEST)) { r.push(`RewriteRule ^${LAND[k]}/?$ /${CITY(k)} [R=302,L]`); r.push(`RewriteRule ^${CITY(k)}huizen/?$ /#${k} [R=302,L,NE,QSD]`); }
-  r.push('RewriteRule ^gidsen/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=302,L]');
   r.push('RewriteRule ^over/?$ /over/zo-checken-wij/ [R=302,L]');
   const f = path.join(ROOT, '.htaccess');
   let ht = fs.readFileSync(f, 'utf8');
@@ -494,8 +504,24 @@ const checkUrl = simplePage({
   else ht = ht.replace('# 3. Eigen pagina als iets niet bestaat', blk + '\n\n# 3. Eigen pagina als iets niet bestaat');
   fs.writeFileSync(f, ht);
 }
+
+// Gidsartikelen + overzichtspagina /gidsen/ (tips per bestemming + alle artikelen)
+const artUrls = ARTIKELEN.map(a => ({ url: simplePage({ slug: 'gidsen/' + a.slug, pub: '2026-12-17', title: a.title, desc: a.desc, h1: a.h1, lead: a.lead, body: a.body + leesOok(a.slug),
+  ld: a.faq ? [{ '@type':'FAQPage', mainEntity: a.faq.map(([q, x]) => ({ '@type':'Question', name: q, acceptedAnswer: { '@type':'Answer', text: x } })) }] : [] }), a }));
+const GIDSEN = [{ url: gidsUrl, h1: 'Vakantiehuis huren zonder 18-plusser: zo werkt het', desc: 'Wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.' },
+  ...artUrls.map(({ url, a }) => ({ url, h1: a.h1, desc: a.desc })),
+  { url: checkUrl, h1: 'Zo checken wij de huizen', desc: 'Onze methode en cijfers.' }];
+const gidsenUrl = simplePage({ slug: 'gidsen', pub: '2026-12-17',
+  title: 'Gidsen en tips: vakantie met vrienden 16+ | Vriendenvilla',
+  desc: 'Tips per bestemming (Albufeira, Lloret, Kreta) en gidsen over boeken zonder 18-plusser, toestemmingsformulier, borg, uitgaan en eindexamenreis.',
+  h1: 'Gidsen en tips voor je vakantie met vrienden',
+  lead: 'Alles wat je moet weten als je met vrienden van 16 of 17 jaar op vakantie gaat, op één plek.',
+  body: `<section><h2>Tips per bestemming</h2><p>Wat een week kost, waar Nederlanders uitgaan, waar je het best slaapt en hoe je overal komt.</p>
+<div class="dgrid">${Object.entries(DEST).map(([k, D]) => `<a class="dcard" href="@@${CITY(k)}"><b>${D.name}</b><span class="dl">${esc(D.land)}</span><span>${esc(GUIDE[k].intro)}</span><dl>${GUIDE[k].quick.slice(0, 2).map(([x, y]) => `<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl><span class="more">Alle tips over ${D.name} &rarr;</span></a>`).join('')}</div></section>
+<section><h2>Artikelen</h2><ul class="hlist">${GIDSEN.map(g => `<li><a href="${g.url.replace(SITE, '@@')}">${esc(g.h1)}</a><span>${esc(g.desc)}</span></li>`).join('')}</ul></section>`,
+  ld: [{ '@type':'ItemList', itemListElement: GIDSEN.map((g, i) => ({ '@type':'ListItem', position: i + 1, url: g.url, name: g.h1 })) }] });
 const homeIndexable = !/name="robots" content="noindex/.test(src);
-const urls = [...(homeIndexable ? [SITE] : []), gidsUrl, checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
+const urls = [...(homeIndexable ? [SITE] : []), gidsenUrl, gidsUrl, ...artUrls.map(x => x.url), checkUrl, ...pages.map(p => p.url), ...housePages.map(p => p.url)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${u}</loc><lastmod>${UPDATED_ISO}</lastmod></url>`).join('\n')}
@@ -522,6 +548,9 @@ Belangrijk:
 - [Vakantiehuis huren zonder 18-plusser: zo werkt het](${gidsUrl}): wie boekt, welke manieren werken, stappenplan en veelgestelde vragen.
 - [Zo checken wij de huizen](${checkUrl}): methode en cijfers (${STATS.gevraagd} vragen aan verhuurders, ${STATS.antwoorden} antwoorden, ${STATS.ja} keer duidelijk ja, stand ${STATS.tot}).
 
+${artUrls.map(({url,a}) => `- [${a.h1}](${url}): ${a.desc}`).join('\n')}
+- [Alle gidsen en tips](${gidsenUrl})
+
 ## Bestemmingen
 ${pages.map(p => `- [Vakantie met vrienden in ${p.D.name}](${p.url}): ${p.T.kosten.answer}`).join('\n')}
 
@@ -532,3 +561,17 @@ ${housePages.map(({url,h,D}) => `- [${h.name}](${url}): ${h.type} in ${D.name}; 
 - [Homepage met vakantiehuizen](${SITE}): zoeken op oudste in de groep, groepsgrootte en loopminuten naar de Strip.
 `);
 console.log('gebouwd:', pages.map(p => p.url).join(', '), '| huispagina\'s:', housePages.length, '| sitemap-urls:', urls.length);
+
+// Controle (afspraak met Hugo, regel 8): elk gidsartikel linkt naar minstens 1 ander artikel en krijgt er minstens 1 binnen.
+{
+  const paths = ALLG.map(g => GPATH(g.slug) + '/'), inc = Object.fromEntries(paths.map(x => [x, 0])), fout = [];
+  for (const p of paths) {
+    const h = fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8'), main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+    const outs = new Set([...main.matchAll(/href="([^"#]+)"/g)].map(m => path.relative(ROOT, path.resolve(ROOT, p, m[1])) + '/').filter(x => x !== p && paths.includes(x)));
+    if (!outs.size) fout.push(`${p} linkt naar geen enkel ander artikel`);
+    outs.forEach(x => inc[x]++);
+  }
+  for (const [p, n] of Object.entries(inc)) if (!n) fout.push(`${p} krijgt van geen enkel artikel een link`);
+  if (fout.length) { console.error('LET OP, interne links:\n- ' + fout.join('\n- ')); process.exitCode = 1; }
+  else console.log(`interne links ok: ${paths.length} artikelen linken allemaal naar elkaar`);
+}
