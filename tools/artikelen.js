@@ -535,4 +535,108 @@ ${cta}`,
 },
 );
 
+// ---- Ronde 4 (21 december 2026): wat te doen, slapen, periode, bus, veilig. Feiten = bestemmingspagina's (GUIDE in index.html) ----
+const SCHOOL = 'https://www.rijksoverheid.nl/onderwerpen/schoolvakanties/overzicht-schoolvakanties-per-schooljaar';
+const doeArt = (slug, stad, pad, title, desc, lead, secties, fq) => ({ slug, pub: '2026-12-21', title, desc,
+  h1: `Wat te doen in ${stad} met vrienden: de leukste dingen`, lead,
+  body: secties + `\n<section><h2>Meer over ${stad}</h2><p>Waar je uitgaat, slaapt en wat een week kost, lees je op de pagina over <a href="../${pad}/">${stad}</a> en in <a href="../uitgaan-${pad}/">uitgaan in ${stad}</a>. Wat een week kost: <a href="../kosten-vakantie-met-vrienden/">kosten per bestemming</a>.</p></section>\n${faq(fq)}\n${ctaStad(stad, pad)}`, faq: fq });
+ARTIKELEN.push(
+doeArt('wat-te-doen-albufeira', 'Albufeira', 'albufeira',
+  'Wat te doen in Albufeira met vrienden | Vriendenvilla',
+  'Wat te doen in Albufeira met vrienden? Stranden, de boottocht naar Benagil, waterparken, watersport en avondtips voor 16- en 17-jarigen.',
+  'Kort antwoord: in Albufeira ga je overdag naar Praia da Oura of Praia da Falésia, maak je een boottocht naar de grotten van Benagil en ga je naar een waterpark of Zoomarine. \'s Avonds is de Strip het centrum van alles.',
+  `<section><h2>Stranden</h2><ul class="tips"><li><b>Praia da Oura:</b> het drukke, gezellige strand onder aan de Strip. Hier zijn de meeste jongeren.</li><li><b>Praia dos Pescadores:</b> het grote stadsstrand bij de Oude Stad.</li><li><b>Praia da Falésia:</b> kilometers strand onder rode kliffen, even buiten de stad. Mooi voor foto's.</li></ul></section>
+<section><h2>Op het water</h2><ul class="tips"><li><b>Boottocht naar Benagil:</b> de bekende grotten in de kliffen. Je vertrekt vanaf de jachthaven.</li><li><b>Jetski en parasailing:</b> te huur bij de grote stranden. Check vooraf de minimumleeftijd.</li></ul></section>
+<section><h2>Waterparken en Zoomarine</h2><p>Rond Albufeira liggen meerdere grote waterparken en Zoomarine. Ideaal voor een dag met de hele groep; koop je tickets online, dat is vaak goedkoper.</p></section>
+<section><h2>'s Avonds</h2><ul class="tips"><li>Begin bij de feestcafés aan het begin van de Strip, waar Nederlanders samenkomen.</li><li>Eet in de Oude Stad en loop daarna over het plein bij het strand.</li><li>Kook een avond samen in jullie villa; dat is gezellig en scheelt geld.</li></ul></section>
+<section><h2>Handige tips</h2><ul class="tips"><li>Drink niet op straat en loop niet in zwemkleding door de stad: dat kost in Albufeira € 300 – 1.500 boete.</li><li>Uber en Bolt werken; een rit van de Strip naar de Oude Stad kost ongeveer € 4 – 10.</li><li>Smeer je goed in: de zon in de Algarve is sterker dan je denkt.</li></ul></section>`,
+  [['Wat is het leukste strand in Albufeira voor jongeren?', 'Praia da Oura, onder aan de Strip. Daar zijn de meeste jongeren en het is vlak bij de uitgaansstraat.'], ['Wat kun je overdag doen in Albufeira?', 'Naar het strand, een boottocht naar de grotten van Benagil, een waterpark of Zoomarine, of jetskiën en parasailen.']]),
+doeArt('wat-te-doen-lloret-de-mar', 'Lloret de Mar', 'lloret-de-mar',
+  'Wat te doen in Lloret de Mar met vrienden | Vriendenvilla',
+  'Wat te doen in Lloret de Mar met vrienden? Stranden, waterpark Water World, dagtrips naar Tossa de Mar en Barcelona en avondtips voor 16- en 17-jarigen.',
+  'Kort antwoord: in Lloret de Mar ga je overdag naar Platja de Lloret of de baai Santa Cristina, naar waterpark Water World of op dagtrip naar Tossa de Mar of Barcelona. \'s Avonds loop je zo de uitgaansstraat in.',
+  `<section><h2>Stranden en baaien</h2><ul class="tips"><li><b>Platja de Lloret:</b> het grote stadsstrand vlak bij de uitgaansstraat.</li><li><b>Platja de Fenals:</b> iets rustiger, met watersport.</li><li><b>Santa Cristina:</b> een mooie baai met bos eromheen.</li><li><b>Camí de Ronda:</b> wandelpad langs baaien en kliffen, mooi voor een ochtend.</li></ul></section>
+<section><h2>Water World</h2><p>Het grote waterpark ligt in Lloret zelf. Een vaste favoriet voor een dag met de hele groep.</p></section>
+<section><h2>Dagtrips</h2><ul class="tips"><li><b>Tossa de Mar:</b> oud stadje met een kasteelmuur, met de boot of de bus.</li><li><b>Barcelona:</b> ruim een uur met de bus. Leuk voor winkelen en het stadsstrand.</li></ul></section>
+<section><h2>'s Avonds</h2><ul class="tips"><li>Spreek af op de boulevard bij het hoofdstrand, bij de kerk Sant Romà of bij Moef Gaga.</li><li>Loop de uitgaansstraat in: in Catalonië mag je vanaf 16 een discotheek in, elke club bepaalt zelf zijn deurbeleid.</li><li>Poolparty Sanddance overdag is een bekende afsluiter van de week.</li></ul></section>
+<section><h2>Handige tips</h2><ul class="tips"><li>Let op zakkenrollers in de drukte en betaal nooit vooraf aan promoters op straat.</li><li>Ontbijt in jullie huis en doe boodschappen in de supermarkt: dat scheelt veel geld.</li><li>Neem een powerbank mee voor de lange avonden.</li></ul></section>`,
+  [['Wat kun je overdag doen in Lloret de Mar?', 'Naar het strand of de baai Santa Cristina, naar waterpark Water World, of op dagtrip naar Tossa de Mar of Barcelona.'], ['Hoe ver is Barcelona van Lloret de Mar?', 'Met de bus ben je er in ruim een uur.']]),
+doeArt('wat-te-doen-chersonissos', 'Chersonissos', 'chersonissos',
+  'Wat te doen in Chersonissos met vrienden | Vriendenvilla',
+  'Wat te doen in Chersonissos met vrienden? Star Beach, waterparken, de boottocht naar Spinalonga, Knossos en avondtips voor 16- en 17-jarigen.',
+  'Kort antwoord: in Chersonissos ga je overdag naar Star Beach of de baai Sarandaris, naar een van de waterparken, op boottocht naar Spinalonga of naar het paleis van Knossos. \'s Avonds loop je over de boulevard en de Strip langs de zee.',
+  `<section><h2>Stranden</h2><ul class="tips"><li><b>Star Beach:</b> bij de Strip, met watersport en een klein waterpark. Hier is overdag het feest.</li><li><b>Sarandaris:</b> kleine baai met helder water.</li><li><b>Anissaras:</b> rustigere stranden ten westen van de stad.</li></ul></section>
+<section><h2>Waterparken</h2><p>Rond Chersonissos liggen meerdere waterparken. Perfect voor een dag met de groep, zeker op de heetste dagen.</p></section>
+<section><h2>Uitstapjes</h2><ul class="tips"><li><b>Spinalonga:</b> boottocht naar een eilandje met een oud fort.</li><li><b>Knossos:</b> het beroemde paleis van de Minoërs, bij Heraklion.</li><li><b>Malia:</b> ± 30 minuten verderop, met de streekbus goedkoop te bereiken.</li></ul></section>
+<section><h2>'s Avonds</h2><ul class="tips"><li>Spreek af bij de haven of in 't Hof van Holland, de Hollandse kroeg.</li><li>Eet een gyros: lekker en een stuk goedkoper dan een restaurant.</li><li>Ga naar de bergdorpjes Koutouloufari en Piskopiano voor het uitzicht.</li></ul></section>
+<section><h2>Handige tips</h2><ul class="tips"><li>Het is in de zomer erg heet: drink veel water.</li><li>Voor quads en scooters heb je een rijbewijs nodig; onder de 18 kan het meestal niet.</li><li>Uber werkt niet op Kreta; gebruik Bolt of FREENOW.</li></ul></section>`,
+  [['Wat kun je overdag doen in Chersonissos?', 'Naar Star Beach of Sarandaris, naar een waterpark, op boottocht naar Spinalonga of naar het paleis van Knossos.'], ['Kun je met 16 een quad huren op Kreta?', 'Meestal niet: voor quads en scooters heb je een rijbewijs nodig.']]),
+{
+  slug: 'waar-slapen-albufeira-lloret-chersonissos', pub: '2026-12-21',
+  title: 'Beste wijk: Albufeira, Lloret en Kreta | Vriendenvilla',
+  desc: 'In welke wijk slaap je het best in Albufeira, Lloret de Mar of Chersonissos? Dicht bij de Strip, bij het strand of juist rustig: de wijken per bestemming.',
+  h1: 'Waar slaap je het best in Albufeira, Lloret de Mar en Chersonissos?',
+  lead: 'Kort antwoord: in Albufeira slaap je het best in Montechoro of Oura, in Lloret de Mar in het centrum, en in Chersonissos bij de haven. Dan loop je naar de Strip en het strand, en hoef je \'s nachts geen taxi te zoeken.',
+  body: `<section><h2>Albufeira</h2><ul class="tips"><li><b>Montechoro:</b> op of naast de Strip. De beste keus als je wilt uitgaan.</li><li><b>Oura:</b> onder aan de Strip en vlak bij Praia da Oura, 5 – 10 minuten lopen.</li><li><b>Areias de São João:</b> tussen de Strip en de Oude Stad, 15 – 20 minuten lopen.</li><li><b>Oude Stad:</b> gezellig en dicht bij zee, maar naar de Strip neem je een taxi.</li></ul></section>
+<section><h2>Lloret de Mar</h2><ul class="tips"><li><b>Centrum:</b> clubs, strand en supermarkt op loopafstand. De beste keus.</li><li><b>Fenals:</b> rustiger strandwijk, 10 – 15 minuten lopen naar de clubs.</li><li><b>Heuvels rond de stad:</b> villa's met zwembad, maar naar de uitgaansstraat neem je elke avond een taxi.</li></ul></section>
+<section><h2>Chersonissos</h2><ul class="tips"><li><b>Centrum en haven:</b> op of vlak bij de Strip en Star Beach. De beste keus als je wilt uitgaan.</li><li><b>Anissaras:</b> rustiger, veel appartementen met zwembad; naar de Strip neem je een taxi.</li><li><b>Koutouloufari en Piskopiano:</b> bergdorpjes met mooi uitzicht, maar een flink stuk bergop lopen.</li></ul></section>
+<section><h2>Villa met zwembad of dicht bij de Strip?</h2><p>Een villa met eigen zwembad is overdag het leukst, maar ligt vaak iets verder weg. Spreek dan vooraf af hoe jullie 's nachts samen terugkomen, en reken de taxi's mee in jullie <a href="../kosten-vakantie-met-vrienden/">budget</a>. Hoe je van het vliegveld bij je huis komt, lees je in <a href="../vliegveld-naar-je-vakantiehuis/">van het vliegveld naar je vakantiehuis</a>.</p></section>
+${faq([['Waar slaap je het best in Albufeira?', 'In Montechoro of Oura: dan loop je in een paar minuten naar de Strip en Praia da Oura.'], ['Waar slaap je het best in Lloret de Mar?', 'In het centrum, want daar liggen clubs, strand en supermarkt op loopafstand.'], ['Waar slaap je het best in Chersonissos?', 'In het centrum bij de haven, vlak bij de Strip en Star Beach.']])}
+${cta}`,
+  faq: [['Waar slaap je het best in Albufeira?', 'In Montechoro of Oura: dan loop je in een paar minuten naar de Strip en Praia da Oura.'], ['Waar slaap je het best in Lloret de Mar?', 'In het centrum, want daar liggen clubs, strand en supermarkt op loopafstand.'], ['Waar slaap je het best in Chersonissos?', 'In het centrum bij de haven, vlak bij de Strip en Star Beach.']],
+},
+{
+  slug: 'beste-periode-vakantie-met-vrienden', pub: '2026-12-21',
+  title: 'Beste maand: Albufeira, Lloret of Kreta | Vriendenvilla',
+  desc: 'De beste maand voor een vakantie met vrienden in Albufeira, Lloret de Mar of Chersonissos: weer, drukte en prijzen van mei tot en met oktober.',
+  h1: 'Wanneer ga je? De beste periode voor Albufeira, Lloret en Chersonissos',
+  lead: 'Kort antwoord: juli en augustus zijn het drukst, het warmst en het gezelligst, maar ook het duurst. Juni en begin september zijn vaak goedkoper en nog lekker warm. In mei en oktober is het rustiger en kan het water nog fris zijn.',
+  body: `<section><h2>Per periode</h2><table class="cmp"><thead><tr><th></th><th>Hoe is het?</th></tr></thead><tbody>
+<tr><td>Mei</td><td>Rustig en aangenaam warm; de zee is nog fris. Veel uitgaansplekken draaien nog niet op volle toeren.</td></tr>
+<tr><td>Juni</td><td>Warm en minder druk dan in de zomervakantie. Populair voor eindexamenreizen, vaak goedkoper.</td></tr>
+<tr><td>Juli en augustus</td><td>Hoogseizoen: het warmst, het drukst en de meeste feesten, maar ook de hoogste prijzen.</td></tr>
+<tr><td>September</td><td>Nog warm, de zee is op zijn warmst en het is minder druk. Vaak goedkoper.</td></tr>
+<tr><td>Oktober</td><td>Rustiger en vaak nog zonnig, vooral op Kreta. Een deel van de clubs is dicht.</td></tr></tbody></table></section>
+<section><h2>Per bestemming</h2><ul class="tips"><li><b>Albufeira:</b> zonnig van mei tot oktober. De Atlantische zee blijft fris, ± 20 – 22 °C in de zomer.</li><li><b>Lloret de Mar:</b> het hoogseizoen is juli en augustus; de zee is dan ± 23 – 24 °C.</li><li><b>Chersonissos:</b> het warmst van de drie, met de warmste zee (± 25 – 26 °C). Ook in september en oktober vaak nog strandweer.</li></ul>
+<p>Twijfel je nog tussen de drie? Lees <a href="../albufeira-lloret-of-chersonissos/">Albufeira, Lloret de Mar of Chersonissos</a>.</p></section>
+<section><h2>Na je examen of in de zomervakantie</h2><p>De centrale examens zijn meestal in mei, de uitslag volgt in juni; veel eindexamengroepen gaan direct daarna. De zomervakantie verschilt per regio. Check de data van jouw regio bij de ${L(SCHOOL, 'Rijksoverheid')}. Meer tips staan in <a href="../eindexamenreis/">eindexamenreis</a>.</p></section>
+<section><h2>Boek op tijd</h2><p>Grote groepshuizen voor juni, juli en augustus zijn snel vol. Hoe eerder jullie boeken, hoe meer keus en vaak hoe goedkoper. Wat een week kost, staat in <a href="../kosten-vakantie-met-vrienden/">kosten per bestemming</a>.</p></section>
+${faq([['Wat is de beste maand voor Albufeira?', 'Juli en augustus voor de meeste drukte en feesten; juni en begin september als je het goedkoper en rustiger wilt.'], ['Is het in oktober nog warm op Kreta?', 'Vaak wel. Chersonissos is van de drie bestemmingen het warmst en heeft ook in het najaar nog vaak strandweer.']])}
+${cta}`,
+  faq: [['Wat is de beste maand voor Albufeira?', 'Juli en augustus voor de meeste drukte en feesten; juni en begin september als je het goedkoper en rustiger wilt.'], ['Is het in oktober nog warm op Kreta?', 'Vaak wel. Chersonissos is van de drie bestemmingen het warmst en heeft ook in het najaar nog vaak strandweer.']],
+},
+{
+  slug: 'busreis-lloret-de-mar', pub: '2026-12-21',
+  title: 'Met de bus naar Lloret de Mar: tips | Vriendenvilla',
+  desc: 'Met de bus naar Lloret de Mar? Waarom het vaak het goedkoopst is, hoe lang je onderweg bent, wat je meeneemt en hoe je in Lloret bij je huis komt.',
+  h1: 'Met de bus naar Lloret de Mar: zo doe je het',
+  lead: 'Kort antwoord: met de bus naar Lloret de Mar is vaak de goedkoopste manier om er te komen. Reken op een lange nacht in de bus: je bent ongeveer een dag onderweg. Neem eten, drinken, een powerbank en een kussen mee.',
+  body: `<section><h2>Waarom de bus?</h2><ul class="tips"><li><b>Goedkoop:</b> de reis kost vaak minder dan vliegen, zeker in de zomervakantie.</li><li><b>Geen vliegveld:</b> je stapt in Nederland in en komt in Lloret aan, zonder transfer vanaf Girona of Barcelona.</li><li><b>Meer bagage:</b> in de bus mag je vaak meer meenemen dan met een goedkope vlucht.</li></ul></section>
+<section><h2>Hoe lang ben je onderweg?</h2><p>Lloret de Mar ligt ruim 1.300 km van Nederland. Met pauzes ben je ongeveer een dag onderweg, en je rijdt meestal 's nachts. Vliegen naar Girona of Barcelona duurt ± 2 uur, plus de reis naar Lloret: zie <a href="../vliegveld-naar-je-vakantiehuis/">van het vliegveld naar je vakantiehuis</a>.</p></section>
+<section><h2>Wat neem je mee in de bus?</h2><ul class="tips"><li>Je ID of paspoort en het <a href="../toestemmingsformulier-ouders-vakantie/">toestemmingsformulier van je ouders</a>.</li><li>Eten en drinken voor onderweg.</li><li>Een powerbank, oordopjes en een nekkussen.</li><li>Een trui of vest: in de bus kan de airco koud zijn.</li></ul>
+<p>De hele lijst staat in de <a href="../paklijst-jongerenvakantie/">paklijst</a>.</p></section>
+<section><h2>Aangekomen in Lloret</h2><p>In het centrum van Lloret loop je overal heen. Uber is er meestal niet; neem een taxi bij een standplaats. Ligt jullie huis in de heuvels, spreek dan met de verhuurder af hoe jullie er komen. Meer op de pagina over <a href="../lloret-de-mar/">Lloret de Mar</a>.</p></section>
+${faq([['Hoe lang duurt een busreis naar Lloret de Mar?', 'Ongeveer een dag, met pauzes. Je rijdt meestal \'s nachts.'], ['Is de bus goedkoper dan vliegen naar Lloret?', 'Vaak wel, zeker in de zomervakantie. Vergelijk altijd even de prijzen voor jullie datum.']])}
+${ctaStad('Lloret de Mar', 'lloret-de-mar')}`,
+  faq: [['Hoe lang duurt een busreis naar Lloret de Mar?', 'Ongeveer een dag, met pauzes. Je rijdt meestal \'s nachts.'], ['Is de bus goedkoper dan vliegen naar Lloret?', 'Vaak wel, zeker in de zomervakantie. Vergelijk altijd even de prijzen voor jullie datum.']],
+},
+{
+  slug: 'veilig-op-vakantie-met-vrienden', pub: '2026-12-21',
+  title: 'Veilig op vakantie met vrienden (16+): tips | Vriendenvilla',
+  desc: 'Veilig op vakantie met vrienden als je 16 of 17 bent: afspraken in de groep, veilig uitgaan, taxi\'s, je spullen en wat je doet als er iets gebeurt.',
+  h1: 'Veilig op vakantie met vrienden: de beste tips',
+  lead: 'Kort antwoord: maak vooraf afspraken in de groep, ga samen weg en kom samen terug, gebruik officiële taxi\'s of apps, houd je spullen dicht bij je en zet 112 in je telefoon. Dan heb je de vakantie van je leven, zonder gedoe.',
+  body: `<section><h2>Afspraken in de groep</h2><ul class="tips"><li>Maak een groepsapp en deel je locatie met elkaar.</li><li>Spreek een vaste plek en tijd af voor als iemands telefoon leeg is.</li><li>Ga samen weg en kom samen terug; laat niemand alleen naar huis gaan.</li></ul></section>
+<section><h2>Uitgaan</h2><ul class="tips"><li>Laat je drankje nooit alleen staan.</li><li>Neem je echte ID mee; elke club bepaalt zelf zijn deurbeleid.</li><li>Alcohol is in Portugal, Spanje en Griekenland vanaf 18.</li><li>Lees per bestemming: <a href="../uitgaan-albufeira/">Albufeira</a>, <a href="../uitgaan-lloret-de-mar/">Lloret de Mar</a> en <a href="../uitgaan-chersonissos/">Chersonissos</a>.</li></ul></section>
+<section><h2>Vervoer</h2><ul class="tips"><li>Gebruik officiële taxi's of een app: Uber en Bolt in Albufeira, Bolt en FREENOW op Kreta.</li><li>Bestel 's nachts op tijd een rit, want er staan vaak rijen.</li><li>Voor quads en scooters heb je een rijbewijs nodig; onder de 18 kan het meestal niet.</li></ul></section>
+<section><h2>Je spullen</h2><ul class="tips"><li>Houd telefoon en geld in een voorvak, zeker in de drukte bij de clubs.</li><li>Betaal nooit vooraf aan promoters op straat.</li><li>Neem een powerbank mee, zodat je telefoon het de hele avond doet.</li></ul></section>
+<section><h2>Zon en hitte</h2><ul class="tips"><li>Smeer je goed in, ook als het waait.</li><li>Drink veel water, zeker na een nacht uit.</li></ul></section>
+<section><h2>Regels ter plekke</h2><ul class="tips"><li>Drinken op straat kan een boete opleveren; in Albufeira ook in zwemkleding door de stad lopen (€ 300 – 1.500).</li><li>Houd je aan de huisregels en stilte-uren van jullie huis, anders ben je je <a href="../borg-vakantiehuis/">borg</a> kwijt.</li></ul></section>
+<section><h2>Als er iets gebeurt</h2><ul class="tips"><li>Bel 112: het noodnummer werkt in heel Europa.</li><li>Neem je zorgpas en de gegevens van je reisverzekering mee.</li><li>Laat je ouders weten waar je bent; zie ook <a href="../ouders-overtuigen-vakantie-met-vrienden/">afspraken met je ouders</a>.</li></ul></section>
+${faq([['Wat is het noodnummer in Spanje, Portugal en Griekenland?', '112. Dat nummer werkt in heel Europa.'], ['Hoe ga je veilig uit op vakantie?', 'Ga samen weg en kom samen terug, laat je drankje nooit alleen staan en gebruik officiële taxi\'s of een app.']])}
+${cta}`,
+  faq: [['Wat is het noodnummer in Spanje, Portugal en Griekenland?', '112. Dat nummer werkt in heel Europa.'], ['Hoe ga je veilig uit op vakantie?', 'Ga samen weg en kom samen terug, laat je drankje nooit alleen staan en gebruik officiële taxi\'s of een app.']],
+},
+);
+
 module.exports = { ARTIKELEN };

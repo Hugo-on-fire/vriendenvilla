@@ -53,7 +53,7 @@ nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px;max-width:124
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 .toc a{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:15px}
 
-.hlist{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.hlist li{background:var(--card);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}.hlist a{font-weight:700;color:inherit}.hlist span{font-size:14px;color:var(--soft)}
+.hlist{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.hlist li{background:var(--card);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}.hlist a{font-weight:700;color:var(--ink)}.hlist span{font-size:14px;color:var(--soft)}
 main section{padding-block:26px;border-bottom:1px solid var(--line)}
 main h2{font-size:clamp(22px,3vw,28px);margin-bottom:10px;scroll-margin-top:72px}
 .answer{font-size:17px;font-weight:600;margin:0 0 14px}
@@ -190,6 +190,7 @@ ${G.topics.map(section).join('\n')}
 <ul class="hlist">${HOUSES.filter(h=>h.d===k).map(h=>`<li><a href="${R}${HPATH(h)}">${esc(h.name)}</a><span>${esc([h.type, ...houseFacts(h)].join(' · '))}</span></li>`).join('')}</ul>
 <a class="cta" href="${R}#${k}">Bekijk huizen in ${D.name}</a></div>
 <p class="meta">Laatst bijgewerkt: ${UPDATED}. Prijzen en clubnamen zijn een indicatie op basis van reisgidsen en jongerenreisorganisaties; check ze altijd vóór je vertrek.</p>
+<section><h2>Gidsen over ${D.name}</h2><ul class="tips"><li><a href="${R}gidsen/uitgaan-${slug}/">Uitgaan in ${D.name} met 16 of 17</a></li><li><a href="${R}gidsen/wat-te-doen-${slug}/">Wat te doen in ${D.name} met vrienden</a></li><li><a href="${R}gidsen/waar-slapen-albufeira-lloret-chersonissos/">Waar slaap je het best?</a></li><li><a href="${R}gidsen/kosten-vakantie-met-vrienden/">Wat kost een week?</a></li><li><a href="${R}gidsen/vliegveld-naar-je-vakantiehuis/">Van het vliegveld naar je huis</a></li>${k==='lloret'?`<li><a href="${R}gidsen/busreis-lloret-de-mar/">Met de bus naar Lloret de Mar</a></li>`:''}<li><a href="${R}gidsen/albufeira-lloret-of-chersonissos/">Albufeira, Lloret of Chersonissos?</a></li></ul></section>
 ${SHARE(url, `Vakantie met vrienden in ${D.name} (16+): alle tips`, 'bestemming')}
 <p><b>Andere bestemmingen</b></p><div class="others">${others}</div>
 </main>
@@ -330,6 +331,7 @@ ${pic}
 <div class="acts"><a class="cta" href="${esc(h.url)}" target="_blank" rel="noopener sponsored">Bekijk op ${esc(h.via)} →</a><a class="cta wa" href="${esc(wa)}" target="_blank" rel="noopener">Deel met vrienden</a></div>
 <p class="meta">Meer foto's, prijzen per datum en de beschikbaarheid zie je op ${esc(h.via)}. Info samengevat uit openbare advertenties; laatst bijgewerkt: ${UPDATED}.</p>
 <p><b>Meer over ${D.name}</b>: <a href="${R}${CITY(h.d)}">wat een week kost, waar Nederlanders uitgaan en hoe je overal komt</a>.</p>
+<section><h2>Handig voor jullie reis</h2><ul class="tips"><li><a href="${R}gidsen/wat-te-doen-${SLUG[h.d]}/">Wat te doen in ${D.name} met vrienden</a></li><li><a href="${R}gidsen/uitgaan-${SLUG[h.d]}/">Uitgaan in ${D.name} met 16 of 17</a></li><li><a href="${R}gidsen/vliegveld-naar-je-vakantiehuis/">Van het vliegveld naar je huis</a></li><li><a href="${R}gidsen/toestemmingsformulier-ouders-vakantie/">Toestemmingsformulier van je ouders</a></li><li><a href="${R}gidsen/paklijst-jongerenvakantie/">Paklijst</a></li></ul></section>
 </main>
 <footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="${R}">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a></div></footer>
 ${COOKIE_HTML(R)}
