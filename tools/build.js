@@ -17,7 +17,7 @@ const HOUSES = (() => {
   const { H, INFO } = new Function(src.slice(i, j) + src.slice(a, b) + 'return {H,INFO};')();
   return H.map(h => { h.id = h.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); return Object.assign(h, INFO[h.id] || {}); });
 })();
-const people = h => h.sleeps == null ? '' : `${h.sleepsTxt || h.sleeps} personen${h.sleepsNote ? ' ' + h.sleepsNote : ''}${h.sofa ? ` (${h.sofa} met slaapbank)` : ''}${h.multi ? ` (${h.sleeps * h.multi} met ${h.multi} appartementen)` : ''}`;
+const people = h => h.sleeps == null ? (h.peopleTxt || '') : `${h.sleepsTxt || h.sleeps} personen${h.sleepsNote ? ' ' + h.sleepsNote : ''}${h.sofa ? ` (${h.sofa} met slaapbank)` : ''}${h.multi ? ` (${h.sleeps * h.multi} met ${h.multi} appartementen)` : ''}`;
 const houseFacts = h => [people(h), h.rooms != null ? `${h.rooms} slaapkamers` : '', h.pool && !(h.f||[]).some(x=>/zwembad/i.test(x)) ? 'zwembad' : '', ...(h.f || [])].filter(Boolean);
 const FONTS = pre => `<link rel="preload" href="${pre}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${[['Inter','inter',[400,500,600,700]],['Plus Jakarta Sans','plus-jakarta-sans',[500,700,800]]].flatMap(([fam,f,ws])=>ws.map(w=>`@font-face{font-family:'${fam}';font-style:normal;font-weight:${w};font-display:swap;src:url(${pre}fonts/${f}-latin-${w}-normal.woff2) format('woff2')}`)).join('\n')}</style>`;
