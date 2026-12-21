@@ -17,10 +17,10 @@ Doelgroep: 16- en 17-jarigen (afspraak met Hugo: "vooral de jeugd die zoekt").
 ## Volgende ronde (nog niet geschreven)
 - [live] Kosten: /gidsen/kosten-vakantie-met-vrienden/ (alle 3 steden samen): "wat kost uitgaan in albufeira", "albufeira prijzen uitgaan", "chersonissos uitgaan prijzen", "lloret de mar drink prices", "albufeira duur".
 - [live] Vervoer: /gidsen/vliegveld-naar-je-vakantiehuis/ (alle 3 steden samen): "lloret de mar welke luchthaven", "busreis lloret de mar jongeren", "albufeira naar faro", "hersonissos heraklion bus".
-- [concept] Waar slapen / de Strip (/gidsen/waar-slapen-albufeira-lloret-chersonissos/): "albufeira appartement dichtbij de strip", "best area of albufeira to stay", "chersonissos de strip".
+- [live] Waar slapen / de Strip (/gidsen/waar-slapen-albufeira-lloret-chersonissos/): "albufeira appartement dichtbij de strip", "best area of albufeira to stay", "chersonissos de strip".
 - Feesten per maand: "chersonissos feesten juli/augustus", "albufeira feesten 2027", "lloret de mar feesten 2027".
-- [concept] Wat te doen met jongeren (/gidsen/wat-te-doen-<stad>/): "wat te doen in lloret de mar jongeren", "albufeira activiteiten jongeren".
+- [live] Wat te doen met jongeren (/gidsen/wat-te-doen-<stad>/): "wat te doen in lloret de mar jongeren", "albufeira activiteiten jongeren".
 Niet doen: "zuipvakantie" en "booze cruise" (past niet bij 16/17).
 
-- [concept] Beste periode (/gidsen/beste-periode-vakantie-met-vrienden/), busreis Lloret (/gidsen/busreis-lloret-de-mar/), veilig (/gidsen/veilig-op-vakantie-met-vrienden/).
+- [live] Beste periode (/gidsen/beste-periode-vakantie-met-vrienden/), busreis Lloret (/gidsen/busreis-lloret-de-mar/), veilig (/gidsen/veilig-op-vakantie-met-vrienden/).
 - Nog open: feesten per maand (alleen met betrouwbare data), eindexamenreis uitbreiden.
