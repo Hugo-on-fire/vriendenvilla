@@ -14,7 +14,7 @@ for (const h of list) {
   const enc = encodeURIComponent(h.booking);
   if (s.includes(enc) || s.includes(h.booking)) { console.log('staat al op de site:', h.name); continue; }
   const id = slug(h.name), img = fs.existsSync(path.join(ROOT, 'img', id + '.webp')) ? `img/${id}.webp` : null;
-  const stay = 'https://www.stay22.com/allez/booking?aid=villaswithpadel&link=' + enc;
+  const stay = 'https://www.anrdoezrs.net/click-101946304-15734767?sid=vriendenvilla&url=' + enc;
   const row = `  [${[h.d, h.name, h.type || 'Villa', h.sleeps ?? null, null, null, h.pool ?? null, 16, false, null, null, 'Booking.com', stay, img, h.extra, h.checked].map(q).join(',')}],\n`;
   const end = s.indexOf('].map(([d,name,type,sleeps');
   s = s.slice(0, end) + row + s.slice(end);
