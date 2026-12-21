@@ -15,8 +15,8 @@ Doelgroep: 16- en 17-jarigen (afspraak met Hugo: "vooral de jeugd die zoekt").
 | 16 jaar alleen op vakantie, bedtijd 16 jaar vakantie | /gidsen/ouders-overtuigen-vakantie-met-vrienden/ |
 
 ## Volgende ronde (nog niet geschreven)
-- Kosten per stad (onder /gidsen/): "wat kost uitgaan in albufeira", "albufeira prijzen uitgaan", "chersonissos uitgaan prijzen", "lloret de mar drink prices", "albufeira duur".
-- Vervoer per stad (onder /gidsen/): "lloret de mar welke luchthaven", "busreis lloret de mar jongeren", "albufeira naar faro", "hersonissos heraklion bus".
+- [concept] Kosten: /gidsen/kosten-vakantie-met-vrienden/ (alle 3 steden samen): "wat kost uitgaan in albufeira", "albufeira prijzen uitgaan", "chersonissos uitgaan prijzen", "lloret de mar drink prices", "albufeira duur".
+- [concept] Vervoer: /gidsen/vliegveld-naar-je-vakantiehuis/ (alle 3 steden samen): "lloret de mar welke luchthaven", "busreis lloret de mar jongeren", "albufeira naar faro", "hersonissos heraklion bus".
 - Waar slapen / de Strip: "albufeira appartement dichtbij de strip", "best area of albufeira to stay", "chersonissos de strip".
 - Feesten per maand: "chersonissos feesten juli/augustus", "albufeira feesten 2027", "lloret de mar feesten 2027".
 - Wat te doen met jongeren: "wat te doen in lloret de mar jongeren", "albufeira activiteiten jongeren".

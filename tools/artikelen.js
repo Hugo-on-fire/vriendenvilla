@@ -467,4 +467,72 @@ ${cta}`,
 },
 );
 
+// ---- Ronde 3 (21 december 2026): kosten en vervoer (zoekvragen in tools/zoekvragen.md). Cijfers = dezelfde indicaties als op de bestemmingspagina's ----
+ARTIKELEN.push(
+{
+  slug: 'kosten-vakantie-met-vrienden', pub: '2026-12-21',
+  title: 'Kosten week Albufeira, Lloret of Kreta | Vriendenvilla',
+  desc: 'Wat kost een week met vrienden in Albufeira, Lloret de Mar of Chersonissos? Reis, huis, eten en uitgaan per persoon op een rij, plus tips om te besparen.',
+  h1: 'Wat kost een week vakantie met vrienden? Albufeira, Lloret en Chersonissos',
+  lead: 'Kort antwoord: reken op ongeveer € 755 – 1.440 per persoon voor een week Lloret de Mar, € 880 – 1.550 voor Chersonissos en € 975 – 1.675 voor Albufeira. Dat is alles samen: reis, huis, eten, uitgaan en vervoer in juli of augustus.',
+  body: `<section><h2>Een week per persoon, naast elkaar</h2>
+<table class="cmp"><thead><tr><th></th><th>Albufeira</th><th>Lloret de Mar</th><th>Chersonissos</th></tr></thead><tbody>
+<tr><td>Reis (retour)</td><td data-k="Albufeira">€ 250 – 450 (vliegen naar Faro)</td><td data-k="Lloret">€ 150 – 350 (bus of vliegen)</td><td data-k="Chersonissos">€ 300 – 500 (vliegen naar Heraklion)</td></tr>
+<tr><td>Huis, 7 nachten</td><td data-k="Albufeira">€ 400 – 650</td><td data-k="Lloret">€ 300 – 550</td><td data-k="Chersonissos">€ 350 – 600</td></tr>
+<tr><td>Eten en drinken</td><td data-k="Albufeira">€ 175 – 245</td><td data-k="Lloret">€ 175 – 230</td><td data-k="Chersonissos">€ 140 – 210</td></tr>
+<tr><td>Uitgaan (entree)</td><td data-k="Albufeira">€ 100 – 250</td><td data-k="Lloret">€ 100 – 250</td><td data-k="Chersonissos">€ 60 – 180</td></tr>
+<tr><td>Vervoer ter plekke</td><td data-k="Albufeira">€ 50 – 80</td><td data-k="Lloret">€ 30 – 60</td><td data-k="Chersonissos">€ 30 – 60</td></tr>
+<tr><td><b>Totaal</b></td><td data-k="Albufeira"><b>€ 975 – 1.675</b></td><td data-k="Lloret"><b>€ 755 – 1.440</b></td><td data-k="Chersonissos"><b>€ 880 – 1.550</b></td></tr></tbody></table>
+<p class="note">Indicatie per persoon voor een week in juli of augustus. Prijzen verschillen per datum en per huis; check altijd de actuele prijs bij de aanbieder.</p></section>
+<section><h2>Wat kost uitgaan?</h2>
+<ul class="tips"><li><b>Albufeira:</b> een drankje op de Strip kost € 4 – 7, de entree van een club € 5 – 20. Bij de meeste bars betaal je geen entree.</li>
+<li><b>Lloret de Mar:</b> clubs vragen vaak € 10 – 25 entree. Met flyers of een clubpass is het goedkoper.</li>
+<li><b>Chersonissos:</b> de entree is vaak gratis vóór middernacht en daarna € 5 – 10. Een drankje kost € 3 – 8, goedkoper tijdens happy hour.</li></ul>
+<p>Lees ook hoe uitgaan werkt in <a href="../uitgaan-albufeira/">Albufeira</a>, <a href="../uitgaan-lloret-de-mar/">Lloret de Mar</a> en <a href="../uitgaan-chersonissos/">Chersonissos</a>.</p></section>
+<section><h2>Zo houd je het goedkoop</h2>
+<ul class="tips"><li><b>Ga met een grotere groep.</b> De huur van een villa deel je: met 10 man betaal je per persoon vaak minder dan in een hotel.</li>
+<li><b>Boek vroeg</b> of ga in juni of september: dan zijn vluchten en huizen vaak goedkoper.</li>
+<li><b>Kook samen</b> een paar avonden in jullie huis; doe boodschappen in de supermarkt.</li>
+<li><b>Deel taxi's</b> van en naar het vliegveld: je betaalt per auto, niet per persoon.</li>
+<li><b>Spreek vooraf af</b> hoe jullie de huur en de <a href="../borg-vakantiehuis/">borg</a> verdelen, bijvoorbeeld met een app.</li></ul></section>
+<section><h2>Welke bestemming past bij jullie budget?</h2>
+<p>Is geld het belangrijkst, dan is Lloret de Mar meestal het goedkoopst, ook omdat je met de bus kunt. Twijfel je nog? Lees <a href="../albufeira-lloret-of-chersonissos/">Albufeira, Lloret de Mar of Chersonissos: welke past bij jullie?</a></p></section>
+${faq([['Wat kost een week Lloret de Mar met vrienden?', 'Ongeveer € 755 – 1.440 per persoon, voor reis, huis, eten, uitgaan en vervoer in juli of augustus.'], ['Wat kost uitgaan in Albufeira?', 'Een drankje op de Strip kost € 4 – 7 en de entree van een club € 5 – 20. Bij de meeste bars betaal je geen entree.'], ['Is Kreta duur voor een vakantie met vrienden?', 'Uitgaan en eten zijn in Chersonissos vaak goedkoper dan in Albufeira of Lloret, maar de vlucht naar Heraklion is duurder. Samen kost een week ongeveer € 880 – 1.550 per persoon.']])}
+${cta}`,
+  faq: [['Wat kost een week Lloret de Mar met vrienden?', 'Ongeveer € 755 – 1.440 per persoon, voor reis, huis, eten, uitgaan en vervoer in juli of augustus.'], ['Wat kost uitgaan in Albufeira?', 'Een drankje op de Strip kost € 4 – 7 en de entree van een club € 5 – 20. Bij de meeste bars betaal je geen entree.'], ['Is Kreta duur voor een vakantie met vrienden?', 'Uitgaan en eten zijn in Chersonissos vaak goedkoper dan in Albufeira of Lloret, maar de vlucht naar Heraklion is duurder. Samen kost een week ongeveer € 880 – 1.550 per persoon.']],
+},
+{
+  slug: 'vliegveld-naar-je-vakantiehuis', pub: '2026-12-21',
+  title: 'Vliegveld naar Albufeira, Lloret of Kreta | Vriendenvilla',
+  desc: 'Welk vliegveld voor Lloret de Mar, Albufeira of Chersonissos, en hoe kom je bij je vakantiehuis? Taxi, bus en apps per bestemming, met prijzen en reistijd.',
+  h1: 'Van het vliegveld naar je vakantiehuis: Albufeira, Lloret en Chersonissos',
+  lead: 'Kort antwoord: voor Albufeira vlieg je naar Faro (± 40 minuten met de taxi), voor Lloret de Mar naar Girona (± 35 km) of Barcelona (± 75 km), en voor Chersonissos naar Heraklion (± 30 minuten met de taxi). Met een groep is een gedeelde taxi of transfer vaak het makkelijkst.',
+  body: `<section><h2>Per bestemming</h2>
+<table class="cmp"><thead><tr><th></th><th>Albufeira</th><th>Lloret de Mar</th><th>Chersonissos</th></tr></thead><tbody>
+<tr><td>Vliegveld</td><td data-k="Albufeira">Faro</td><td data-k="Lloret">Girona (dichtst bij) of Barcelona</td><td data-k="Chersonissos">Heraklion</td></tr>
+<tr><td>Afstand</td><td data-k="Albufeira">± 40 minuten rijden</td><td data-k="Lloret">± 35 km (Girona), ± 75 km (Barcelona)</td><td data-k="Chersonissos">± 30 minuten rijden</td></tr>
+<tr><td>Taxi</td><td data-k="Albufeira">€ 40 – 60 per auto</td><td data-k="Lloret">Vooraf regelen of bij de standplaats</td><td data-k="Chersonissos">€ 35 – 45 per auto</td></tr>
+<tr><td>Apps ter plekke</td><td data-k="Albufeira">Uber en Bolt</td><td data-k="Lloret">Meestal geen Uber</td><td data-k="Chersonissos">Bolt en FREENOW, geen Uber</td></tr>
+<tr><td>Zonder vliegen</td><td data-k="Albufeira">Nee</td><td data-k="Lloret">Ja, met de bus vanuit Nederland</td><td data-k="Chersonissos">Nee</td></tr></tbody></table></section>
+<section><h2>Albufeira: vliegveld Faro</h2>
+<p class="answer">Een taxi van Faro naar Albufeira kost € 40 – 60 per auto en duurt ongeveer 40 minuten. Met 4 personen in een auto betaal je per persoon dus weinig.</p>
+<p>In Albufeira zelf werken Uber en Bolt. Slaap je in Montechoro of Oura, dan loop je naar de Strip. Meer tips staan op de pagina over <a href="../albufeira/">Albufeira</a>.</p></section>
+<section><h2>Lloret de Mar: Girona, Barcelona of de bus</h2>
+<p class="answer">Girona ligt het dichtst bij Lloret (± 35 km), Barcelona ligt verder weg (± 75 km). Vanuit Nederland kun je ook met de bus: dat is vaak het goedkoopst, maar reken op een lange nacht in de bus.</p>
+<p>In Lloret loop je overal heen. Uber is er meestal niet; neem een taxi bij een standplaats. Ligt jullie huis in de heuvels, spreek dan vooraf af hoe jullie 's nachts terugkomen. Meer op de pagina over <a href="../lloret-de-mar/">Lloret de Mar</a>.</p></section>
+<section><h2>Chersonissos: vliegveld Heraklion</h2>
+<p class="answer">Een taxi van Heraklion naar Chersonissos kost € 35 – 45 per auto en duurt ongeveer 30 minuten. Uber werkt niet op Kreta; Bolt en FREENOW wel.</p>
+<p>Er rijden ook streekbussen tussen Heraklion, Chersonissos en Malia: goedkoop voor een dagje weg. Meer op de pagina over <a href="../chersonissos/">Chersonissos</a>.</p></section>
+<section><h2>Tips voor je groep</h2>
+<ul class="tips"><li>Kom je met meer dan 4 personen aan, regel dan vooraf een grotere taxi of busje, of verdeel je over twee auto's.</li>
+<li>Zet het adres van jullie huis offline in je telefoon, en het nummer van de verhuurder.</li>
+<li>Vraag de verhuurder hoe laat je kunt inchecken en waar je de sleutel krijgt.</li>
+<li>Neem je ID en het <a href="../toestemmingsformulier-ouders-vakantie/">toestemmingsformulier van je ouders</a> mee in je handbagage.</li></ul>
+<p>Nog niet ingepakt? Gebruik de <a href="../paklijst-jongerenvakantie/">paklijst</a>.</p></section>
+${faq([['Welk vliegveld is het dichtst bij Lloret de Mar?', 'Girona, op ongeveer 35 km. Barcelona ligt op ongeveer 75 km.'], ['Wat kost een taxi van Faro naar Albufeira?', 'Ongeveer € 40 – 60 per auto, en de rit duurt zo’n 40 minuten.'], ['Werkt Uber op Kreta?', 'Nee. Gebruik Bolt of FREENOW om een taxi te bestellen.']])}
+${cta}`,
+  faq: [['Welk vliegveld is het dichtst bij Lloret de Mar?', 'Girona, op ongeveer 35 km. Barcelona ligt op ongeveer 75 km.'], ['Wat kost een taxi van Faro naar Albufeira?', 'Ongeveer € 40 – 60 per auto, en de rit duurt zo’n 40 minuten.'], ['Werkt Uber op Kreta?', 'Nee. Gebruik Bolt of FREENOW om een taxi te bestellen.']],
+},
+);
+
 module.exports = { ARTIKELEN };

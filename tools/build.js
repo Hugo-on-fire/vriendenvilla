@@ -76,7 +76,8 @@ ul.tips li{margin:6px 0}
 .others{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 28px}
 footer{background:#0b1620;color:#a9b8c8;font-size:14px;padding:28px 0}
 footer a{color:#fff}
-@media(max-width:400px){.logo svg{display:none}.logo span,.logo i{font-size:18px}.cta{padding:0 12px;font-size:14px}}`;
+@media(max-width:400px){.logo svg{display:none}.logo span,.logo i{font-size:18px}.cta{padding:0 12px;font-size:14px}}
+.share{margin:28px 0;padding:18px;border-radius:16px;background:light-dark(#e9f8ee,#10291b);border:1px solid light-dark(#bfe8cc,#1f4a30)}.share p{margin:0 0 12px}.share .cta{background:#25D366;color:#063b1d}`;
 const COOKIE_CSS = `.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:600px;margin:0 auto;background:#fff;color:#16222c;border-radius:16px;padding:16px 18px;box-shadow:0 14px 40px -12px #0007;font:15px/1.55 Inter,system-ui,sans-serif}
 .ckb[hidden]{display:none}
 .ckb p{margin:0 0 14px}
@@ -117,6 +118,8 @@ const QUESTION = { kosten:'Wat kost een week {d}?', uitgaan:'Waar gaan Nederland
 
 const PUB_DEST = '2026-12-10';
 const pages = [];
+// WhatsApp-deelknop onder gidsen en bestemmingspagina's (jongeren delen in groepsapps)
+const SHARE = (url, txt, plek) => `<div class="share"><p><b>Ga je met vrienden?</b> Stuur deze pagina in jullie groepsapp, dan weet iedereen waar jullie aan toe zijn.</p><a class="cta" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}" target="_blank" rel="noopener" onclick="window.vvTrack&&vvTrack('deel_whatsapp',{plek:'${plek}'})">Deel in de groepsapp</a></div>`;
 for (const [k, D] of Object.entries(DEST)) {
   const G = GUIDE[k], slug = SLUG[k], url = SITE + CITY(k), R = UP(CITY(k));
   const T = Object.fromEntries(G.topics.map(t => [t.id, t]));
@@ -187,6 +190,7 @@ ${G.topics.map(section).join('\n')}
 <ul class="hlist">${HOUSES.filter(h=>h.d===k).map(h=>`<li><a href="${R}${HPATH(h)}">${esc(h.name)}</a><span>${esc([h.type, ...houseFacts(h)].join(' · '))}</span></li>`).join('')}</ul>
 <a class="cta" href="${R}#${k}">Bekijk huizen in ${D.name}</a></div>
 <p class="meta">Laatst bijgewerkt: ${UPDATED}. Prijzen en clubnamen zijn een indicatie op basis van reisgidsen en jongerenreisorganisaties; check ze altijd vóór je vertrek.</p>
+${SHARE(url, `Vakantie met vrienden in ${D.name} (16+): alle tips`, 'bestemming')}
 <p><b>Andere bestemmingen</b></p><div class="others">${others}</div>
 </main>
 <footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · Vakantiehuizen en reisinfo voor vriendengroepen onder de 18 · <a href="${R}">Naar de homepage</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a> · <a href="#" onclick="vvCookies();return false">Cookie-instellingen</a></div></footer>
@@ -413,6 +417,7 @@ ${COOKIE_CSS}
 </div></header>
 <main class="wrap">
 ${body}
+${SHARE(url, h1, 'gids')}
 <p class="meta">Gepubliceerd: ${(([y,m,d])=>`${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]} ${y}`)(pub.split('-'))} · Laatst bijgewerkt: ${UPDATED}.</p>
 </main>
 <footer><div class="wrap"><b style="color:#fff">Vriendenvilla</b> · <a href="${R}">Naar de homepage</a> · <a href="${R}gidsen/vakantiehuis-huren-16-jaar/">Huren zonder 18-plusser</a> · <a href="${R}over/zo-checken-wij/">Zo checken wij</a> · <a href="${R}gidsen/">Alle gidsen</a><br><span style="font-size:13px;opacity:.75">Links naar aanbieders zijn partnerlinks.</span> · <a href="${R}privacy/">Privacy en cookies</a></div></footer>
