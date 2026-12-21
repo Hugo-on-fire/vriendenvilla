@@ -30,6 +30,7 @@ RewriteRule ^huis/villa-las-palmas/?$ /portugal/albufeira/huizen/villa-las-palma
 RewriteRule ^huis/villa-bellegarde/?$ /portugal/albufeira/huizen/villa-bellegarde/ [R=301,L]
 RewriteRule ^huis/royal-hill-villa/?$ /griekenland/chersonissos/huizen/royal-hill-villa/ [R=301,L]
 RewriteRule ^huis/quinta-pedra-dos-bicos/?$ /portugal/albufeira/huizen/quinta-pedra-dos-bicos/ [R=301,L]
+RewriteRule ^huis/albufeira-villa-private-pool-walk-to-oura-beach/?$ /portugal/albufeira/huizen/albufeira-villa-private-pool-walk-to-oura-beach/ [R=301,L]
 RewriteRule ^huis/?$ /#alle-huizen [R=301,L,NE,QSD]
 RewriteRule ^vakantiehuis-huren-16-jaar/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=301,L]
 RewriteRule ^zo-checken-wij/?$ /over/zo-checken-wij/ [R=301,L]
