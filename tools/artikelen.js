@@ -136,7 +136,7 @@ ${src([['https://www.diaridetarragona.com/costa/189411/multan-a-una-discoteca-de
 },
 {
   slug: 'eindexamenreis',
-  title: 'Eindexamenreis: Albufeira, Lloret of Kreta? | Vriendenvilla',
+  title: 'Eindexamenreis 2027: Albufeira, Lloret of Kreta?',
   desc: 'Na je eindexamen op vakantie met vrienden? Albufeira, Lloret de Mar of Chersonissos vergeleken: kosten, reistijd en wat je moet regelen met 16 of 17.',
   h1: 'Eindexamenreis: Albufeira, Lloret de Mar of Kreta?',
   lead: 'Kort antwoord: Lloret de Mar is meestal het goedkoopst en ook met de bus bereikbaar, Albufeira is het populairst bij Nederlanders, en Chersonissos (Kreta) is het verst weg maar het warmst. Ben je nog 16 of 17, kies dan een huis waar de verhuurder groepen zonder 18-plusser heeft bevestigd.',
@@ -320,7 +320,7 @@ ${src([[GR_WET, 'Euronews: Griekse wet over alcohol en minderjarigen (2025)']])}
 },
 {
   slug: 'albufeira-lloret-of-chersonissos', pub: '2026-12-17',
-  title: 'Albufeira, Lloret of Chersonissos kiezen? | Vriendenvilla',
+  title: 'Albufeira, Lloret of Kreta in 2027? | Vriendenvilla',
   desc: 'Twijfel je tussen Albufeira, Lloret de Mar en Chersonissos? De verschillen in prijs, reis, strand, uitgaan en sfeer, en welke bestemming bij jullie groep past.',
   h1: 'Albufeira, Lloret de Mar of Chersonissos: welke past bij jullie?',
   lead: 'Kort antwoord: kies Lloret de Mar als je budget krap is en je alles op loopafstand wilt. Kies Albufeira voor de meeste Nederlanders, Club Heaven en mooie stranden. Kies Chersonissos voor de warmste zee, het eilandgevoel en de meeste zon.',
@@ -473,7 +473,7 @@ ${cta}`,
 ARTIKELEN.push(
 {
   slug: 'kosten-vakantie-met-vrienden', pub: '2026-12-21',
-  title: 'Kosten week Albufeira, Lloret of Kreta | Vriendenvilla',
+  title: 'Kosten 2027: Albufeira, Lloret of Kreta | Vriendenvilla',
   desc: 'Wat kost een week met vrienden in Albufeira, Lloret de Mar of Chersonissos? Reis, huis, eten en uitgaan per persoon op een rij, plus tips om te besparen.',
   h1: 'Wat kost een week vakantie met vrienden? Albufeira, Lloret en Chersonissos',
   lead: 'Kort antwoord: reken op ongeveer € 755 – 1.440 per persoon voor een week Lloret de Mar, € 880 – 1.550 voor Chersonissos en € 975 – 1.675 voor Albufeira. Dat is alles samen: reis, huis, eten, uitgaan en vervoer in juli of augustus.',
@@ -589,7 +589,7 @@ ${cta}`,
 },
 {
   slug: 'beste-periode-vakantie-met-vrienden', pub: '2026-12-21',
-  title: 'Beste maand: Albufeira, Lloret of Kreta | Vriendenvilla',
+  title: 'Beste maand 2027: Albufeira, Lloret, Kreta | Vriendenvilla',
   desc: 'De beste maand voor een vakantie met vrienden in Albufeira, Lloret de Mar of Chersonissos: weer, drukte en prijzen van mei tot en met oktober.',
   h1: 'Wanneer ga je? De beste periode voor Albufeira, Lloret en Chersonissos',
   lead: 'Kort antwoord: juli en augustus zijn het drukst, het warmst en het gezelligst, maar ook het duurst. Juni en begin september zijn vaak goedkoper en nog lekker warm. In mei en oktober is het rustiger en kan het water nog fris zijn.',

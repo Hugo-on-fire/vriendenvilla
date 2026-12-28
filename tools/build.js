@@ -77,7 +77,8 @@ ul.tips li{margin:6px 0}
 footer{background:#0b1620;color:#a9b8c8;font-size:14px;padding:28px 0}
 footer a{color:#fff}
 @media(max-width:400px){.logo svg{display:none}.logo span,.logo i{font-size:18px}.cta{padding:0 12px;font-size:14px}}
-.share{margin:28px 0;padding:18px;border-radius:16px;background:light-dark(#e9f8ee,#10291b);border:1px solid light-dark(#bfe8cc,#1f4a30)}.share p{margin:0 0 12px}.share .cta{background:#25D366;color:#063b1d}`;
+.share{margin:28px 0;padding:18px;border-radius:16px;background:light-dark(#e9f8ee,#10291b);border:1px solid light-dark(#bfe8cc,#1f4a30)}.share p{margin:0 0 12px}.share .cta{background:#25D366;color:#063b1d}
+.hc{margin:28px 0}.hc h2{margin-bottom:12px}.hcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.hcg a{display:block;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}.hcg a:hover{border-color:var(--sea)}.hcg img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.hcg b{display:block;padding:10px 14px 2px;font:700 16px/1.3 'Plus Jakarta Sans',sans-serif}.hcg span{display:block;padding:0 14px 12px;font-size:14px;color:var(--soft)}`;
 const COOKIE_CSS = `.ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:600px;margin:0 auto;background:#fff;color:#16222c;border-radius:16px;padding:16px 18px;box-shadow:0 14px 40px -12px #0007;font:15px/1.55 Inter,system-ui,sans-serif}
 .ckb[hidden]{display:none}
 .ckb p{margin:0 0 14px}
@@ -120,6 +121,13 @@ const PUB_DEST = '2026-12-10';
 const pages = [];
 // WhatsApp-deelknop onder gidsen en bestemmingspagina's (jongeren delen in groepsapps)
 const SHARE = (url, txt, plek) => `<div class="share"><p><b>Ga je met vrienden?</b> Stuur deze pagina in jullie groepsapp, dan weet iedereen waar jullie aan toe zijn.</p><a class="cta" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}" target="_blank" rel="noopener" onclick="window.vvTrack&&vvTrack('deel_whatsapp',{plek:'${plek}'})">Deel in de groepsapp</a></div>`;
+// Foto-kaarten van huizen onder gidsen: bij een stadsgids de huizen in die stad, anders een mix (meer klikken naar de huizen)
+const CITYKEY = slug => /albufeira/.test(slug) && !/lloret|chersonissos/.test(slug) ? 'albufeira' : /lloret/.test(slug) && !/albufeira|chersonissos/.test(slug) ? 'lloret' : /chersonissos/.test(slug) && !/albufeira|lloret/.test(slug) ? 'chersonissos' : null;
+const HOUSECARDS = (slug, R) => { const k = CITYKEY(slug); const withImg = HOUSES.filter(h => h.img);
+  const pick = k ? withImg.filter(h => h.d === k).slice(0, 3) : ['albufeira', 'lloret', 'chersonissos'].flatMap(d => withImg.filter(h => h.d === d).slice(0, 1));
+  if (!pick.length) return '';
+  const name = k ? DEST[k].name : null;
+  return `<section class="hc"><h2>${name ? `Huizen in ${name} waar 16+ mag` : 'Huizen waar 16+ mag'}</h2><div class="hcg">${pick.map(h => `<a href="${R}${HPATH(h)}" onclick="window.vvTrack&&vvTrack('huiskaart_gids',{huis:'${esc(h.name).replace(/'/g, '')}'})"><img src="${R}${esc(h.img)}" alt="${esc(h.name)}" loading="lazy" width="1024" height="683"><b>${esc(h.name)}</b><span>${esc([DEST[h.d].name, people(h)].filter(Boolean).join(' · '))}</span></a>`).join('')}</div></section>`; };
 for (const [k, D] of Object.entries(DEST)) {
   const G = GUIDE[k], slug = SLUG[k], url = SITE + CITY(k), R = UP(CITY(k));
   const T = Object.fromEntries(G.topics.map(t => [t.id, t]));
@@ -419,6 +427,7 @@ ${COOKIE_CSS}
 </div></header>
 <main class="wrap">
 ${body}
+${slug.startsWith('gidsen/') ? HOUSECARDS(slug, R) : ''}
 ${SHARE(url, h1, 'gids')}
 <p class="meta">Gepubliceerd: ${(([y,m,d])=>`${+d} ${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]} ${y}`)(pub.split('-'))} · Laatst bijgewerkt: ${UPDATED}.</p>
 </main>
