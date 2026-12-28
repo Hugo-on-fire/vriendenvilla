@@ -502,6 +502,9 @@ const checkUrl = simplePage({
   r.push('RewriteRule ^huis/?$ /#alle-huizen [R=301,L,NE,QSD]');
   r.push('RewriteRule ^vakantiehuis-huren-16-jaar/?$ /gidsen/vakantiehuis-huren-16-jaar/ [R=301,L]');
   r.push('RewriteRule ^zo-checken-wij/?$ /over/zo-checken-wij/ [R=301,L]');
+  // gidsen die ooit (in een concept) direct onder de hoofdmap stonden, en de oude uitgaanspagina's per stad
+  for (const g of ARTIKELEN) r.push(`RewriteRule ^${g.slug}/?$ /gidsen/${g.slug}/ [R=301,L]`);
+  for (const k of Object.keys(DEST)) r.push(`RewriteRule ^${CITY(k)}uitgaan/?$ /gidsen/uitgaan-${SLUG[k]}/ [R=301,L]`);
   r.push('# tijdelijk (302) tot deze pagina\'s bestaan');
   for (const k of Object.keys(DEST)) { r.push(`RewriteRule ^${LAND[k]}/?$ /${CITY(k)} [R=302,L]`); r.push(`RewriteRule ^${CITY(k)}huizen/?$ /#${k} [R=302,L,NE,QSD]`); }
   r.push('RewriteRule ^over/?$ /over/zo-checken-wij/ [R=302,L]');
