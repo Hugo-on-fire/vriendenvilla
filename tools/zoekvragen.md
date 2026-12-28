@@ -27,7 +27,7 @@ Niet doen: "zuipvakantie" en "booze cruise" (past niet bij 16/17).
 
 ## Search Console (export 28 december 2026, 14–26 december: ± 750 vertoningen, 11 klikken)
 Bron: spreadsheet "vriendenvilla.nl-Performance-on-Search-2026-12-28" van Hugo. Kansen = veel vertoningen, weinig of geen klikken.
-| Zoekopdrachten | Wat gedaan (concept/zoekdata) |
+| Zoekopdrachten | Wat gedaan (live 28 december 2026) |
 |---|---|
 | chersonissos strip, strip chersonissos locatie/kaart, cherso strip, de strip chersonissos, cherso uitgaan, clubs chersonissos | nieuw: /gidsen/strip-chersonissos/ (met Google Maps-links); titel uitgaan-chersonissos met "Strip en clubs" |
 | clubs albufeira, club heaven albufeira leeftijd, club vida albufeira, partypakket albufeira, albufeira uitgaan leeftijd | uitgaan-albufeira: blokken "Clubs in Albufeira" en "Partypakket of clubpass", nieuwe titel; nieuw: /gidsen/strip-albufeira/ |
